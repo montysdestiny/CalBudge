@@ -121,7 +121,8 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
       />
       <P>
         The site is also set up so that the browser itself blocks it from sending data anywhere other than our own
-        site and, if you accepted cookies, Google Analytics (a Content-Security-Policy). Because you control the files,
+        site, our cookieless link statistics (Umami) and, if you accepted cookies, Google Analytics (a
+        Content-Security-Policy). Because you control the files,
         you are responsible for having your clients’ permission to use their details.
       </P>
 
@@ -132,6 +133,13 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
         site that referred you, your browser, operating system, device type and country. It sets no cookies and does
         not identify you; according to Vercel, visitors are counted using a hash of the request that is discarded after
         a day. Our legal basis is our legitimate interest in understanding how the site is used.
+      </P>
+      <P>
+        <Strong>Cookieless link statistics (Umami).</Strong> Only when you arrive through a tagged link, such as one
+        in an email from us (an address containing <code className="font-mono text-[0.8125rem]">utm_</code>), we
+        record one visit: the page, the link's campaign tags, the site that referred you, your browser, operating
+        system, device type and country. It sets no cookies, does not identify you, and doesn't run at all if your
+        browser sends Do Not Track. Our legal basis is our legitimate interest in knowing which of our links are used.
       </P>
       <P>
         <Strong>Google Analytics, only with your consent.</Strong> If you click Accept on the cookie banner, Google
@@ -166,6 +174,9 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
         items={[
           <>
             <Strong>Vercel Inc.</Strong> hosts the site and provides the cookieless page statistics.
+          </>,
+          <>
+            <Strong>Umami Software, Inc.</Strong> provides the cookieless link statistics (Umami Cloud).
           </>,
           <>
             <Strong>Google LLC</Strong> provides Google Analytics, only if you consent.
