@@ -121,8 +121,8 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
       />
       <P>
         The site is also set up so that the browser itself blocks it from sending data anywhere other than our own
-        site, our cookieless link statistics (Umami) and, if you accepted cookies, Google Analytics (a
-        Content-Security-Policy). Because you control the files,
+        site, our cookieless link statistics (Umami), Google’s ad service and, if you accepted cookies, Google
+        Analytics (a Content-Security-Policy). Your calculator answers are never sent to any of them. Because you control the files,
         you are responsible for having your clients’ permission to use their details.
       </P>
 
@@ -145,9 +145,9 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
         <Strong>Google Analytics, only with your consent.</Strong> If you click Accept on the cookie banner, Google
         Analytics sets cookies (<code className="font-mono text-[0.8125rem]">_ga</code> and{' '}
         <code className="font-mono text-[0.8125rem]">_ga_*</code>) and records which pages you visit, roughly where
-        you are (country or city), your device and how you interact with the page. Advertising features are turned off.
-        Google keeps this data for at most 14 months. If you decline, Google Analytics never loads. You can change your
-        mind at any time in{' '}
+        you are (country or city), your device and how you interact with the page. Google Analytics’ own advertising
+        features are turned off. Google keeps this data for at most 14 months. If you decline, Google Analytics never
+        loads. You can change your mind at any time in{' '}
         <button
           type="button"
           onClick={onCookieSettings}
@@ -155,6 +155,17 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
         >
           cookie settings
         </button>
+        .
+      </P>
+      <P>
+        <Strong>Ads (Google AdSense).</Strong> CalBudge is free and shows ads from Google. In the EEA, the UK and
+        Switzerland, Google’s consent message asks first: with your consent Google may use cookies to show ads based on
+        your interests and measure them; without it, Google shows ads that aren’t personalised and uses only what it
+        needs to serve them and prevent fraud. Elsewhere, Google may use cookies for personalised ads, which you can turn
+        off at{' '}
+        <a href="https://adssettings.google.com" className="font-medium text-ink underline underline-offset-2">adssettings.google.com</a>
+        . Google’s ads never receive your calculator answers. How Google uses data:{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" className="font-medium text-ink underline underline-offset-2">policies.google.com/technologies/partner-sites</a>
         .
       </P>
       <P>
@@ -166,7 +177,8 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
       <P>
         One item in your browser’s local storage,{' '}
         <code className="font-mono text-[0.8125rem]">{CONSENT_STORAGE_KEY}</code>, remembers whether you accepted or
-        declined cookies, so we don’t ask again. Google Analytics cookies are added only if you accept.
+        declined cookies, so we don’t ask again. Google’s consent message stores your choice in its own cookie. Google
+        Analytics cookies are added only if you accept; Google’s ad cookies as described above.
       </P>
 
       <H2>Who processes data for us</H2>
@@ -179,13 +191,13 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
             <Strong>Umami Software, Inc.</Strong> provides the cookieless link statistics (Umami Cloud).
           </>,
           <>
-            <Strong>Google LLC</Strong> provides Google Analytics, only if you consent.
+            <Strong>Google LLC</Strong> provides Google Analytics (only if you consent) and the ads (Google AdSense).
           </>,
         ]}
       />
       <P>
-        Both are based in the United States, so this data may be processed there. We don’t sell data, show ads or share
-        data with anyone else.
+        They are based in the United States, so this data may be processed there. We don’t sell data or share it with
+        anyone else.
       </P>
 
       <H2>Your rights</H2>

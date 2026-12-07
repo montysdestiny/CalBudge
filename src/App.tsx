@@ -38,7 +38,7 @@ import {
   lbToKg,
   redistributeMealSplit,
 } from '@/lib/calc';
-import { readConsent, track } from '@/lib/consent';
+import { followGoogleConsent, openConsentSettings, readConsent, track } from '@/lib/consent';
 import { ARTICLES, articlePath } from '@/lib/articles';
 import { type LandingPage, PAGES, isCalculatorPage } from '@/lib/pages';
 import { decodePlan, encodePlan } from '@/lib/share';
@@ -100,7 +100,10 @@ export default function App({ page }: { page: LandingPage }) {
   // first client render match.
   const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
   useEffect(() => {
-    if (readConsent() === null) setCookieBannerOpen(true);
+    // Google's consent message (AdSense) asks first; our banner only if it never loads.
+    followGoogleConsent().then(found => {
+      if (!found && readConsent() === null) setCookieBannerOpen(true);
+    });
   }, []);
   // A shared plan link (#plan=...) opens straight to that plan's results.
   // Applied after mount for the same hydration reason as above.
@@ -246,7 +249,7 @@ export default function App({ page }: { page: LandingPage }) {
         {isBulk ? (
           <BulkEstimator page={page} />
         ) : isPrivacy ? (
-          <PrivacyPolicy onCookieSettings={() => setCookieBannerOpen(true)} />
+          <PrivacyPolicy onCookieSettings={() => openConsentSettings(() => setCookieBannerOpen(true))} />
         ) : page.kind === 'article' || page.kind === 'about' ? (
           <ArticlePage page={page} />
         ) : page.kind === 'guides' ? (
@@ -458,7 +461,7 @@ export default function App({ page }: { page: LandingPage }) {
               <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
               <button
                 type="button"
-                onClick={() => setCookieBannerOpen(true)}
+                onClick={() => openConsentSettings(() => setCookieBannerOpen(true))}
                 className="cursor-pointer border-none bg-transparent p-0 text-sm text-muted-text underline underline-offset-2 hover:text-ink"
               >
                 Cookie settings

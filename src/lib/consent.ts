@@ -1,5 +1,7 @@
-// Cookie consent for Google Analytics. GA (which sets cookies) only loads
-// after the visitor accepts; Vercel Analytics is cookieless and always on.
+// Cookie consent for Google Analytics and Google AdSense. GA (which sets
+// cookies) only loads after the visitor accepts, through Google's consent
+// message (below) or, if that doesn't load, our own banner. Vercel Analytics
+// is cookieless and always on.
 
 const GA_ID = 'G-7XMBD8WC8J';
 export const CONSENT_STORAGE_KEY = 'calbudge-cookie-consent';
@@ -92,4 +94,60 @@ export function loadGoogleAnalytics() {
  *  data (names, measurements): only labels and counts. */
 export function track(event: string, params: Record<string, string | number> = {}) {
   window.gtag?.('event', event, params);
+}
+
+// ---------- Google's consent message (AdSense "Privacy & messaging") ----------
+//
+// Google AdSense (index.html) shows ads. In the EEA, UK and Switzerland its
+// own consent message, set up in AdSense > Privacy & messaging, asks before
+// any ad or analytics cookies; it speaks the IAB TCF v2 API (__tcfapi).
+// Google Analytics follows the same answer. If Google's message never loads
+// (an ad blocker, or it isn't switched on yet), our own banner is used instead.
+
+type TcData = {
+  gdprApplies?: boolean;
+  eventStatus?: string;
+  purpose?: { consents?: Record<string, boolean> };
+  vendor?: { consents?: Record<string, boolean> };
+};
+
+declare global {
+  interface Window {
+    __tcfapi?: (command: string, version: number, cb: (data: TcData, ok: boolean) => void) => void;
+    googlefc?: { callbackQueue: unknown[]; showRevocationMessage: () => void };
+  }
+}
+
+const GOOGLE_VENDOR_ID = 755;
+
+/**
+ * Waits up to `ms` for Google's consent tool. Once found, Google Analytics
+ * loads or stays off with each answer. Resolves true if the tool is there.
+ */
+export function followGoogleConsent(ms = 6000): Promise<boolean> {
+  return new Promise(resolve => {
+    const started = Date.now();
+    const poll = () => {
+      if (window.__tcfapi) {
+        window.__tcfapi('addEventListener', 2, (data, ok) => {
+          if (!ok || (data.eventStatus !== 'tcloaded' && data.eventStatus !== 'useractioncomplete')) return;
+          // Outside the EEA, UK and Switzerland Google shows no message; Analytics runs as before.
+          const allowed = !data.gdprApplies || Boolean(data.purpose?.consents?.['1'] && data.vendor?.consents?.[String(GOOGLE_VENDOR_ID)]);
+          if (allowed) loadGoogleAnalytics();
+          else if (window.gtag) saveConsent('denied');
+        });
+        resolve(true);
+      } else if (Date.now() - started > ms) resolve(false);
+      else setTimeout(poll, 250);
+    };
+    poll();
+  });
+}
+
+/** "Cookie settings": Google's message when it's there, our banner otherwise. */
+export function openConsentSettings(fallback: () => void) {
+  if (window.googlefc && window.__tcfapi) {
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
+  } else fallback();
 }
