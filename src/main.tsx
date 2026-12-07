@@ -5,10 +5,10 @@ import './index.css'
 import App from './App.tsx'
 import { loadGoogleAnalytics, readConsent } from './lib/consent'
 import { findPage } from './lib/pages'
-import { trackUtmVisit } from './lib/umami'
+import { trackVisit } from './lib/umami'
 
 if (readConsent() === 'granted') loadGoogleAnalytics()
-trackUtmVisit()
+trackVisit()
 
 // Shared plan links carry the user's inputs after the # (lib/share.ts).
 // Vercel Analytics reports the full URL by default, so strip the hash

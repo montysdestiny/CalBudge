@@ -1,7 +1,9 @@
-// Umami (cookieless) counts visits that arrive from a tagged link, so email
-// and campaign clicks are counted even when the cookie banner is declined.
-// It loads only when the address carries utm_ parameters, sends one page
-// view with just the page path and those parameters, and nothing else.
+// Umami (cookieless) counts every page view, whatever the visitor chose on
+// the cookie banner: it sets no cookies and doesn't identify anyone. Each
+// view sends just the page path, plus the utm_ parameters when the visitor
+// came from a tagged link (so Umami can show which links bring visits).
+// Nothing else from the address is sent: shared plan links carry the user's
+// inputs after the # and in other parameters. Do Not Track is respected.
 
 // The Website ID from Umami Cloud (Settings → Websites → Edit). Not a secret:
 // it sits in every page's script tag. Empty = Umami never loads.
@@ -26,11 +28,14 @@ export function utmQuery(search: string): string {
   return query ? `?${query}` : ''
 }
 
-export function trackUtmVisit() {
+/** The address Umami records: the path, and only the utm_ parameters. */
+export function trackedUrl(pathname: string, search: string): string {
+  return pathname + utmQuery(search)
+}
+
+export function trackVisit() {
   if (!UMAMI_WEBSITE_ID || typeof document === 'undefined') return
-  const query = utmQuery(window.location.search)
-  if (!query) return
-  const url = window.location.pathname + query
+  const url = trackedUrl(window.location.pathname, window.location.search)
   const script = document.createElement('script')
   script.src = UMAMI_SCRIPT
   script.defer = true

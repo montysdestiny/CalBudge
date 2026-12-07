@@ -121,7 +121,7 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
       />
       <P>
         The site is also set up so that the browser itself blocks it from sending data anywhere other than our own
-        site, our cookieless link statistics (Umami), Google’s ad service and, if you accepted cookies, Google
+        site, our cookieless visit statistics (Umami), Google’s ad service and, if you accepted cookies, Google
         Analytics (a Content-Security-Policy). Your calculator answers are never sent to any of them. Because you control the files,
         you are responsible for having your clients’ permission to use their details.
       </P>
@@ -135,11 +135,11 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
         a day. Our legal basis is our legitimate interest in understanding how the site is used.
       </P>
       <P>
-        <Strong>Cookieless link statistics (Umami).</Strong> Only when you arrive through a tagged link, such as one
-        in an email from us (an address containing <code className="font-mono text-[0.8125rem]">utm_</code>), we
-        record one visit: the page, the link's campaign tags, the site that referred you, your browser, operating
-        system, device type and country. It sets no cookies, does not identify you, and doesn't run at all if your
-        browser sends Do Not Track. Our legal basis is our legitimate interest in knowing which of our links are used.
+        <Strong>Cookieless visit statistics (Umami).</Strong> We count each page view: the page, the site that referred
+        you, your browser, operating system, device type and country, and, if you came through a tagged link such as
+        one in an email from us (an address containing <code className="font-mono text-[0.8125rem]">utm_</code>), the
+        link's campaign tags. It sets no cookies, does not identify you, and doesn't run at all if your browser sends
+        Do Not Track. Our legal basis is our legitimate interest in knowing how the site and our links are used.
       </P>
       <P>
         <Strong>Google Analytics, only with your consent.</Strong> If you click Accept on the cookie banner, Google
@@ -188,7 +188,7 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
             <Strong>Vercel Inc.</Strong> hosts the site and provides the cookieless page statistics.
           </>,
           <>
-            <Strong>Umami Software, Inc.</Strong> provides the cookieless link statistics (Umami Cloud).
+            <Strong>Umami Software, Inc.</Strong> provides the cookieless visit statistics (Umami Cloud).
           </>,
           <>
             <Strong>Google LLC</Strong> provides Google Analytics (only if you consent) and the ads (Google AdSense).
