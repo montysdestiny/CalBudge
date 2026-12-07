@@ -1,5 +1,12 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/for-coaches",
+      "destination": "/coaches?utm_source=sellbird&utm_medium=email&utm_campaign=coach_research",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/tdee-calculator",
