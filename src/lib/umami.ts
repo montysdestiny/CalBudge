@@ -42,6 +42,57 @@ export function trackVisit() {
   script.dataset.websiteId = UMAMI_WEBSITE_ID
   script.dataset.autoTrack = 'false'
   script.dataset.doNotTrack = 'true'
-  script.onload = () => window.umami?.track(props => ({ ...props, url }))
+  script.onload = () => {
+    window.umami?.track(props => ({ ...props, url }))
+    trackEngagement(url)
+  }
   document.head.appendChild(script)
+}
+
+/**
+ * Real visitors: an "engaged" event once per page view, when someone spends
+ * 10 seconds on the page while it's in view, scrolls a third of the way down,
+ * or uses the page (types, clicks a control). Email link scanners and most
+ * bots open a page and leave, so they never send it. In Umami, compare the
+ * "engaged" event's visitors with all visitors.
+ */
+export function trackEngagement(url: string) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  let sent = false
+  let visibleMs = 0
+  let since = document.visibilityState === 'visible' ? Date.now() : 0
+  const send = (how: string) => {
+    if (sent || !window.umami) return
+    sent = true
+    window.umami.track(props => ({ ...props, url, name: 'engaged', data: { how } }))
+    cleanup()
+  }
+  const tick = window.setInterval(() => {
+    if (since) { visibleMs += Date.now() - since; since = Date.now() }
+    if (visibleMs >= 10_000) send('time')
+  }, 1000)
+  const onVisibility = () => {
+    if (document.visibilityState === 'visible') since = Date.now()
+    else if (since) { visibleMs += Date.now() - since; since = 0 }
+  }
+  const onScroll = () => {
+    const doc = document.documentElement
+    const room = doc.scrollHeight - window.innerHeight
+    if (room > 200 && window.scrollY / room >= 0.33) send('scroll')
+  }
+  const onUse = (e: Event) => {
+    const el = e.target as HTMLElement | null
+    if (e.type === 'input' || el?.closest?.('button, a, select, input, textarea, [role="button"]')) send('use')
+  }
+  function cleanup() {
+    window.clearInterval(tick)
+    document.removeEventListener('visibilitychange', onVisibility)
+    window.removeEventListener('scroll', onScroll)
+    document.removeEventListener('click', onUse, true)
+    document.removeEventListener('input', onUse, true)
+  }
+  document.addEventListener('visibilitychange', onVisibility)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  document.addEventListener('click', onUse, true)
+  document.addEventListener('input', onUse, true)
 }

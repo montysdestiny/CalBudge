@@ -56,6 +56,10 @@ export const COMPARISONS: Article[] = ([
       {
         p: 'A long-running free calculator. Its own documentation says it uses Mifflin-St Jeor and switches to Katch-McArdle when you enter a body fat percentage, the same pair of formulas CalBudge uses. A good choice if all you want is a maintenance estimate.',
       },
+      { h2: 'Calculator.net' },
+      {
+        p: 'One of the most visited calculator sites. Its calorie calculator offers Mifflin-St Jeor, Revised Harris-Benedict and Katch-McArdle, with activity chosen from six labels; macros are a separate calculator. Free, with no account. See [CalBudge vs Calculator.net](/guides/calbudge-vs-calculator-net).',
+      },
       { h2: 'MyFitnessPal' },
       {
         p: 'The best-known food tracker, with a very large food database. The free tier covers a full food diary with calorie and macro tracking, with ads. Macro goals on the free tier are set as percentages of calories; goals in grams, per-meal goals, barcode scanning and an ad-free app need Premium. [CalBudge vs MyFitnessPal](/guides/calbudge-vs-myfitnesspal) goes into detail.',
@@ -363,5 +367,73 @@ export const COMPARISONS: Article[] = ([
     ],
     calculator: { path: '/', label: 'Calculate my targets' },
     related: ['best-free-calorie-and-macro-calculators', 'calbudge-vs-myfitnesspal', 'how-much-protein-per-day'],
+  },
+  {
+    slug: 'calbudge-vs-calculator-net',
+    linkLabel: 'CalBudge vs Calculator.net',
+    title: 'CalBudge vs Calculator.net: Calorie and Macro Calculators Compared | CalBudge',
+    description:
+      'CalBudge and Calculator.net compared: how each estimates activity, what you get back, and which suits you. Both are free with no signup.',
+    h1: 'CalBudge vs Calculator.net',
+    dek: 'Both are free and need no account. The difference is how they ask about your activity, and what they give you back.',
+    ogTitle: 'CalBudge vs Calculator.net',
+    ogSubtitle: 'Two free calculators compared',
+    published: '2026-11-29',
+    readMinutes: 3,
+    shortAnswer:
+      'Calculator.net has separate calorie and macro calculators that use a six-level activity dropdown, from Sedentary to Extra Active. CalBudge works out activity from your gym and cardio sessions and daily steps, then gives calories, macros and a meal-by-meal split in one place. Both are free with no signup; Calculator.net also offers Revised Harris-Benedict.',
+    body: [
+      { h2: 'Side by side' },
+      {
+        table: {
+          columns: ['', 'CalBudge', 'Calculator.net'],
+          rows: [
+            ['Price and account', 'Free, no account', 'Free, no account'],
+            ['BMR formulas', 'Mifflin-St Jeor, Katch-McArdle', 'Mifflin-St Jeor, Revised Harris-Benedict, Katch-McArdle'],
+            ['How activity is set', 'Gym and cardio sessions per week, plus daily steps', 'One of six labels, Sedentary to Extra Active'],
+            ['Calories and macros', 'One flow', 'Separate calculators'],
+            ['Meal-by-meal targets', 'Yes, with macros for each meal', 'No (the page has fixed sample meal plans)'],
+            ['Safety floor on cuts', 'Built into the result', 'Guidance in the article text'],
+            ['Export', 'Copy to MyFitnessPal, MacroFactor or Cal AI; image or PDF', 'Print'],
+            ['Many people at once', 'Free bulk calculator for coaches', 'No'],
+          ],
+          caption: `Calculator.net details from its calorie and macro calculator pages, checked ${CHECKED}.`,
+        },
+      },
+      { h2: 'Where Calculator.net is better' },
+      {
+        list: [
+          'Choice of formula, including Revised Harris-Benedict, if you want to compare estimates.',
+          'Results in kilojoules as well as calories.',
+          'A huge range of other calculators on the same site, from mortgages to body fat.',
+        ],
+      },
+      { h2: 'Where CalBudge is better' },
+      {
+        list: [
+          'Activity from what you actually do. Labels like “Moderate” or “Active” are where most calculators disagree: for one 80 kg man, switching between them moves maintenance by hundreds of calories. CalBudge counts sessions and steps instead.',
+          'Calories, macros and a split for every meal in one place, so you know what breakfast, lunch and dinner should look like.',
+          'A safety floor on every cut: the target never goes below 1.2 × your BMR or 1,200 calories.',
+          'Copy your targets straight into a tracking app, or save them.',
+          'A free [bulk calculator for coaches](/coaches) for a whole client list.',
+        ],
+      },
+      { h2: 'Which should you use?' },
+      {
+        p: 'If you want a quick estimate and like comparing formulas, Calculator.net is fine. If you want targets you can plan your day around, [CalBudge](/) takes about a minute and goes further.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Calculator.net’s calorie calculator accurate?',
+        a: 'It uses standard equations, including Mifflin-St Jeor, which reviews have found the most reliable for healthy adults. Like any calculator, its biggest source of error is the activity estimate. Treat the result as a starting point and adjust after two to three weeks.',
+      },
+      {
+        q: 'Does Calculator.net split calories by meal?',
+        a: 'Its calculators give daily totals. The calorie calculator page shows fixed sample meal plans at 1,200, 1,500 and 2,000 calories, but not a split of your own target. CalBudge splits your target meal by meal, with macros for each.',
+      },
+    ],
+    calculator: { path: '/', label: 'Calculate my targets' },
+    related: ['best-free-calorie-and-macro-calculators', 'bmr-vs-tdee', 'calbudge-vs-myfitnesspal'],
   },
 ] as Article[]).map(a => ({ ...a, comparison: true }));

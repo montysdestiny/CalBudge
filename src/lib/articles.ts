@@ -5,6 +5,7 @@
 // Copy supports [label](/path) links, like pages.ts.
 
 import { CALORIE_PAGES } from '@/lib/calorieTargets';
+import { PROTEIN_PAGES } from '@/lib/proteinTargets';
 import { COMPARISONS } from '@/lib/comparisons';
 import type { SourceId } from '@/lib/sources';
 
@@ -40,7 +41,7 @@ export interface Article {
   /** Comparison pages are listed separately from guides. */
   comparison?: boolean;
   /** Pages in a series ("macros for N calories") get their own list. */
-  series?: 'calories';
+  series?: 'calories' | 'protein';
   /** The About page: no guide byline or breadcrumb. */
   about?: boolean;
   /** Published sources, listed under References (src/lib/sources.ts). */
@@ -173,6 +174,9 @@ const GUIDES: Article[] = [
       },
       {
         p: 'The bottom of the range covers most people. The top end is useful in a hard diet, when protein helps hold on to muscle and keeps you fuller.',
+      },
+      {
+        p: 'Worked numbers for one weight, with food amounts: protein for [50](/guides/how-much-protein-for-50-kg), [60](/guides/how-much-protein-for-60-kg), [70](/guides/how-much-protein-for-70-kg), [80](/guides/how-much-protein-for-80-kg), [90](/guides/how-much-protein-for-90-kg), [100](/guides/how-much-protein-for-100-kg) and [110 kg](/guides/how-much-protein-for-110-kg).',
       },
       { h2: 'Keep protein the same when you cut' },
       {
@@ -341,7 +345,7 @@ const GUIDES: Article[] = [
         },
       },
       {
-        p: 'Skipping breakfast instead gives about 670 calories each at lunch and dinner, and 285 for each of the three smaller meals. In the calculator, tap the × on any meal and this happens for you.',
+        p: 'Skipping breakfast instead gives about 670 calories each at lunch and dinner, and 285 for each of the three smaller meals. In the calculator, tap the × on any meal and this happens for you. Eating in a short window? See [how to split calories for intermittent fasting](/guides/intermittent-fasting-calories-per-meal).',
       },
       { h2: 'Does meal timing matter?' },
       {
@@ -374,6 +378,83 @@ const GUIDES: Article[] = [
     calculator: { path: '/meal-calorie-calculator', label: 'Get my meal split' },
     related: ['how-much-protein-per-day', 'how-many-calories-to-lose-weight', 'bmr-vs-tdee'],
     sources: ['schoenfeld2018', 'jager2017'],
+  },
+  {
+    slug: 'intermittent-fasting-calories-per-meal',
+    linkLabel: 'Intermittent fasting: calories per meal',
+    title: 'Intermittent Fasting: How to Split Your Calories (16:8) | CalBudge',
+    description:
+      'How to split your daily calories and protein when you eat in a short window, such as 16:8. Worked splits for 1,800 to 2,500 calories across two meals, or two meals and a snack.',
+    h1: 'Intermittent fasting: how to split your calories',
+    dek: 'Fewer meals means bigger meals. Here is how big, with real numbers for two meals or two meals and a snack.',
+    ogTitle: 'Intermittent fasting calories',
+    ogSubtitle: 'How to split a 16:8 day',
+    published: '2026-11-29',
+    readMinutes: 4,
+    shortAnswer:
+      'Fasting does not change how many calories you need, only when you eat them. Keep your usual daily target and divide it across the meals in your eating window: on 2,000 calories, that is about 1,005 each for two meals, or about 825, 825 and 355 for two meals and a snack. Get most of your protein into those meals too.',
+    body: [
+      { h2: 'Your calorie target stays the same' },
+      {
+        p: 'Intermittent fasting, such as 16:8 (eating within an eight-hour window), is a way of timing food, not a different calorie budget. In a year-long trial, people who ate within an eight-hour window lost about the same weight as people who ate the same calories at any time of day. So start from your normal target: [work out your calories](/) first, then fit them into your window.',
+      },
+      { h2: 'Two meals and a snack' },
+      {
+        p: 'The most common 16:8 day: lunch, dinner and one snack. Here is how CalBudge splits common targets when breakfast and the training snacks are skipped:',
+      },
+      {
+        table: {
+          columns: ['Daily target', 'Lunch', 'Dinner', 'Snack'],
+          rows: [
+            ['1,800', '740', '740', '320'],
+            ['2,000', '825', '825', '355'],
+            ['2,200', '905', '905', '385'],
+            ['2,500', '1,030', '1,030', '445'],
+          ],
+          caption: 'Each meal is rounded to the nearest 5 calories, so a row can be a few calories off the target.',
+        },
+      },
+      { h2: 'Two meals only' },
+      {
+        table: {
+          columns: ['Daily target', 'Each meal'],
+          rows: [
+            ['1,800', '905'],
+            ['2,000', '1,005'],
+            ['2,200', '1,100'],
+            ['2,500', '1,255'],
+          ],
+          caption: 'Rounded to the nearest 5 calories.',
+        },
+      },
+      {
+        p: 'A 1,000-calorie meal is a lot of food for some people. If two meals leave you overfull or hungry late at night, a snack in the window usually makes the day easier to stick to.',
+      },
+      { h2: 'Protein is the part to plan' },
+      {
+        p: 'Your daily protein target matters most, and fewer meals means more protein in each one. At 75 kg, CalBudge sets 135 g a day (1.8 g per kg). Over two meals that is about 65 to 70 g each, which is a large portion of meat, fish, tofu or dairy. A protein-rich snack in the window takes the pressure off. See [how much protein you need](/guides/how-much-protein-per-day).',
+      },
+      {
+        tip: 'Training fasted? Try to train near the start of your window, or have your snack before the session, so you are not lifting on an empty stomach late in the fast.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need fewer calories when intermittent fasting?',
+        a: 'No. Your energy needs depend on your body and activity, not on when you eat. Fasting helps some people eat less overall because there are fewer chances to snack, but the target itself is the same.',
+      },
+      {
+        q: 'Is intermittent fasting better for fat loss?',
+        a: 'Not when calories are the same. A year-long trial found time-restricted eating gave about the same weight loss as eating the same calories across the day. Choose it if it makes your target easier to hit.',
+      },
+      {
+        q: 'How do I set up a fasting split in CalBudge?',
+        a: 'Work out your target, then tap × on the meals outside your window, such as breakfast and the training snacks. Their calories move to the meals you keep.',
+      },
+    ],
+    calculator: { path: '/meal-calorie-calculator', label: 'Get my meal split' },
+    related: ['how-to-split-calories-across-meals', 'how-much-protein-per-day', 'how-many-calories-to-lose-weight'],
+    sources: ['liu2022', 'schoenfeld2018', 'jager2017'],
   },
   {
     slug: 'not-losing-weight-in-calorie-deficit',
@@ -537,7 +618,7 @@ const GUIDES: Article[] = [
 ];
 
 /** Guides, then comparisons (src/lib/comparisons.ts), then the calorie series (src/lib/calorieTargets.ts). */
-export const ARTICLES: Article[] = [...GUIDES, ...COMPARISONS, ...CALORIE_PAGES];
+export const ARTICLES: Article[] = [...GUIDES, ...COMPARISONS, ...CALORIE_PAGES, ...PROTEIN_PAGES];
 
 /** The About page (/about): who runs CalBudge, how it works, and its sources. */
 export const ABOUT: Article = {

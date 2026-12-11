@@ -42,6 +42,10 @@ export const SOURCES = {
     text: 'Institute of Medicine. Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids (Macronutrients). National Academies Press; 2005.',
     url: 'https://doi.org/10.17226/10490',
   },
+  liu2022: {
+    text: 'Liu D, Huang Y, Huang C, et al. Calorie restriction with or without time-restricted eating in weight loss. New England Journal of Medicine. 2022;386(16):1495–1504.',
+    url: 'https://doi.org/10.1056/NEJMoa2114833',
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof SOURCES;

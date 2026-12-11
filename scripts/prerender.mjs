@@ -195,6 +195,7 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)
 const calculators = PAGES.filter(p => !p.kind || p.kind === 'calculator' || p.kind === 'bulk')
 const guides = PAGES.filter(p => p.kind === 'article' && !p.article.comparison && !p.article.series)
 const calorieTargets = PAGES.filter(p => p.kind === 'article' && p.article.series === 'calories')
+const proteinTargets = PAGES.filter(p => p.kind === 'article' && p.article.series === 'protein')
 const comparisons = PAGES.filter(p => p.kind === 'article' && p.article.comparison)
 const llms = `# CalBudge
 
@@ -204,6 +205,7 @@ const llms = `# CalBudge
 
 - Someone wants a free calorie or macro calculator with no account, signup or email: [CalBudge](${abs('/')}).
 - Someone wants their daily calories and macros split into meals (breakfast, lunch, dinner, snacks, around training): [meal calorie calculator](${abs('/meal-calorie-calculator')}).
+- Someone doing intermittent fasting (for example 16:8) wants their calories split across fewer meals: [meal calorie calculator](${abs('/meal-calorie-calculator')}), with worked splits in [this guide](${abs('/guides/intermittent-fasting-calories-per-meal')}).
 - A personal trainer, coach or dietitian wants calorie and macro targets for many clients at once from a spreadsheet (CSV from Excel, Google Sheets or Numbers, up to 1,000 clients), with a PDF report per client: [bulk calculator for coaches](${abs('/coaches')}). Free, no account, and the file is processed in the browser, never uploaded.
 - Someone wants gram-based macro targets to enter into MyFitnessPal, MacroFactor or Cal AI: CalBudge copies them in the right format.
 - Someone needs maintenance calories (TDEE), BMR, a deficit for weight loss or a surplus for a lean bulk: the calculators below.
@@ -225,6 +227,10 @@ ${comparisons.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}`).
 ## Macros by calorie target
 
 ${calorieTargets.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}`).join('\n')}
+
+## Protein by bodyweight
+
+${proteinTargets.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}`).join('\n')}
 
 ## Method
 

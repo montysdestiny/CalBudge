@@ -5,12 +5,26 @@ import { computeMacroSplit, computeMealSplit, redistributeMealSplit } from '@/li
 // same code as the calculator, so the pages can never drift from the tool.
 // Keep the list short: a page per common target, not one per number.
 
-export const CALORIE_TARGETS = [1500, 1800, 2000, 2200, 2500, 3000];
+// Expanded 2026-12-10 to the targets people search for (1,200-1,900 in steps of 100, and common higher ones).
+export const CALORIE_TARGETS = [1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2800, 3000, 3500];
+const ORIGINAL = new Set([1500, 1800, 2000, 2200, 2500, 3000]);
 const WEIGHTS = [55, 65, 75, 85, 95];
 const REF_WEIGHT = 70;
 const SNACKS = ['Snack', 'Pre-workout', 'Post-workout'];
 
 const n = (x: number) => x.toLocaleString('en-US');
+
+/** The same split with protein at 2.2 g/kg (the top of the range, for a hard cut or lots of training). */
+function highProtein(weightKg: number, kcal: number) {
+  let proteinKcal = Math.round(2.2 * weightKg) * 4;
+  let fatKcal = Math.round(kcal * 0.25);
+  if (proteinKcal + fatKcal > kcal) {
+    const scale = kcal / (proteinKcal + fatKcal);
+    proteinKcal = Math.round(proteinKcal * scale);
+    fatKcal = Math.round(fatKcal * scale);
+  }
+  return { proteinG: Math.round(proteinKcal / 4), fatG: Math.round(fatKcal / 9), carbsG: Math.round(Math.max(0, kcal - proteinKcal - fatKcal) / 4) };
+}
 export const caloriesSlug = (kcal: number) => `macros-for-${kcal}-calories`;
 
 function page(kcal: number, i: number): Article {
@@ -32,7 +46,7 @@ function page(kcal: number, i: number): Article {
     dek: `Protein, carbohydrate and fat targets for a ${k}-calorie day at different bodyweights, and how to split it into three to six meals.`,
     ogTitle: `Macros for ${k} calories`,
     ogSubtitle: 'Protein, carbs and fat, meal by meal',
-    published: '2026-11-21',
+    published: ORIGINAL.has(kcal) ? '2026-11-21' : '2026-12-10',
     readMinutes: 3,
     shortAnswer: `On ${k} calories a day, a good starting split for a 70 kg person is about ${ref.proteinG} g protein, ${ref.carbsG} g carbohydrates and ${ref.fatG} g fat: protein at 1.8 g per kg of bodyweight, fat at 25% of calories, and carbohydrates for the rest. Protein depends on your weight, so check your row in the table below.`,
     body: [
@@ -50,6 +64,28 @@ function page(kcal: number, i: number): Article {
           caption: `Each row adds up to about ${k} calories (protein and carbohydrates 4 kcal per gram, fat 9).`,
         },
       },
+      { h2: `High-protein version of ${k} calories` },
+      {
+        p: `In a hard cut, or with a lot of training, protein at the top of the range (2.2 g per kg) helps hold on to muscle and keeps hunger down. Fat stays at 25%, so the extra protein comes out of carbohydrates.`,
+      },
+      {
+        table: {
+          columns: ['Bodyweight', 'Protein', 'Carbs', 'Fat'],
+          rows: WEIGHTS.map(w => {
+            const m = highProtein(w, kcal);
+            return [`${w} kg (${Math.round(w * 2.20462)} lb)`, `${m.proteinG} g`, `${m.carbsG} g`, `${m.fatG} g`];
+          }),
+          caption: `Protein at 2.2 g/kg. If protein would take more than three quarters of the calories, every macro is scaled down to fit ${k}.`,
+        },
+      },
+      ...(kcal <= 1400
+        ? [
+            { h2: `Is ${k} calories too low?` },
+            {
+              p: `${k} calories is close to the floor most guidelines use: around 1,200 a day, and never below about 1.2 times your BMR. It can suit a small, less active person losing weight, but for most people it is an aggressive deficit. Signs it is too low: constant hunger, poor sleep, training getting much harder, or weight loss faster than about 1% of bodyweight a week. Check your own numbers with the [calorie deficit calculator](/calorie-deficit-calculator) first, and talk to a doctor or dietitian before going this low if you have a medical condition.`,
+            },
+          ]
+        : []),
       { h2: `How to split ${k} calories into meals` },
       {
         table: {

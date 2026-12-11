@@ -81,6 +81,14 @@
       "destination": "/guides/calbudge-vs-cronometer.html"
     },
     {
+      "source": "/guides/calbudge-vs-calculator-net",
+      "destination": "/guides/calbudge-vs-calculator-net.html"
+    },
+    {
+      "source": "/guides/intermittent-fasting-calories-per-meal",
+      "destination": "/guides/intermittent-fasting-calories-per-meal.html"
+    },
+    {
       "source": "/meal-calorie-calculator",
       "destination": "/meal-calorie-calculator.html"
     },
@@ -115,6 +123,78 @@
     {
       "source": "/guides/macros-for-3000-calories",
       "destination": "/guides/macros-for-3000-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-1200-calories",
+      "destination": "/guides/macros-for-1200-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-1300-calories",
+      "destination": "/guides/macros-for-1300-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-1400-calories",
+      "destination": "/guides/macros-for-1400-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-1600-calories",
+      "destination": "/guides/macros-for-1600-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-1700-calories",
+      "destination": "/guides/macros-for-1700-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-1900-calories",
+      "destination": "/guides/macros-for-1900-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-2100-calories",
+      "destination": "/guides/macros-for-2100-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-2300-calories",
+      "destination": "/guides/macros-for-2300-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-2400-calories",
+      "destination": "/guides/macros-for-2400-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-2800-calories",
+      "destination": "/guides/macros-for-2800-calories.html"
+    },
+    {
+      "source": "/guides/macros-for-3500-calories",
+      "destination": "/guides/macros-for-3500-calories.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-50-kg",
+      "destination": "/guides/how-much-protein-for-50-kg.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-60-kg",
+      "destination": "/guides/how-much-protein-for-60-kg.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-70-kg",
+      "destination": "/guides/how-much-protein-for-70-kg.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-80-kg",
+      "destination": "/guides/how-much-protein-for-80-kg.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-90-kg",
+      "destination": "/guides/how-much-protein-for-90-kg.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-100-kg",
+      "destination": "/guides/how-much-protein-for-100-kg.html"
+    },
+    {
+      "source": "/guides/how-much-protein-for-110-kg",
+      "destination": "/guides/how-much-protein-for-110-kg.html"
     }
   ],
   "headers": [

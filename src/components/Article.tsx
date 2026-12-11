@@ -221,6 +221,15 @@ export function GuidesIndex({ page }: { page: LandingPage }) {
             </li>
           ))}
         </ul>
+        <h2 className="mt-16 text-[1.75rem] leading-tight font-medium tracking-tight text-ink">Protein by bodyweight</h2>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-text">How much protein to eat a day and per meal at your weight, by goal, with food amounts.</p>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {ARTICLES.filter(a => a.series === 'protein').map(a => (
+            <li key={a.slug}>
+              <a href={articlePath(a.slug)} className="inline-block rounded-full bg-card px-4 py-2 text-sm font-medium text-ink shadow-ring hover:shadow-[0_0_0_1px_var(--color-ink)]">{a.linkLabel}</a>
+            </li>
+          ))}
+        </ul>
       </Container>
       <CalculatorCta path="/" label="Calculate my budget" />
     </>
