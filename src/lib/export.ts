@@ -31,7 +31,7 @@ function flattenFlipCards(node: HTMLElement) {
 // to it. Added for the capture and removed straight after.
 function addCreditFooter(node: HTMLElement) {
   const footer = document.createElement('div');
-  footer.textContent = 'Made with CalBudge · cal-budge.vercel.app';
+  footer.textContent = 'Made with CalBudge · calbudge.com';
   Object.assign(footer.style, {
     marginTop: '16px',
     paddingTop: '12px',

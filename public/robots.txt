@@ -20,4 +20,4 @@ User-agent: DuckAssistBot
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://cal-budge.vercel.app/sitemap.xml
+Sitemap: https://calbudge.com/sitemap.xml

@@ -64,7 +64,7 @@ function html(page) {
     <div class="rule"></div>
     <div class="sub">${escapeHtml(page.ogSubtitle)}</div>
   </div>
-  <div class="foot">cal-budge.vercel.app · Free, no signup</div>
+  <div class="foot">calbudge.com · Free, no signup</div>
 </div></body></html>`
 }
 

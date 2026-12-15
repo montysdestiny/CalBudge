@@ -55,7 +55,7 @@ export function buildBulkReport(results: ClientResult[], fonts?: ReportFonts): j
     const lines: string[] = pdf.splitTextToSize(DISCLAIMER, W - MARGIN * 2);
     pdf.text(lines, MARGIN, H - 40 - (lines.length - 1) * 10);
     pdf.setFont(FONT, 'bold');
-    pdf.text('Made with CalBudge · cal-budge.vercel.app', MARGIN, H - 22);
+    pdf.text('Made with CalBudge · calbudge.com', MARGIN, H - 22);
     pdf.setFont(FONT, 'normal');
     pdf.text(`Page ${pdf.getNumberOfPages()}`, W - MARGIN, H - 22, { align: 'right' });
   };

@@ -6,7 +6,7 @@
 import type { Goal } from '@/lib/calc';
 import { ABOUT, ARTICLES, type Article, articlePath } from '@/lib/articles';
 
-export const SITE_URL = 'https://cal-budge.vercel.app';
+export const SITE_URL = 'https://calbudge.com';
 
 export interface LandingPage {
   /** URL path, '/' for the homepage. */
