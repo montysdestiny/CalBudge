@@ -379,7 +379,8 @@ export const COMPARISONS: Article[] = ([
     ogTitle: 'CalBudge vs Calculator.net',
     ogSubtitle: 'Two free calculators compared',
     published: '2026-11-29',
-    readMinutes: 3,
+    updated: '2026-12-21',
+    readMinutes: 4,
     shortAnswer:
       'Calculator.net has separate calorie and macro calculators that use a six-level activity dropdown, from Sedentary to Extra Active. CalBudge works out activity from your gym and cardio sessions and daily steps, then gives calories, macros and a meal-by-meal split in one place. Both are free with no signup; Calculator.net also offers Revised Harris-Benedict.',
     body: [
@@ -399,6 +400,25 @@ export const COMPARISONS: Article[] = ([
           ],
           caption: `Calculator.net details from its calorie and macro calculator pages, checked ${CHECKED}.`,
         },
+      },
+      { h2: 'Worked example: one man, three labels' },
+      {
+        p: 'Take a 30-year-old man, 180 cm and 80 kg. He has a desk job, lifts three times a week, does one cardio session and walks about 6,000 steps a day. Mifflin-St Jeor puts his BMR at about 1,780 calories. Both calculators agree on that part.',
+      },
+      {
+        table: {
+          columns: ['If he picks…', 'Multiplier', 'Maintenance'],
+          rows: [
+            ['Lightly active', '1.375', 'about 2,450'],
+            ['Moderately active', '1.465', 'about 2,610'],
+            ['Active', '1.55', 'about 2,760'],
+            ['CalBudge (3 gym, 1 cardio, 6,000 steps)', '1.446', 'about 2,575'],
+          ],
+          caption: 'Standard activity multipliers used by label-based calculators, rounded to the nearest 5 to 10 calories.',
+        },
+      },
+      {
+        p: 'All three labels describe him reasonably well, yet they are about 310 calories a day apart. Over a month that is roughly 9,000 calories, enough to turn a planned cut into maintenance. CalBudge avoids the guess by counting his sessions and nudging the result for his step count, which is lower than most people who train that often.',
       },
       { h2: 'Where Calculator.net is better' },
       {
