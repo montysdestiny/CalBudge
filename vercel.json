@@ -3,7 +3,12 @@
   "redirects": [
     {
       "source": "/:path((?!google30266377e19d82b6\\.html$).*)",
-      "has": [{ "type": "host", "value": "cal-budge.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "cal-budge.vercel.app"
+        }
+      ],
       "destination": "https://calbudge.com/:path",
       "permanent": true
     },
@@ -201,6 +206,34 @@
     {
       "source": "/guides/how-much-protein-for-110-kg",
       "destination": "/guides/how-much-protein-for-110-kg.html"
+    },
+    {
+      "source": "/pro",
+      "destination": "/pro.html"
+    },
+    {
+      "source": "/pro/one-place",
+      "destination": "/pro/one-place.html"
+    },
+    {
+      "source": "/pro/sunday-admin",
+      "destination": "/pro/sunday-admin.html"
+    },
+    {
+      "source": "/pro/admin-hours",
+      "destination": "/pro/admin-hours.html"
+    },
+    {
+      "source": "/guides/what-is-calbudge-pro",
+      "destination": "/guides/what-is-calbudge-pro.html"
+    },
+    {
+      "source": "/guides/agentic-ai-for-coaches",
+      "destination": "/guides/agentic-ai-for-coaches.html"
+    },
+    {
+      "source": "/guides/calbudge-pro-features",
+      "destination": "/guides/calbudge-pro-features.html"
     }
   ],
   "headers": [
@@ -209,7 +242,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://*.google.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://*.google.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https:; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://*.google.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; connect-src 'self' https://assets.mailerlite.com https://formspree.io https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://*.google.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https:; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
         },
         {
           "key": "Referrer-Policy",

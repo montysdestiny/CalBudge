@@ -86,6 +86,7 @@ for (const page of PAGES) {
   html = setTag(html, /(<title>)[^<]*(<\/title>)/, title)
   html = setTag(html, /(<meta name="description" content=")[^"]*(")/, description)
   html = setTag(html, /(<link rel="canonical" href=")[^"]*(")/, url)
+  if (page.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n  </head>')
   html = setTag(html, /(<meta property="og:title" content=")[^"]*(")/, title)
   html = setTag(html, /(<meta property="og:description" content=")[^"]*(")/, description)
   html = setTag(html, /(<meta property="og:url" content=")[^"]*(")/, url)
@@ -181,7 +182,7 @@ for (const page of PAGES) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map(p => {
+${PAGES.filter(p => !p.noindex).map(p => {
   const lastmod = p.article ? `\n    <lastmod>${p.article.updated ?? p.article.published}</lastmod>` : ''
   return `  <url>\n    <loc>${abs(p.path)}</loc>${lastmod}\n  </url>`
 }).join('\n')}

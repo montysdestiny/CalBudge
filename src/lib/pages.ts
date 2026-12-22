@@ -5,6 +5,7 @@
 
 import type { Goal } from '@/lib/calc';
 import { ABOUT, ARTICLES, type Article, articlePath } from '@/lib/articles';
+import { PRO_ADS, PRO_FAQ } from '@/lib/pro';
 
 export const SITE_URL = 'https://calbudge.com';
 
@@ -28,7 +29,11 @@ export interface LandingPage {
   /** 'bulk' renders the coaches' CSV tool instead of the single-person
    *  calculator; 'privacy' renders the privacy policy; 'article' renders a
    *  guide from articles.ts; 'guides' is the list of guides. */
-  kind?: 'calculator' | 'bulk' | 'privacy' | 'article' | 'guides' | 'about';
+  kind?: 'calculator' | 'bulk' | 'privacy' | 'article' | 'guides' | 'about' | 'pro' | 'pro-ad';
+  /** Which Meta-ad landing page (kind 'pro-ad', src/lib/pro.ts). */
+  proAd?: 'contrarian' | 'pain' | 'question';
+  /** Kept out of search results and the sitemap (ad landing pages). */
+  noindex?: boolean;
   /** The guide shown on an 'article' page. */
   article?: Article;
   /** Goal pre-selected on the goal step when started from this page. */
@@ -586,6 +591,41 @@ export const PAGES: LandingPage[] = [
     sections: [],
     faqs: ABOUT.faqs,
   },
+  {
+    path: '/pro',
+    kind: 'pro',
+    ogTitle: 'CalBudge Pro: coaching without the admin',
+    ogSubtitle: 'Early access · demo opens February 2027',
+    linkLabel: 'CalBudge Pro',
+    title: 'CalBudge Pro: The Coaching App With AI Agents | Early Access',
+    description:
+      'CalBudge Pro puts clients, plans, check-ins, bookings, payments and follow-up emails for coaches in one place. Join early access; the demo opens in February.',
+    h1: 'CalBudge Pro: the coaching app that does the admin',
+    h1Accent: 'does the admin',
+    intro:
+      'Clients, meal and training plans, check-ins, bookings, payments and the emails that bring new clients in, in one place. AI agents handle the follow-ups, and nothing goes out without your say-so.',
+    cta: 'Get early access',
+    sections: [],
+    faqs: PRO_FAQ,
+  },
+  ...(['contrarian', 'pain', 'question'] as const).map(
+    (k): LandingPage => ({
+      path: `/pro/${k === 'contrarian' ? 'one-place' : k === 'pain' ? 'sunday-admin' : 'admin-hours'}`,
+      kind: 'pro-ad',
+      proAd: k,
+      noindex: true,
+      ogTitle: PRO_ADS[k].h1,
+      ogSubtitle: 'CalBudge Pro · early access',
+      linkLabel: 'CalBudge Pro',
+      title: `${PRO_ADS[k].h1} | CalBudge Pro`,
+      description: PRO_ADS[k].intro.slice(0, 155),
+      h1: PRO_ADS[k].h1,
+      intro: PRO_ADS[k].intro,
+      cta: PRO_ADS[k].cta,
+      sections: [],
+      faqs: PRO_FAQ.slice(0, 4),
+    }),
+  ),
   ...ARTICLES.map(
     (a): LandingPage => ({
       path: articlePath(a.slug),

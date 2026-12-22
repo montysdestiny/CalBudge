@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Faq } from '@/components/HomeContent';
+import EarlyAccessForm from '@/components/EarlyAccessForm';
 import RichText from '@/components/RichText';
 import { Container, revealDelay } from '@/components/Section';
 import { ARTICLES, type Article, type ArticleBlock, articlePath, findArticle } from '@/lib/articles';
@@ -123,7 +124,7 @@ export function ArticlePage({ page }: { page: LandingPage }) {
       <Container className="max-w-3xl pt-12 sm:pt-16">
         {!a.about && (
           <nav aria-label="Breadcrumb" className="text-sm text-hint-text">
-            <a href="/guides" className="hover:text-ink">Guides</a>
+            {a.pro ? <a href="/pro" className="hover:text-ink">CalBudge Pro</a> : <a href="/guides" className="hover:text-ink">Guides</a>}
           </nav>
         )}
         <h1 className="mt-3 text-[2.25rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-ink sm:text-[3rem]">{a.h1}</h1>
@@ -168,10 +169,18 @@ export function ArticlePage({ page }: { page: LandingPage }) {
           </section>
         )}
 
-        <p className="mt-12 border-t border-line pt-5 text-sm leading-relaxed text-hint-text">
+        {a.pro && (
+          <section aria-labelledby="pro-signup" className="mt-12 rounded-2xl bg-card p-6 shadow-ring">
+            <h2 id="pro-signup" className="text-lg font-medium text-ink">Get the demo first</h2>
+            <p className="mt-1 mb-4 text-sm text-muted-text">The early-access list gets the CalBudge Pro demo in February 2027, before anyone else.</p>
+            <EarlyAccessForm source="article" />
+          </section>
+        )}
+
+        {!a.pro && <p className="mt-12 border-t border-line pt-5 text-sm leading-relaxed text-hint-text">
           This guide is general information, not medical advice. If you have a medical condition, are pregnant or have a
           history of disordered eating, talk to a doctor or registered dietitian before changing how you eat.
-        </p>
+        </p>}
       </Container>
 
       <Faq items={a.faqs} />

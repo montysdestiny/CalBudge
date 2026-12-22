@@ -7,12 +7,13 @@ import { CONSENT_STORAGE_KEY } from '@/lib/consent';
 // and the Content-Security-Policy in vercel.json that limits where the page
 // can send data. Bump LAST_UPDATED when anything here changes.
 
-const LAST_UPDATED = '31 October 2026';
+const LAST_UPDATED = '22 December 2026';
 
 const SECTIONS = [
   'Your calculator answers',
   'Client files on the coaches page',
   'What we do collect',
+  'The email list',
   'What’s stored on your device',
   'Who processes data for us',
   'Your rights',
@@ -75,9 +76,10 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
           <h1 className="animate-block-in font-display text-5xl leading-none font-bold tracking-[-0.03em] text-paper sm:text-7xl">Privacy policy</h1>
           <p className="mt-4 text-sm text-onink-text">Last updated {LAST_UPDATED}</p>
           <p className="mt-8 max-w-3xl border-l-2 border-accent pl-5 text-lg leading-relaxed text-paper">
-            <strong className="font-bold text-accent">The short version:</strong> CalBudge has no accounts and no database. Your calculator answers and any
+            <strong className="font-bold text-accent">The short version:</strong> CalBudge has no accounts. Your calculator answers and any
             client file you open on the coaches page are processed in your browser. They are never uploaded to us and
-            never stored. Google Analytics only runs if you accept cookies.
+            never stored, unless you choose to email yourself your numbers or join the CalBudge Pro list. Google Analytics
+            only runs if you accept cookies.
           </p>
         </Container>
       </section>
@@ -173,6 +175,21 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
         details to deliver the pages and protect the site from abuse.
       </P>
 
+      <H2>The email list</H2>
+      <P>
+        If you join the CalBudge Pro early-access list, or ask us to email you your numbers, we receive your email
+        address, your first name if you give it, the page you signed up on, and (for “email me my numbers”) your
+        calorie target, maintenance, macros and goal. Nothing else from the calculator is sent.
+      </P>
+      <List
+        items={[
+          <>We use them to send you your numbers and CalBudge Pro news and offers: about one email every 3 days until the demo opens in February 2027, then launch emails.</>,
+          <>The legal basis is your consent, given with the tick box. Every email has an unsubscribe link, and unsubscribing stops all of them.</>,
+          <>We keep your details until you unsubscribe, then delete them within 30 days.</>,
+          <>Your address is stored by our email provider and in our own inbox, which our outreach software reads to keep a list of who signed up. It is never sold or shared.</>,
+        ]}
+      />
+
       <H2>What’s stored on your device</H2>
       <P>
         One item in your browser’s local storage,{' '}
@@ -193,10 +210,16 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
           <>
             <Strong>Google LLC</Strong> provides Google Analytics (only if you consent) and the ads (Google AdSense).
           </>,
+          <>
+            <Strong>MailerLite (UAB MailerLite, Lithuania)</Strong> stores the email list and sends the emails, only if you sign up.
+          </>,
+          <>
+            <Strong>Formspree, Inc.</Strong> forwards each sign-up to our inbox, only if you sign up.
+          </>,
         ]}
       />
       <P>
-        They are based in the United States, so this data may be processed there. We don’t sell data or share it with
+        Most are based in the United States, so this data may be processed there. We don’t sell data or share it with
         anyone else.
       </P>
 
@@ -204,7 +227,7 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
       <P>
         Depending on where you live (for example under the UK or EU GDPR), you can ask to access, correct or delete
         personal data about you, object to its use, or withdraw consent. Because we don’t have accounts or store your
-        answers, we usually hold nothing that we can link to you. You can also complain to your local data protection
+        answers, we usually hold nothing that we can link to you, unless you joined the email list. You can also complain to your local data protection
         authority.
       </P>
 

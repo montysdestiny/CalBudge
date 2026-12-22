@@ -15,6 +15,8 @@ import BudgetRings from '@/components/kokonutui/budget-rings';
 import ExportAppCard from '@/components/kokonutui/export-app-card';
 import BulkEstimator from '@/components/BulkEstimator';
 import CookieBanner from '@/components/CookieBanner';
+import EarlyAccessForm from '@/components/EarlyAccessForm';
+import { ProAdPage, ProAnnouncement } from '@/components/ProPage';
 import { ArticlePage, GuidesIndex } from '@/components/Article';
 import HomeContent from '@/components/HomeContent';
 import PrivacyPolicy from '@/components/PrivacyPolicy';
@@ -126,7 +128,7 @@ export default function App({ page }: { page: LandingPage }) {
   const imperial = state.unitSystem === 'imperial';
   const isBulk = page.kind === 'bulk';
   const isPrivacy = page.kind === 'privacy';
-  const isGuide = page.kind === 'article' || page.kind === 'guides' || page.kind === 'about';
+  const isGuide = page.kind === 'article' || page.kind === 'guides' || page.kind === 'about' || page.kind === 'pro' || page.kind === 'pro-ad';
   // Pages without the single-person wizard: the logo just goes home.
   const standalone = isBulk || isPrivacy || isGuide;
 
@@ -209,6 +211,7 @@ export default function App({ page }: { page: LandingPage }) {
                   <a href="/" className="hover:text-ink">Calculator</a>
                   <a href="/guides" className="hover:text-ink">Guides</a>
                   <a href="/coaches" className="hover:text-ink">For coaches</a>
+                  <a href="/pro" className="hover:text-ink">CalBudge Pro</a>
                 </>
               ) : (
                 <>
@@ -218,6 +221,7 @@ export default function App({ page }: { page: LandingPage }) {
                   <a href="#faq" className="hover:text-ink">FAQ</a>
                   <a href="/guides" className="hover:text-ink">Guides</a>
                   <a href="/coaches" className="hover:text-ink">For coaches</a>
+                  <a href="/pro" className="hover:text-ink">CalBudge Pro</a>
                 </>
               )}
             </nav>
@@ -254,6 +258,10 @@ export default function App({ page }: { page: LandingPage }) {
           <ArticlePage page={page} />
         ) : page.kind === 'guides' ? (
           <GuidesIndex page={page} />
+        ) : page.kind === 'pro' ? (
+          <ProAnnouncement page={page} />
+        ) : page.kind === 'pro-ad' ? (
+          <ProAdPage page={page} />
         ) : stepId === 'welcome' ? (
           <HomeContent page={page} onStart={start} />
         ) : isResult ? (
@@ -455,7 +463,7 @@ export default function App({ page }: { page: LandingPage }) {
           </nav>
           <div>
             <div className="text-sm font-medium text-ink">About your data</div>
-            <p className="mt-3 text-sm leading-relaxed">Your answers and client files stay in your browser. Nothing is uploaded or stored.</p>
+            <p className="mt-3 text-sm leading-relaxed">Your answers and client files stay in your browser and are never uploaded. Nothing is stored unless you sign up for email.</p>
             <div className="mt-3 flex flex-col items-start gap-2 text-sm">
               <a href="/about" className="underline underline-offset-2 hover:text-ink">About CalBudge</a>
               <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
@@ -1125,6 +1133,20 @@ function StepResult({
       </div>
       <ErrorText>{exportError}</ErrorText>
       <ErrorText>{linkStatus === 'failed' ? "Couldn't copy the link. Try again." : ''}</ErrorText>
+
+      {!shared && (
+        <section aria-labelledby="save-numbers" className="mt-8 rounded-2xl bg-card p-5 shadow-ring sm:p-6">
+          <h2 id="save-numbers" className="text-lg font-medium text-ink">Save your numbers</h2>
+          <p className="mt-1 mb-4 text-sm text-muted-text">
+            We'll email you your targets so you have them on your phone, plus news about CalBudge Pro, the coaching app opening to early users in February.
+          </p>
+          <EarlyAccessForm
+            source="save_results"
+            cta="Email me my numbers"
+            numbers={{ kcal: X, tdee: tdeeRounded, proteinG: macros?.proteinG ?? null, carbsG: macros?.carbsG ?? null, fatG: macros?.fatG ?? null, goal: state.goal ?? 'maintain' }}
+          />
+        </section>
+      )}
 
       <div className="mt-6">
         <SkipLink onClick={onRestart}>Start over</SkipLink>

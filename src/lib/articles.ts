@@ -7,6 +7,7 @@
 import { CALORIE_PAGES } from '@/lib/calorieTargets';
 import { PROTEIN_PAGES } from '@/lib/proteinTargets';
 import { COMPARISONS } from '@/lib/comparisons';
+import { PRO_ARTICLES } from '@/lib/proArticles';
 import type { SourceId } from '@/lib/sources';
 
 export type ArticleBlock =
@@ -42,6 +43,8 @@ export interface Article {
   comparison?: boolean;
   /** Pages in a series ("macros for N calories") get their own list. */
   series?: 'calories' | 'protein';
+  /** CalBudge Pro launch articles: Pro breadcrumb and an early-access form. */
+  pro?: boolean;
   /** The About page: no guide byline or breadcrumb. */
   about?: boolean;
   /** Published sources, listed under References (src/lib/sources.ts). */
@@ -618,7 +621,7 @@ const GUIDES: Article[] = [
 ];
 
 /** Guides, then comparisons (src/lib/comparisons.ts), then the calorie series (src/lib/calorieTargets.ts). */
-export const ARTICLES: Article[] = [...GUIDES, ...COMPARISONS, ...CALORIE_PAGES, ...PROTEIN_PAGES];
+export const ARTICLES: Article[] = [...GUIDES, ...PRO_ARTICLES, ...COMPARISONS, ...CALORIE_PAGES, ...PROTEIN_PAGES];
 
 /** The About page (/about): who runs CalBudge, how it works, and its sources. */
 export const ABOUT: Article = {
