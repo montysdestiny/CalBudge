@@ -58,6 +58,7 @@ const COLUMNS: { name: string; required: string; notes: string }[] = [
 export default function BulkEstimator({ page }: { page: LandingPage }) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [pasted, setPasted] = useState('');
   const [results, setResults] = useState<ClientResult[]>([]);
   const [errors, setErrors] = useState<RowError[]>([]);
   const [fatal, setFatal] = useState<string | null>(null);
@@ -101,9 +102,14 @@ export default function BulkEstimator({ page }: { page: LandingPage }) {
       showFatal("That doesn't look like a CSV file. Save your spreadsheet as CSV and upload that.");
       return;
     }
-    const out = processCsv(decoded.text);
+    runText(decoded.text, 'file');
+  }
+
+  /** Same path for a file and for pasted rows (AI agents can paste but can't pick a local file). */
+  function runText(text: string, via: 'file' | 'paste') {
+    const out = processCsv(text);
     // Counts only: names and measurements never go to analytics.
-    track('coaches_upload', { clients: out.results.length, error_rows: out.errors.length, failed: out.fatal ? 1 : 0 });
+    track('coaches_upload', { clients: out.results.length, error_rows: out.errors.length, failed: out.fatal ? 1 : 0, via });
     setResults(out.results);
     setErrors(out.errors);
     setWarnings(out.warnings);
@@ -224,10 +230,39 @@ export default function BulkEstimator({ page }: { page: LandingPage }) {
                   }}
                 />
               </label>
+              <details className="mt-3 rounded-xl border border-line px-4 py-3" data-paste-csv>
+                <summary className="cursor-pointer text-sm font-medium text-ink">Or paste the rows instead</summary>
+                <p className="mt-2 text-xs text-muted-text">
+                  First line is the header: <code className="font-mono text-[0.75rem] break-all">{TEMPLATE_CSV.split(/\r?\n/)[0]}</code>
+                </p>
+                <label className="mt-2 block text-sm">
+                  <span className="sr-only">Client rows as CSV</span>
+                  <textarea
+                    name="clients_csv"
+                    rows={6}
+                    value={pasted}
+                    onChange={e => setPasted(e.target.value)}
+                    placeholder={TEMPLATE_CSV.split(/\r?\n/).slice(0, 2).join('\n')}
+                    className="w-full rounded-lg border border-input bg-card px-3 py-2 font-mono text-xs"
+                  />
+                </label>
+                <Button
+                  variant="outline"
+                  className="mt-2 py-2 text-sm"
+                  disabled={!pasted.trim()}
+                  onClick={() => {
+                    setFileName('Pasted rows');
+                    setPdfError('');
+                    runText(pasted, 'paste');
+                  }}
+                >
+                  Calculate
+                </Button>
+              </details>
               <p className="mt-3 flex gap-2 text-sm text-muted-text">
                 <Lock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                 <span>
-                  <span className="font-medium text-ink">Your file never leaves this device.</span> It's read in your browser,
+                  <span className="font-medium text-ink">Your file or pasted rows never leave this device.</span> They're read in your browser,
                   nothing is uploaded or stored, and the results disappear when you press Clear or close the tab.{' '}
                   <a href="/privacy" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
                     Privacy policy

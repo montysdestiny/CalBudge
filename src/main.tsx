@@ -6,9 +6,11 @@ import App from './App.tsx'
 import { loadGoogleAnalytics, readConsent } from './lib/consent'
 import { findPage } from './lib/pages'
 import { trackVisit } from './lib/umami'
+import { registerWebMcpTools } from './lib/webmcp'
 
 if (readConsent() === 'granted') loadGoogleAnalytics()
 trackVisit()
+registerWebMcpTools()
 
 // Shared plan links carry the user's inputs after the # (lib/share.ts).
 // Vercel Analytics reports the full URL by default, so strip the hash

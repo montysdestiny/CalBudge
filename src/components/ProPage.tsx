@@ -17,7 +17,7 @@ function SignupBand({ source, cta, heading }: { source: Parameters<typeof EarlyA
       <p className="mt-2 mb-6 max-w-xl text-onink-text">
         The demo opens to this list first, in February. Until then, about one email every 3 days on what’s being built and why.
       </p>
-      <EarlyAccessForm source={source} cta={cta} onInk />
+      <EarlyAccessForm source={source} cta={cta} onInk label="CalBudge Pro early access (bottom of page)" />
     </section>
   );
 }
@@ -33,7 +33,7 @@ export function ProAnnouncement({ page }: { page: LandingPage }) {
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-text">{page.intro}</p>
         <div className="mt-8 max-w-2xl">
-          <EarlyAccessForm source="early_access" />
+          <EarlyAccessForm source="early_access" label="CalBudge Pro early access (top of page)" />
         </div>
       </Container>
 
@@ -110,7 +110,7 @@ export function ProAdPage({ page }: { page: LandingPage }) {
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-text">{ad.intro}</p>
         <div className="mt-8">
-          <EarlyAccessForm source={ad.source} cta={ad.cta} />
+          <EarlyAccessForm source={ad.source} cta={ad.cta} label="CalBudge Pro early access (top of page)" />
         </div>
         {ad.blocks.map(b => (
           <section key={b.heading} className="mt-14">

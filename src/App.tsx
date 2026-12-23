@@ -143,7 +143,22 @@ export default function App({ page }: { page: LandingPage }) {
 
   function goTo(id: StepId) {
     setStepId(id);
+    // Same URL (a #plan= link stays intact); Back returns to the previous step.
+    if (typeof window !== 'undefined') window.history.pushState({ ...(window.history.state ?? {}), step: id }, '');
   }
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => { if (e.state?.step) setStepId(e.state.step as StepId); };
+    const onHash = () => {
+      const plan = decodePlan(window.location.hash);
+      if (!plan) return;
+      setState(plan);
+      setSharedView(true);
+      setStepId('result');
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onHash);
+    return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('hashchange', onHash); };
+  }, []);
 
   function editStep(editStepId: StepId) {
     truncateFrom(editStepId);
@@ -186,22 +201,21 @@ export default function App({ page }: { page: LandingPage }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-white/85 text-ink backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
-          <button
-            type="button"
-            onClick={() => {
-              if (standalone) {
-                window.location.href = '/';
-                return;
-              }
+          {/* A real link (crawlers and agents follow it); on calculator pages it also resets the wizard in place. */}
+          <a
+            href="/"
+            onClick={e => {
+              if (standalone || e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
               restart();
               goTo('welcome');
             }}
-            className="flex cursor-pointer items-center gap-2.5 border-none bg-transparent p-0 text-ink"
+            className="flex cursor-pointer items-center gap-2.5 text-ink no-underline"
             aria-label="CalBudge home"
           >
             <LogoMark />
             <span className="text-lg font-medium tracking-tight">CalBudge</span>
-          </button>
+          </a>
           {!inWizard && (
             <nav aria-label="Page sections" className="hidden items-center gap-7 text-sm text-muted-text md:flex">
               {isBulk ? (
@@ -586,17 +600,17 @@ function StepTdeeInput({ imperial, onContinue }: { imperial: boolean; onContinue
   const weightUnit = imperial ? 'lb' : 'kg';
 
   return (
-    <>
+    <form noValidate onSubmit={e => e.preventDefault()}>
       <h2 className="mb-5 font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">What's your daily expenditure?</h2>
       <Field label="TDEE (kcal/day)">
-        <NumberInput min={BOUNDS.tdee.min} max={BOUNDS.tdee.max} step={10} value={val} onChange={e => setVal(e.target.value)} />
+        <NumberInput name="tdee" min={BOUNDS.tdee.min} max={BOUNDS.tdee.max} step={10} value={val} onChange={e => setVal(e.target.value)} />
         <ErrorText>{error}</ErrorText>
       </Field>
       <Field label={`Bodyweight (${weightUnit}, optional)`} hint="Enables a macro estimate on your results.">
-        <NumberInput min={weightBounds.min} max={weightBounds.max} value={weight} onChange={e => setWeight(e.target.value)} />
+        <NumberInput name="weight" min={weightBounds.min} max={weightBounds.max} value={weight} onChange={e => setWeight(e.target.value)} />
         <ErrorText>{weightError}</ErrorText>
       </Field>
-      <Button
+      <Button type="submit"
         onClick={() => {
           const n = parseFloat(val);
           if (Number.isNaN(n) || n < BOUNDS.tdee.min || n > BOUNDS.tdee.max) {
@@ -616,7 +630,7 @@ function StepTdeeInput({ imperial, onContinue }: { imperial: boolean; onContinue
       >
         Continue
       </Button>
-    </>
+    </form>
   );
 }
 
@@ -677,34 +691,34 @@ function StepBasics({
   }
 
   return (
-    <>
+    <form noValidate onSubmit={e => e.preventDefault()}>
       <h2 className="mb-5 font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">Tell us about you</h2>
       <ToggleGroup label="Sex" value={sex} onChange={setSex} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} />
       <ErrorText>{errors.sex}</ErrorText>
       <div className="grid gap-x-4 sm:grid-cols-2">
       <Field label="Age (years)">
-        <NumberInput min={BOUNDS.age.min} max={BOUNDS.age.max} value={age} onChange={e => setAge(e.target.value)} />
+        <NumberInput name="age" min={BOUNDS.age.min} max={BOUNDS.age.max} value={age} onChange={e => setAge(e.target.value)} />
         <ErrorText>{errors.age}</ErrorText>
       </Field>
       <Field label={`Height (${heightUnit})`}>
-        <NumberInput min={heightBounds.min} max={heightBounds.max} value={height} onChange={e => setHeight(e.target.value)} />
+        <NumberInput name="height" min={heightBounds.min} max={heightBounds.max} value={height} onChange={e => setHeight(e.target.value)} />
         <ErrorText>{errors.height}</ErrorText>
       </Field>
       <Field label={`Weight (${weightUnit})`}>
-        <NumberInput min={weightBounds.min} max={weightBounds.max} value={weight} onChange={e => setWeight(e.target.value)} />
+        <NumberInput name="weight" min={weightBounds.min} max={weightBounds.max} value={weight} onChange={e => setWeight(e.target.value)} />
         <ErrorText>{errors.weight}</ErrorText>
       </Field>
       <Field label="Gym / strength sessions per week">
-        <NumberInput min={BOUNDS.sessionsPerWeek.min} max={BOUNDS.sessionsPerWeek.max} value={gym} onChange={e => setGym(e.target.value)} />
+        <NumberInput name="gym_sessions_per_week" min={BOUNDS.sessionsPerWeek.min} max={BOUNDS.sessionsPerWeek.max} value={gym} onChange={e => setGym(e.target.value)} />
         <ErrorText>{errors.gym}</ErrorText>
       </Field>
       <Field label="Cardio sessions per week">
-        <NumberInput min={BOUNDS.sessionsPerWeek.min} max={BOUNDS.sessionsPerWeek.max} value={cardio} onChange={e => setCardio(e.target.value)} />
+        <NumberInput name="cardio_sessions_per_week" min={BOUNDS.sessionsPerWeek.min} max={BOUNDS.sessionsPerWeek.max} value={cardio} onChange={e => setCardio(e.target.value)} />
         <ErrorText>{errors.cardio}</ErrorText>
       </Field>
       </div>
-      <Button onClick={submit}>Continue</Button>
-    </>
+      <Button type="submit" onClick={submit}>Continue</Button>
+    </form>
   );
 }
 
@@ -719,22 +733,22 @@ function StepOptional({ onContinue }: { onContinue: (vals: OptionalValues) => vo
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   return (
-    <>
+    <form noValidate onSubmit={e => e.preventDefault()}>
       <h2 className="mb-5 font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">A few optional details</h2>
       <p className="mb-5 text-sm text-muted-text">Each one makes your number more accurate. Skip any you don't know and we'll use standard defaults.</p>
       <Field label="Average daily steps" hint="Refines your activity multiplier.">
-        <NumberInput min={BOUNDS.steps.min} max={BOUNDS.steps.max} value={steps} onChange={e => setSteps(e.target.value)} />
+        <NumberInput name="steps_per_day" min={BOUNDS.steps.min} max={BOUNDS.steps.max} value={steps} onChange={e => setSteps(e.target.value)} />
         <ErrorText>{errors.steps}</ErrorText>
       </Field>
       <Field label="Known BMR (kcal/day)" hint="If set, skips the BMR formula entirely.">
-        <NumberInput min={BOUNDS.knownBmr.min} max={BOUNDS.knownBmr.max} value={bmr} onChange={e => setBmr(e.target.value)} />
+        <NumberInput name="bmr" min={BOUNDS.knownBmr.min} max={BOUNDS.knownBmr.max} value={bmr} onChange={e => setBmr(e.target.value)} />
         <ErrorText>{errors.bmr}</ErrorText>
       </Field>
       <Field label="Body fat %" hint="If set, uses Katch-McArdle instead of Mifflin-St Jeor.">
-        <NumberInput min={BOUNDS.bodyFatPct.min} max={BOUNDS.bodyFatPct.max} value={bf} onChange={e => setBf(e.target.value)} />
+        <NumberInput name="body_fat_pct" min={BOUNDS.bodyFatPct.min} max={BOUNDS.bodyFatPct.max} value={bf} onChange={e => setBf(e.target.value)} />
         <ErrorText>{errors.bf}</ErrorText>
       </Field>
-      <Button
+      <Button type="submit"
         onClick={() => {
           const hasSteps = steps.trim() !== '';
           const hasBmr = bmr.trim() !== '';
@@ -763,7 +777,7 @@ function StepOptional({ onContinue }: { onContinue: (vals: OptionalValues) => vo
       >
         Continue
       </Button>
-    </>
+    </form>
   );
 }
 
@@ -840,15 +854,15 @@ function StepGoalEstimate({ imperial, onDone }: { imperial: boolean; onDone: (ta
   const weightUnit = imperial ? 'lb' : 'kg';
 
   return (
-    <>
+    <form noValidate onSubmit={e => e.preventDefault()}>
       <h2 className="mb-5 font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">Got a target weight?</h2>
       <p className="mb-5 text-sm text-muted-text">We'll estimate roughly how long it could take. Optional.</p>
       <Field label={`Target weight (${weightUnit})`}>
-        <NumberInput min={weightBounds.min} max={weightBounds.max} value={val} onChange={e => setVal(e.target.value)} />
+        <NumberInput name="target_weight" min={weightBounds.min} max={weightBounds.max} value={val} onChange={e => setVal(e.target.value)} />
         <ErrorText>{error}</ErrorText>
       </Field>
       <div className="mt-2 flex items-center gap-3">
-        <Button
+        <Button type="submit"
           onClick={() => {
             const hasVal = val.trim() !== '';
             if (!hasVal) { onDone(null); return; }
@@ -865,7 +879,7 @@ function StepGoalEstimate({ imperial, onDone }: { imperial: boolean; onDone: (ta
         </Button>
         <SkipLink onClick={() => onDone(null)}>Skip</SkipLink>
       </div>
-    </>
+    </form>
   );
 }
 
@@ -1042,7 +1056,8 @@ function StepResult({
             <div>
               <div className="text-[0.9375rem] text-onink-text">Today's budget</div>
               <div className="mt-2 flex items-baseline gap-3">
-                <span className="font-display text-6xl font-bold tracking-tight tabular-nums sm:text-7xl">{odometerValue.toLocaleString()}</span>
+                <span aria-hidden="true" className="font-display text-6xl font-bold tracking-tight tabular-nums sm:text-7xl">{odometerValue.toLocaleString()}</span>
+                <span className="sr-only" data-target-kcal={X}>{X.toLocaleString()} kcal</span>
                 <span className="text-base font-medium text-onink-text">kcal target</span>
               </div>
             </div>
@@ -1131,6 +1146,9 @@ function StepResult({
           {linkStatus === 'copied' ? 'Link copied' : 'Copy link to my plan'}
         </Button>
       </div>
+      <p className="mt-2 text-xs text-hint-text">
+        Or bookmark this <a href={encodePlan(state)} className="underline" data-plan-link>link to your plan</a>.
+      </p>
       <ErrorText>{exportError}</ErrorText>
       <ErrorText>{linkStatus === 'failed' ? "Couldn't copy the link. Try again." : ''}</ErrorText>
 

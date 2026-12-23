@@ -242,10 +242,17 @@ ${proteinTargets.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}
 - Meals: breakfast about 18%, lunch 25%, dinner 25%, and about 11% each for a snack, pre-workout and post-workout meal. Removing a meal moves its calories to the others in proportion.
 - Export: targets can be copied into MyFitnessPal, MacroFactor or Cal AI, or saved as an image or PDF.
 
+## Using the tools (for AI agents)
+
+- Calculator: a step-by-step form on ${abs('/')} (and every calculator page). Fields are labelled and named: sex, age (13-100), height (cm or in), weight (kg or lb), gym_sessions_per_week and cardio_sessions_per_week (0-14), then optional steps_per_day, bmr and body_fat_pct, then goal (Cutting, Maintaining or Bulking) and pace. Enter or Continue moves on; the browser Back button goes back a step. The result shows the daily target, maintenance (TDEE), BMR, macros and a meal split, plus a "link to your plan" that reopens the same result.
+- Plan links: ${abs('/')}#plan=<base64url JSON>. The JSON has v:1, unitSystem ("metric" or "imperial"), knowsTDEE, sex, age, heightCm, weightKg, gymFreq, cardioFreq, steps, knownBMR, bodyFatPct, tdeeInput, goal ("cut", "maintain" or "bulk"), pace ("mild", "moderate" or "aggressive") and targetWeightKg. Values outside the calculator's limits are rejected.
+- Many clients at once: ${abs('/coaches')} takes a CSV file or pasted rows with the header ${'`'}name,sex,age,height_cm,weight_kg,gym_per_week,cardio_per_week,goal,pace,steps,body_fat_pct,bmr,tdee,target_weight_kg${'`'}. Everything is calculated in the browser.
+- Email sign-up ("email me my numbers" on the result, or CalBudge Pro early access on ${abs('/pro')}): needs the person's own email and their explicit tick on the consent box, which also covers CalBudge Pro news. Only do it when the person asked for it.
+
 ## Optional
 
 - [About CalBudge](${abs('/about')}): who it is for, the method and the published sources behind it, independence and contact.
-- [Privacy policy](${abs('/privacy')}): calculator answers and coaches' client files are processed in the browser and never uploaded or stored.
+- [Privacy policy](${abs('/privacy')}): calculator answers and coaches' client files are processed in the browser and never uploaded or stored; only an email address someone chooses to give (with the numbers they ask to be sent) is kept.
 - [Full text of every page](${abs('/llms-full.txt')}): the same content as the site, as plain text.
 - Contact: calbudgehelp@outlook.com
 `

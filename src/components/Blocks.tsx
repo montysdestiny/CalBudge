@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, useId, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 const STAGGER_MS = 45;
@@ -50,6 +50,9 @@ export function SummaryRow({
   );
 }
 
+// The id of the input a Field labels, so <label htmlFor> works without threading ids by hand.
+const FieldId = createContext<string | undefined>(undefined);
+
 export function Field({
   label,
   hint,
@@ -59,25 +62,30 @@ export function Field({
   hint?: string;
   children: ReactNode;
 }) {
+  const id = useId();
   return (
     <div className="mb-[18px]">
-      <label className="mb-1.5 block text-[0.8125rem] font-medium text-muted-text">{label}</label>
-      {children}
-      {hint && <div className="mt-1 text-xs text-hint-text">{hint}</div>}
+      <label htmlFor={id} className="mb-1.5 block text-[0.8125rem] font-medium text-muted-text">{label}</label>
+      <FieldId.Provider value={id}>{children}</FieldId.Provider>
+      {hint && <div id={`${id}-hint`} className="mt-1 text-xs text-hint-text">{hint}</div>}
     </div>
   );
 }
 
 export function ErrorText({ children }: { children: ReactNode }) {
   if (!children) return null;
-  return <div className="mt-1.5 text-[0.8125rem] font-medium text-deficit">{children}</div>;
+  // role="alert" so screen readers and AI agents notice a step didn't advance.
+  return <div role="alert" className="mt-1.5 text-[0.8125rem] font-medium text-deficit">{children}</div>;
 }
 
 export function NumberInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   const { className, ...rest } = props;
+  const fieldId = useContext(FieldId);
   return (
     <input
       type="number"
+      id={fieldId}
+      inputMode="decimal"
       className={cn(
         'w-full rounded-lg border border-input bg-card px-3.5 py-3 text-base font-bold text-ink tabular-nums',
         'transition-[border-color,box-shadow] duration-150 ease-out hover:border-ink',
@@ -100,16 +108,20 @@ export function ToggleGroup<T extends string>({
   value: T | null;
   onChange: (v: T) => void;
 }) {
+  const id = useId();
+  // A labelled radio group: one choice, named by its label, so agents and screen readers can pick by name.
   return (
-    <Field label={label}>
-      <div className="flex flex-wrap gap-2">
+    <div className="mb-[18px]">
+      <div id={id} className="mb-1.5 block text-[0.8125rem] font-medium text-muted-text">{label}</div>
+      <div role="radiogroup" aria-labelledby={id} className="flex flex-wrap gap-2">
         {options.map(opt => {
           const selected = value === opt.value;
           return (
             <button
               key={opt.value}
               type="button"
-              aria-pressed={selected}
+              role="radio"
+              aria-checked={selected}
               onClick={() => onChange(opt.value)}
               className={cn(
                 'cursor-pointer rounded-full border px-4 py-2.5 text-[0.9375rem] font-medium transition-colors duration-150',
@@ -121,7 +133,7 @@ export function ToggleGroup<T extends string>({
           );
         })}
       </div>
-    </Field>
+    </div>
   );
 }
 

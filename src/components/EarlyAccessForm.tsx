@@ -13,12 +13,15 @@ export default function EarlyAccessForm({
   cta = 'Get early access',
   onInk = false,
   className,
+  label,
 }: {
   source: SignupSource;
   numbers?: SavedNumbers;
   cta?: string;
   onInk?: boolean;
   className?: string;
+  /** Accessible name, so two forms on one page are told apart. */
+  label?: string;
 }) {
   const id = useId();
   const [email, setEmail] = useState('');
@@ -63,12 +66,12 @@ export default function EarlyAccessForm({
     onInk ? 'border-line-onink bg-ink-deep text-paper placeholder:text-onink-text' : 'border-line bg-card text-ink placeholder:text-hint-text',
   );
   return (
-    <form onSubmit={submit} noValidate className={cn('w-full', className)}>
+    <form onSubmit={submit} noValidate aria-label={label ?? (numbers ? 'Email me my numbers' : 'CalBudge Pro early access')} className={cn('w-full', className)}>
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor={`${id}-name`} className="sr-only">First name (optional)</label>
-        <input id={`${id}-name`} className={cn(input, 'sm:max-w-[11rem]')} placeholder="First name" autoComplete="given-name" value={name} onChange={e => setName(e.target.value)} />
+        <input id={`${id}-name`} name="first_name" className={cn(input, 'sm:max-w-[11rem]')} placeholder="First name" autoComplete="given-name" value={name} onChange={e => setName(e.target.value)} />
         <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
-        <input id={`${id}-email`} className={input} type="email" required placeholder="you@example.com" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} />
+        <input id={`${id}-email`} name="email" aria-describedby={`${id}-consent`} aria-invalid={error ? true : undefined} className={input} type="email" required placeholder="you@example.com" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} />
         <Button type="submit" variant="gold" disabled={state === 'busy'} className="shrink-0">
           {state === 'busy' ? 'Sending...' : cta}
         </Button>
@@ -77,8 +80,8 @@ export default function EarlyAccessForm({
         <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label>
       </div>
       <label className={cn('mt-3 flex cursor-pointer items-start gap-2.5 text-sm', text)}>
-        <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]" checked={agree} onChange={e => setAgree(e.target.checked)} />
-        <span>
+        <input type="checkbox" name="consent" aria-required="true" className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]" checked={agree} onChange={e => setAgree(e.target.checked)} />
+        <span id={`${id}-consent`}>
           {numbers ? 'Email me my numbers. ' : ''}
           {CONSENT_TEXT} <a href="/privacy#the-email-list" className="underline">How we use your email</a>.
         </span>
