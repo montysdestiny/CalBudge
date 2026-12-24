@@ -27,7 +27,7 @@ export const PRO_ARTICLES: Article[] = [
     body: [
       { h2: 'Who it is for' },
       {
-        p: 'Coaches who sell 1-to-1 coaching, online or in person, alone or in a team of up to 15. If you work out a client’s calories and macros, write their plan, check in every week and take a monthly payment, Pro is built around that loop.',
+        p: 'Coaches who sell 1-to-1 coaching, online or in person, alone or in a team of up to 12. If you work out a client’s calories and macros, write their plan, check in every week and take a monthly payment, Pro is built around that loop.',
       },
       {
         p: 'It grew out of the free [bulk calculator for coaches](/coaches), which works out targets for a whole client list from one spreadsheet. Pro picks up where that stops: the plans, check-ins and payments the numbers feed into.',
@@ -160,7 +160,7 @@ export const PRO_ARTICLES: Article[] = [
           'One record per client: targets, plans, check-ins, health data, payments and notes.',
           'Full history: every earlier plan and import is kept, so you can compare two dates or restore an old plan.',
           'A health and consistency score per client, and a dashboard that groups what needs attention by client.',
-          'Team seats on paid plans (up to 15 coaches), with clients assigned per coach.',
+          'Team seats on paid plans (up to 12 coaches), with clients assigned per coach.',
         ],
       },
       { h2: 'Nutrition' },
@@ -234,7 +234,7 @@ export const PRO_ARTICLES: Article[] = [
     faqs: [
       { q: 'Do clients need an app?', a: 'No. Everything reaches clients as a link. That also means nothing runs on their watch or phone in the background.' },
       { q: 'Can I try it before launch?', a: 'Yes. People on the early-access list get the demo first, in February 2027.' },
-      { q: 'Does CalBudge Pro work for a gym with several coaches?', a: 'Yes. Paid plans include seats for up to 15 coaches, with each client assigned to a coach and views per coach.' },
+      { q: 'Does CalBudge Pro work for a gym with several coaches?', a: 'Yes. Studio includes 10 coach seats and can add 2 more, with each client assigned to a coach and views per coach.' },
     ],
     calculator: PRO_CTA,
     related: ['what-is-calbudge-pro', 'agentic-ai-for-coaches', 'how-to-calculate-macros-for-clients'],

@@ -83,7 +83,7 @@ export const PRO_ADS: Record<'contrarian' | 'pain' | 'question', ProAdPage> = {
           'Late payments show up on one screen, with a payment link ready to send.',
         ],
       },
-      { heading: 'Who it’s for', body: 'Online and in-person coaches with a handful to a few hundred clients, working alone or in a team of up to 15.' },
+      { heading: 'Who it’s for', body: 'Online and in-person coaches with a handful to a few hundred clients, working alone or in a team of up to 12.' },
     ],
     cta: 'Get early access',
   },
