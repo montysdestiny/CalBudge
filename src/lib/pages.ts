@@ -29,7 +29,7 @@ export interface LandingPage {
   /** 'bulk' renders the coaches' CSV tool instead of the single-person
    *  calculator; 'privacy' renders the privacy policy; 'article' renders a
    *  guide from articles.ts; 'guides' is the list of guides. */
-  kind?: 'calculator' | 'bulk' | 'privacy' | 'article' | 'guides' | 'about' | 'pro' | 'pro-ad';
+  kind?: 'calculator' | 'bulk' | 'privacy' | 'terms' | 'article' | 'guides' | 'about' | 'pro' | 'pro-ad';
   /** Which Meta-ad landing page (kind 'pro-ad', src/lib/pro.ts). */
   proAd?: 'contrarian' | 'pain' | 'question';
   /** Kept out of search results and the sitemap (ad landing pages). */
@@ -558,6 +558,20 @@ export const PAGES: LandingPage[] = [
     description:
       'How CalBudge handles your data: calculator answers and coaches’ client files are processed in your browser and never uploaded or stored.',
     h1: 'Privacy policy',
+    intro: '',
+    cta: 'Calculate my budget',
+    sections: [],
+  },
+  {
+    path: '/terms',
+    kind: 'terms',
+    ogTitle: 'Terms of use',
+    ogSubtitle: 'Free to use, estimates not medical advice',
+    linkLabel: 'Terms of use',
+    title: 'Terms of Use | CalBudge',
+    description:
+      'The terms for using CalBudge: a free calorie calculator with no account, whose numbers are estimates from published formulas, not medical advice.',
+    h1: 'Terms of use',
     intro: '',
     cta: 'Calculate my budget',
     sections: [],

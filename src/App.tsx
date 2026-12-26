@@ -21,6 +21,7 @@ import { ShareBar } from '@/components/ShareBar';
 import { ArticlePage, GuidesIndex } from '@/components/Article';
 import HomeContent from '@/components/HomeContent';
 import PrivacyPolicy from '@/components/PrivacyPolicy';
+import TermsOfUse from '@/components/TermsOfUse';
 import MealFlipCard from '@/components/kokonutui/meal-flip-card';
 import { useOdometer } from '@/hooks/useOdometer';
 import { useReveal } from '@/hooks/useReveal';
@@ -128,7 +129,8 @@ export default function App({ page }: { page: LandingPage }) {
 
   const imperial = state.unitSystem === 'imperial';
   const isBulk = page.kind === 'bulk';
-  const isPrivacy = page.kind === 'privacy';
+  // The privacy policy and the terms share a layout: no calculator, no share bar.
+  const isPrivacy = page.kind === 'privacy' || page.kind === 'terms';
   const isGuide = page.kind === 'article' || page.kind === 'guides' || page.kind === 'about' || page.kind === 'pro' || page.kind === 'pro-ad';
   // Pages without the single-person wizard: the logo just goes home.
   const standalone = isBulk || isPrivacy || isGuide;
@@ -267,6 +269,8 @@ export default function App({ page }: { page: LandingPage }) {
       <main className="flex-1">
         {isBulk ? (
           <BulkEstimator page={page} />
+        ) : page.kind === 'terms' ? (
+          <TermsOfUse />
         ) : isPrivacy ? (
           <PrivacyPolicy onCookieSettings={() => openConsentSettings(() => setCookieBannerOpen(true))} />
         ) : page.kind === 'article' || page.kind === 'about' ? (
@@ -485,6 +489,7 @@ export default function App({ page }: { page: LandingPage }) {
             <div className="mt-3 flex flex-col items-start gap-2 text-sm">
               <a href="/about" className="underline underline-offset-2 hover:text-ink">About CalBudge</a>
               <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
+              <a href="/terms" className="underline underline-offset-2 hover:text-ink">Terms of use</a>
               <button
                 type="button"
                 onClick={() => openConsentSettings(() => setCookieBannerOpen(true))}

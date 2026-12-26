@@ -8,6 +8,7 @@ import { findPage } from './lib/pages'
 import { trackVisit } from './lib/umami'
 import { registerWebMcpTools } from './lib/webmcp'
 import { loadAdsWhenIdle } from './lib/ads'
+import { isInternal } from './lib/internal'
 
 if (readConsent() === 'granted') loadGoogleAnalytics()
 trackVisit()
@@ -17,7 +18,9 @@ loadAdsWhenIdle()
 // Shared plan links carry the user's inputs after the # (lib/share.ts).
 // Vercel Analytics reports the full URL by default, so strip the hash
 // before anything is sent (GA does the same in lib/consent.ts).
-const stripHash = <T extends { url: string }>(event: T): T => ({ ...event, url: event.url.split('#')[0] })
+// The owner's own browsers (lib/internal.ts) send nothing.
+const internal = isInternal()
+const stripHash = <T extends { url: string }>(event: T): T | null => (internal ? null : { ...event, url: event.url.split('#')[0] })
 
 const container = document.getElementById('root')!
 const app = (

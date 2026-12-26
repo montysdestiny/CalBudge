@@ -1,3 +1,4 @@
+import { isInternal } from './internal';
 // Cookie consent for Google Analytics and Google AdSense. GA (which sets
 // cookies) only loads after the visitor accepts, through Google's consent
 // message (below) or, if that doesn't load, our own banner. Vercel Analytics
@@ -57,6 +58,7 @@ function deleteGoogleAnalyticsCookies() {
 }
 
 export function loadGoogleAnalytics() {
+  if (isInternal()) return; // the owner's own visits aren't counted (lib/internal.ts)
   // Already loaded this session (e.g. re-accepted after declining).
   if (window.gtag) {
     (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = false;
@@ -98,7 +100,7 @@ export function track(event: string, params: Record<string, string | number> = {
 
 // ---------- Google's consent message (AdSense "Privacy & messaging") ----------
 //
-// Google AdSense (index.html) shows ads. In the EEA, UK and Switzerland its
+// Google AdSense (lib/ads.ts) shows ads. In the EEA, UK and Switzerland its
 // own consent message, set up in AdSense > Privacy & messaging, asks before
 // any ad or analytics cookies; it speaks the IAB TCF v2 API (__tcfapi).
 // Google Analytics follows the same answer. If Google's message never loads

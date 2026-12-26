@@ -1,3 +1,4 @@
+import { isInternal } from './internal'
 // Umami (cookieless) counts every page view, whatever the visitor chose on
 // the cookie banner: it sets no cookies and doesn't identify anyone. Each
 // view sends just the page path, plus the utm_ parameters when the visitor
@@ -34,7 +35,7 @@ export function trackedUrl(pathname: string, search: string): string {
 }
 
 export function trackVisit() {
-  if (!UMAMI_WEBSITE_ID || typeof document === 'undefined') return
+  if (!UMAMI_WEBSITE_ID || typeof document === 'undefined' || isInternal()) return
   const url = trackedUrl(window.location.pathname, window.location.search)
   const script = document.createElement('script')
   script.src = UMAMI_SCRIPT

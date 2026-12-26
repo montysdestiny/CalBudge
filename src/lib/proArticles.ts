@@ -89,22 +89,23 @@ export const PRO_ARTICLES: Article[] = [
     ogTitle: 'Agentic AI for coaches',
     ogSubtitle: 'AI that does the follow-up, with the coach in charge',
     published: '2026-12-22',
+    updated: '2026-12-26',
     readMinutes: 6,
     pro: true,
     shortAnswer:
-      'Agentic AI is AI that carries out a task from start to finish, such as writing and sending a follow-up email to every lead who went quiet this week, instead of answering one question at a time. In CalBudge Pro, agents run follow-up and newsletter emails within daily limits you set, a Copilot answers questions from your client data, and anything that goes out can wait in an approval outbox first.',
+      'Agentic AI is AI that carries out a task from start to finish, such as writing and sending a follow-up email to every lead who went quiet this week, instead of answering one question at a time. In CalBudge Pro, agents run follow-up and newsletter emails within daily limits you set, a Copilot answers questions from your client data, and every email waits in an approval outbox until you approve it.',
     body: [
       { h2: 'Assistant or agent: the practical difference' },
       {
         p: 'An assistant waits for a prompt. You type “write a check-in reminder for Sam”, copy the answer, paste it into WhatsApp and send it. You did four of the five steps.',
       },
       {
-        p: 'An agent is given the job once: “every Monday, email leads who haven’t replied in 7 days.” It finds those leads, writes each email from what it knows about them, checks it against your limits and queues it. Your step is reading the outbox and pressing approve, or switching approval off for that agent once you trust it.',
+        p: 'An agent is given the job once: “every Monday, email leads who haven’t replied in 7 days.” It finds those leads, writes each email from what it knows about them, checks it against your limits and queues it. Your step is reading the outbox and pressing approve, editing or skipping. Nothing goes out until you do.',
       },
       { h2: 'What the agents in CalBudge Pro do' },
       {
         list: [
-          'Email agents write and send follow-up sequences and newsletters, started by events on your pipeline: a new lead, a consultation booked, a lead marked lost, a client signed or finished.',
+          'Email agents write follow-up sequences and newsletters for you to approve, started by events on your pipeline: a new lead, a consultation booked, a lead marked lost, a client signed or finished.',
           'The Copilot answers questions from your own client data, such as “who missed two check-ins this month?” or “how has Ana’s weight moved since October?”',
           'The Copilot edits your onboarding forms and sign-up pages when you describe the change in a sentence.',
           'AI insights and meal reviews flag things worth a look, such as logged intake that doesn’t match the scale over 3 weeks.',
@@ -115,7 +116,7 @@ export const PRO_ARTICLES: Article[] = [
       {
         list: [
           'Every agent has a daily email cap, and each plan has a monthly AI budget that can’t be exceeded by accident.',
-          'Outgoing emails can wait in an approval outbox, where you approve, edit or skip each one.',
+          'Every outgoing email waits in an approval outbox, where you approve, edit or skip it. Reminders, scheduled forms and payment reminders to clients wait for your OK too.',
           'Agents don’t change plans, prices or targets. Those stay with the coach.',
           'Cycle tracking and bloodwork are never sent to an AI model.',
           'The free plan has no AI at all. A rule-based engine still flags missed check-ins and stalled progress.',
@@ -131,7 +132,7 @@ export const PRO_ARTICLES: Article[] = [
       },
     ],
     faqs: [
-      { q: 'Will the AI message my clients without me knowing?', a: 'Only if you turn approval off for that agent. By default, emails wait in your outbox, and every send is logged.' },
+      { q: 'Will the AI message my clients without me knowing?', a: 'No. Every email an agent writes, and every automated reminder or form, waits in your outbox until you approve it, and every send is logged.' },
       { q: 'Which AI model does CalBudge Pro use?', a: 'Claude, made by Anthropic, for the Copilot, insights and email agents. Each plan has a monthly AI budget, shown as credits.' },
       { q: 'Is AI included on the free plan?', a: 'No. The free plan uses the rule-based insights engine. AI features start on the paid plans.' },
     ],

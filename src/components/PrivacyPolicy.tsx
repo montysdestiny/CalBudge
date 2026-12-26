@@ -178,7 +178,7 @@ export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: 
       <H2>The email list</H2>
       <P>
         If you join the CalBudge Pro early-access list, or ask us to email you your numbers, we receive your email
-        address, your first name if you give it, the page you signed up on, and (for “email me my numbers”) your
+        address, your first name if you give it, the page you signed up on, how you found CalBudge if you choose to say, and (for “email me my numbers”) your
         calorie target, maintenance, macros and goal. Nothing else from the calculator is sent.
       </P>
       <List

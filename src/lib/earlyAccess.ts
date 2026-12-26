@@ -17,6 +17,21 @@ export type SignupSource =
   | 'meta_pain'
   | 'meta_question';
 
+/** "How did you find us?" (optional). Sent with the Sellbird copy and the analytics event;
+ *  MailerLite stores it only once a "found_via" custom field exists there. */
+export const FOUND_OPTIONS = [
+  { id: 'search', label: 'Google or another search engine' },
+  { id: 'ai', label: 'An AI assistant (ChatGPT, Claude, Perplexity...)' },
+  { id: 'instagram', label: 'Instagram' },
+  { id: 'youtube', label: 'YouTube' },
+  { id: 'reddit', label: 'Reddit or a forum' },
+  { id: 'friend', label: 'A friend or a coach' },
+  { id: 'article', label: 'An article, podcast or review site' },
+  { id: 'ad', label: 'An ad' },
+  { id: 'other', label: 'Something else' },
+] as const;
+export type FoundVia = (typeof FOUND_OPTIONS)[number]['id'];
+
 export interface SavedNumbers {
   kcal: number;
   tdee: number;
@@ -33,6 +48,7 @@ export interface SignupInput {
   numbers?: SavedNumbers;
   /** Where on the site they signed up (path), for the funnel report. */
   page: string;
+  foundVia?: FoundVia;
 }
 
 const env = import.meta.env as Record<string, string | undefined>;
@@ -60,6 +76,7 @@ export async function signUp(input: SignupInput): Promise<{ ok: true } | { ok: f
   if (input.firstName) ml.append('fields[name]', input.firstName.trim().slice(0, 60));
   ml.append('fields[signup_source]', input.source);
   ml.append('fields[signup_page]', input.page);
+  if (input.foundVia && env.VITE_MAILERLITE_FOUND_FIELD === 'on') ml.append('fields[found_via]', input.foundVia);
   if (n) {
     ml.append('fields[kcal]', String(n.kcal));
     ml.append('fields[tdee]', String(n.tdee));
@@ -83,6 +100,7 @@ export async function signUp(input: SignupInput): Promise<{ ok: true } | { ok: f
   if (FORMSPREE) {
     const lines: Record<string, string> = { Email: email, Source: input.source, Page: input.page };
     if (input.firstName) lines.Name = input.firstName.trim().slice(0, 60);
+    if (input.foundVia) lines['Found us via'] = FOUND_OPTIONS.find(o => o.id === input.foundVia)?.label ?? input.foundVia;
     if (n) lines.Numbers = `${n.kcal} kcal target, ${n.tdee} maintenance${n.proteinG != null ? `, ${n.proteinG}g protein` : ''}, goal ${n.goal}`;
     fetch(`https://formspree.io/f/${FORMSPREE}`, {
       method: 'POST',

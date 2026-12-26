@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Button, ErrorText } from '@/components/Blocks';
 import { track } from '@/lib/consent';
-import { CONSENT_TEXT, type SavedNumbers, type SignupSource, signUp, validEmail } from '@/lib/earlyAccess';
+import { CONSENT_TEXT, FOUND_OPTIONS, type FoundVia, type SavedNumbers, type SignupSource, signUp, validEmail } from '@/lib/earlyAccess';
 import { cn } from '@/lib/utils';
 
 // The CalBudge Pro early-access form. Also used on the results screen ("email me my
@@ -28,6 +28,7 @@ export default function EarlyAccessForm({
   const [name, setName] = useState('');
   const [agree, setAgree] = useState(false);
   const [trap, setTrap] = useState('');
+  const [found, setFound] = useState<FoundVia | ''>('');
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
   const [error, setError] = useState('');
 
@@ -38,10 +39,10 @@ export default function EarlyAccessForm({
     if (!validEmail(email)) return setError('Please enter a valid email address.');
     if (!agree) return setError('Tick the box so we can email you.');
     setState('busy');
-    const res = await signUp({ email, firstName: name || undefined, source, numbers, page: window.location.pathname });
+    const res = await signUp({ email, firstName: name || undefined, source, numbers, page: window.location.pathname, foundVia: found || undefined });
     if (res.ok) {
       setState('done');
-      track('pro_signup', { source });
+      track('pro_signup', found ? { source, found_via: found } : { source });
     } else {
       setState('idle');
       setError(res.error);
@@ -76,6 +77,19 @@ export default function EarlyAccessForm({
           {state === 'busy' ? 'Sending...' : cta}
         </Button>
       </div>
+      <label htmlFor={`${id}-found`} className={cn('mt-3 flex flex-wrap items-center gap-2 text-sm', text)}>
+        How did you find us? <span className="sr-only">(optional)</span>
+        <select
+          id={`${id}-found`}
+          name="found_via"
+          value={found}
+          onChange={e => setFound(e.target.value as FoundVia | '')}
+          className={cn('rounded-full border px-3 py-1.5 text-sm outline-none focus-visible:border-accent', onInk ? 'border-line-onink bg-ink-deep text-paper' : 'border-line bg-card text-ink')}
+        >
+          <option value="">Optional</option>
+          {FOUND_OPTIONS.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+        </select>
+      </label>
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label>
       </div>

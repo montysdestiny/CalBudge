@@ -4,6 +4,8 @@
 // comes first. The calculator is interactive straight away; auto ads only
 // show to people who stay. The verification meta tag stays in index.html.
 
+import { isInternal } from './internal'
+
 const AD_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2529625061602267'
 const EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart'] as const
 const FALLBACK_MS = 10_000
@@ -22,7 +24,8 @@ function loadAds() {
 }
 
 export function loadAdsWhenIdle() {
-  if (typeof window === 'undefined' || started) return
+  // No ads in the owner's own browsers (lib/internal.ts): views and clicks there would be invalid traffic.
+  if (typeof window === 'undefined' || started || isInternal()) return
   EVENTS.forEach(e => window.addEventListener(e, loadAds, { once: true, passive: true }))
   window.setTimeout(loadAds, FALLBACK_MS)
 }

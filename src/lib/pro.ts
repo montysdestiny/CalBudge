@@ -20,7 +20,7 @@ export const PRO_FEATURES: ProFeature[] = [
   { title: 'Inbox and calendar', body: 'Booking requests come into one inbox. Approve one and it goes on the right coach’s calendar, with a clash check and the client’s confirmation sent for you.' },
   { title: 'Payments', body: 'Payment links through Stripe, PayPal, Revolut Pay or Skrill in 28 currencies. CalBudge takes 0% of what your clients pay (the payment provider still charges its own fee).' },
   { title: 'Sign-up pages and email', body: 'Branded sign-up pages for your offers, follow-up emails when a lead goes quiet, and a CRM page that shows visits, sign-ups and paying clients per page.' },
-  { title: 'AI agents', body: 'Agents that write and send your follow-up emails within daily limits you set, a Copilot that answers questions from your client data, and an approval outbox for anything that goes out.' },
+  { title: 'AI agents', body: 'Agents that write your follow-up emails within daily limits you set, a Copilot that answers questions from your client data, and an approval outbox: nothing goes out until you approve it.' },
 ];
 
 export const PRO_FAQ = [

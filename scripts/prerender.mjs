@@ -131,7 +131,7 @@ for (const page of PAGES) {
   if (page.path === '/') {
     html = html.replace('</head>', `  ${ldScript({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'CalBudge', url: `${SITE_URL}/`, description: page.description, publisher: ORG })}\n  </head>`)
   }
-  if (page.kind === 'privacy' || page.kind === 'guides') {
+  if (page.kind === 'privacy' || page.kind === 'terms' || page.kind === 'guides') {
     replaceMainLd({ '@context': 'https://schema.org', '@type': page.kind === 'guides' ? 'CollectionPage' : 'WebPage', name: page.h1, url, description: page.description })
   }
   if (page.kind === 'about') {
@@ -258,6 +258,7 @@ ${proteinTargets.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}
 
 - [About CalBudge](${abs('/about')}): who it is for, the method and the published sources behind it, independence and contact.
 - [Privacy policy](${abs('/privacy')}): calculator answers and coaches' client files are processed in the browser and never uploaded or stored; only an email address someone chooses to give (with the numbers they ask to be sent) is kept.
+- [Terms of use](${abs('/terms')}): free to use with no account; every number is an estimate from published formulas, not medical advice.
 - [Full text of every page](${abs('/llms-full.txt')}): the same content as the site, as plain text.
 - Contact: calbudgehelp@outlook.com
 `
@@ -286,7 +287,7 @@ const pageText = p => {
   }
   return out.join('\n')
 }
-const full = [llms.trimEnd(), '', '# Full content', '', ...PAGES.filter(p => p.kind !== 'privacy' && p.kind !== 'guides').map(pageText)].join('\n\n')
+const full = [llms.trimEnd(), '', '# Full content', '', ...PAGES.filter(p => p.kind !== 'privacy' && p.kind !== 'terms' && p.kind !== 'guides').map(pageText)].join('\n\n')
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), full + '\n')
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })
