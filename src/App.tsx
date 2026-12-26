@@ -17,6 +17,7 @@ import BulkEstimator from '@/components/BulkEstimator';
 import CookieBanner from '@/components/CookieBanner';
 import EarlyAccessForm from '@/components/EarlyAccessForm';
 import { ProAdPage, ProAnnouncement } from '@/components/ProPage';
+import { ShareBar } from '@/components/ShareBar';
 import { ArticlePage, GuidesIndex } from '@/components/Article';
 import HomeContent from '@/components/HomeContent';
 import PrivacyPolicy from '@/components/PrivacyPolicy';
@@ -436,6 +437,9 @@ export default function App({ page }: { page: LandingPage }) {
           </div>
         )}
       </main>
+
+      {/* Every landing page, article and Pro page; not mid-calculation or on the privacy policy. */}
+      {!isPrivacy && (standalone || stepId === 'welcome') && <ShareBar path={page.path} text={page.title} />}
 
       <footer className="border-t border-line bg-paper text-muted-text">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
