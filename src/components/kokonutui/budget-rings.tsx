@@ -4,7 +4,8 @@
  * Adapted from kokonut UI's Apple Activity Card
  * (https://kokonutui.com/docs/components/apple-activity-card — MIT).
  * Keeps the original mechanism (three concentric animated SVG progress
- * rings, Motion-driven stroke-dashoffset reveal) but makes the ring data
+ * rings, stroke-dashoffset reveal, now plain CSS so the page ships without
+ * an animation library) but makes the ring data
  * a prop instead of a hardcoded Move/Exercise/Stand demo dataset, and
  * drops the neon gradient fills + glow filter for solid ledger colors —
  * these rings show real computed numbers, not decoration. `fraction`
@@ -13,7 +14,7 @@
  * don't share a natural current/target shape.
  */
 
-import { motion } from "motion/react";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export interface RingDatum {
@@ -37,11 +38,9 @@ function CircleProgress({ data, index }: CircleProgressProps) {
   const progress = ((100 - value) / 100) * circumference;
 
   return (
-    <motion.div
-      animate={{ opacity: 1, scale: 1 }}
-      className="absolute inset-0 flex items-center justify-center"
-      initial={{ opacity: 0, scale: 0.85 }}
-      transition={{ duration: 0.5, delay: index * 0.15, ease: 'easeOut' }}
+    <div
+      className="ring-pop absolute inset-0 flex items-center justify-center"
+      style={{ animationDelay: `${index * 0.15}s` }}
     >
       <svg
         aria-label={`${data.label}: ${Math.round(value)}%`}
@@ -52,21 +51,20 @@ function CircleProgress({ data, index }: CircleProgressProps) {
       >
         <title>{`${data.label}: ${Math.round(value)}%`}</title>
         <circle cx={data.size / 2} cy={data.size / 2} fill="none" r={radius} stroke="var(--color-line)" strokeWidth={strokeWidth} />
-        <motion.circle
-          animate={{ strokeDashoffset: progress }}
+        <circle
+          className="ring-draw"
           cx={data.size / 2}
           cy={data.size / 2}
           fill="none"
-          initial={{ strokeDashoffset: circumference }}
           r={radius}
           stroke={data.color}
           strokeDasharray={circumference}
           strokeLinecap="butt"
           strokeWidth={strokeWidth}
-          transition={{ duration: 1, delay: index * 0.15, ease: 'easeInOut' }}
+          style={{ strokeDashoffset: progress, '--ring-full': circumference, animationDelay: `${index * 0.15}s` } as CSSProperties}
         />
       </svg>
-    </motion.div>
+    </div>
   );
 }
 

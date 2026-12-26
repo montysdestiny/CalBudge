@@ -20,7 +20,12 @@ for (const page of PAGES.filter(p => p.path !== '/')) {
   }
 }
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+// Preload the main font (TASA Orbiter, Latin) so text paints in it straight
+// away instead of swapping in late. The file name carries a build hash.
+const mainFont = fs.readdirSync(path.join(dist, 'assets')).find(f => /^tasa-orbiter-latin-wght-normal-.*\.woff2$/.test(f))
+if (!mainFont) throw new Error('prerender: main font file not found in dist/assets')
+const fontPreload = `<link rel="preload" href="/assets/${mainFont}" as="font" type="font/woff2" crossorigin />`
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</title>', `</title>\n    ${fontPreload}`)
 const marker = '<div id="root"></div>'
 if (!template.includes(marker)) throw new Error(`prerender: ${marker} not found in dist/index.html`)
 

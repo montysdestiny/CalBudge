@@ -7,10 +7,12 @@ import { loadGoogleAnalytics, readConsent } from './lib/consent'
 import { findPage } from './lib/pages'
 import { trackVisit } from './lib/umami'
 import { registerWebMcpTools } from './lib/webmcp'
+import { loadAdsWhenIdle } from './lib/ads'
 
 if (readConsent() === 'granted') loadGoogleAnalytics()
 trackVisit()
 registerWebMcpTools()
+loadAdsWhenIdle()
 
 // Shared plan links carry the user's inputs after the # (lib/share.ts).
 // Vercel Analytics reports the full URL by default, so strip the hash
