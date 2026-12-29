@@ -14,6 +14,10 @@ export default function EarlyAccessForm({
   onInk = false,
   className,
   label,
+  interest,
+  note,
+  compact = false,
+  minimal = false,
 }: {
   source: SignupSource;
   numbers?: SavedNumbers;
@@ -22,6 +26,14 @@ export default function EarlyAccessForm({
   className?: string;
   /** Accessible name, so two forms on one page are told apart. */
   label?: string;
+  /** Plan and add-ons picked on a sales page; sent with the sign-up. */
+  interest?: string;
+  /** A line under the button (sales pages). */
+  note?: string;
+  /** Email and consent only (top of ad pages, where every field costs sign-ups). */
+  compact?: boolean;
+  /** Sales pages: no found-via question and no tick box; the consent is the line under the button. */
+  minimal?: boolean;
 }) {
   const id = useId();
   const [email, setEmail] = useState('');
@@ -37,9 +49,9 @@ export default function EarlyAccessForm({
     setError('');
     if (trap) return setState('done'); // bots fill the hidden field
     if (!validEmail(email)) return setError('Please enter a valid email address.');
-    if (!agree) return setError('Tick the box so we can email you.');
+    if (!agree && !minimal) return setError('Tick the box so we can email you.');
     setState('busy');
-    const res = await signUp({ email, firstName: name || undefined, source, numbers, page: window.location.pathname, foundVia: found || undefined });
+    const res = await signUp({ email, firstName: name || undefined, source, numbers, page: window.location.pathname, foundVia: found || undefined, interest });
     if (res.ok) {
       setState('done');
       track('pro_signup', found ? { source, found_via: found } : { source });
@@ -69,15 +81,20 @@ export default function EarlyAccessForm({
   return (
     <form onSubmit={submit} noValidate aria-label={label ?? (numbers ? 'Email me my numbers' : 'CalBudge Pro early access')} className={cn('w-full', className)}>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <label htmlFor={`${id}-name`} className="sr-only">First name (optional)</label>
-        <input id={`${id}-name`} name="first_name" className={cn(input, 'sm:max-w-[11rem]')} placeholder="First name" autoComplete="given-name" value={name} onChange={e => setName(e.target.value)} />
+        {!compact && (
+          <>
+            <label htmlFor={`${id}-name`} className="sr-only">First name (optional)</label>
+            <input id={`${id}-name`} name="first_name" className={cn(input, 'sm:max-w-[11rem]')} placeholder="First name" autoComplete="given-name" value={name} onChange={e => setName(e.target.value)} />
+          </>
+        )}
         <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
         <input id={`${id}-email`} name="email" aria-describedby={`${id}-consent`} aria-invalid={error ? true : undefined} className={input} type="email" required placeholder="you@example.com" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} />
         <Button type="submit" variant="gold" disabled={state === 'busy'} className="shrink-0">
           {state === 'busy' ? 'Sending...' : cta}
         </Button>
       </div>
-      <label htmlFor={`${id}-found`} className={cn('mt-3 flex flex-wrap items-center gap-2 text-sm', text)}>
+      {note && <p className={cn('mt-3 text-sm', text)}>{note}</p>}
+      {!compact && !minimal && <label htmlFor={`${id}-found`} className={cn('mt-3 flex flex-wrap items-center gap-2 text-sm', text)}>
         How did you find us? <span className="sr-only">(optional)</span>
         <select
           id={`${id}-found`}
@@ -89,10 +106,15 @@ export default function EarlyAccessForm({
           <option value="">Optional</option>
           {FOUND_OPTIONS.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
-      </label>
+      </label>}
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label>
       </div>
+      {minimal ? (
+        <p id={`${id}-consent`} className={cn('mt-3 text-sm', text)}>
+          By signing up you agree to get CalBudge Pro emails (about one every 3 days until launch). Unsubscribe any time. <a href="/privacy#the-email-list" className="underline">How we use your email</a>.
+        </p>
+      ) : (
       <label className={cn('mt-3 flex cursor-pointer items-start gap-2.5 text-sm', text)}>
         <input type="checkbox" name="consent" aria-required="true" className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]" checked={agree} onChange={e => setAgree(e.target.checked)} />
         <span id={`${id}-consent`}>
@@ -100,6 +122,7 @@ export default function EarlyAccessForm({
           {CONSENT_TEXT} <a href="/privacy#the-email-list" className="underline">How we use your email</a>.
         </span>
       </label>
+      )}
       <ErrorText>{error}</ErrorText>
     </form>
   );

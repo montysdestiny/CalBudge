@@ -15,7 +15,10 @@ export type SignupSource =
   | 'article'
   | 'meta_contrarian'
   | 'meta_pain'
-  | 'meta_question';
+  | 'meta_question'
+  | 'meta_sales'
+  | 'sales_warm'
+  | 'sales_hot';
 
 /** "How did you find us?" (optional). Sent with the Sellbird copy and the analytics event;
  *  MailerLite stores it only once a "found_via" custom field exists there. */
@@ -49,6 +52,8 @@ export interface SignupInput {
   /** Where on the site they signed up (path), for the funnel report. */
   page: string;
   foundVia?: FoundVia;
+  /** What they picked on a sales page (plan and add-ons), for the Sellbird copy only. */
+  interest?: string;
 }
 
 const env = import.meta.env as Record<string, string | undefined>;
@@ -101,6 +106,7 @@ export async function signUp(input: SignupInput): Promise<{ ok: true } | { ok: f
     const lines: Record<string, string> = { Email: email, Source: input.source, Page: input.page };
     if (input.firstName) lines.Name = input.firstName.trim().slice(0, 60);
     if (input.foundVia) lines['Found us via'] = FOUND_OPTIONS.find(o => o.id === input.foundVia)?.label ?? input.foundVia;
+    if (input.interest) lines.Interested = input.interest.slice(0, 200);
     if (n) lines.Numbers = `${n.kcal} kcal target, ${n.tdee} maintenance${n.proteinG != null ? `, ${n.proteinG}g protein` : ''}, goal ${n.goal}`;
     fetch(`https://formspree.io/f/${FORMSPREE}`, {
       method: 'POST',

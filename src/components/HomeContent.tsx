@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, Check, Minus } from 'lucide-react';
-import { Button } from '@/components/Blocks';
 import LivePreview from '@/components/LivePreview';
 import RichText from '@/components/RichText';
-import { AccentHeading, Container, Eyebrow, SectionHeading, revealDelay } from '@/components/Section';
+import { Container, Eyebrow, SectionHeading, revealDelay } from '@/components/Section';
 import { computeMacroSplit, computeMealSplit } from '@/lib/calc';
 import { articlePath, guidesFor } from '@/lib/articles';
 import { type LandingPage, PAGES, isCalculatorPage } from '@/lib/pages';
@@ -90,26 +89,35 @@ function CompareCell({ value, highlight = false }: { value: string | boolean; hi
   return <span className="text-sm text-muted-text">{value}</span>;
 }
 
+/** The headline's accent phrase gets the start page's gold marker; it may wrap onto two lines. */
+function MarkHeading({ text, accent }: { text: string; accent?: string }) {
+  const at = accent ? text.indexOf(accent) : -1;
+  if (!accent || at < 0) return <>{text}</>;
+  return <>{text.slice(0, at)}<span className="sales-mark-wrap">{accent}</span>{text.slice(at + accent.length)}</>;
+}
+
 function Hero({ page, onStart }: { page: LandingPage; onStart: () => void }) {
   return (
-    <section className="ledger-lines mt-3 mx-3 rounded-[28px] sm:mx-6 bg-ink pt-14 pb-44 text-center sm:pt-20">
+    <section className="relative overflow-x-clip pt-12 pb-12 text-center sm:pt-20 sm:pb-16">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-40 h-[760px] overflow-hidden">
+        {[{ l: '12%', w: 160, d: '0s', o: 0.08, c: '150 175 235' }, { l: '62%', w: 90, d: '-4s', o: 0.06, c: '255 255 255' }, { l: '78%', w: 240, d: '-9s', o: 0.12, c: '91 119 184' }].map(b => (
+          <span key={b.l} className="sales-beam" style={{ left: b.l, width: b.w, animationDelay: b.d, background: `linear-gradient(to right, transparent, rgb(${b.c} / ${b.o}) 50%, transparent)` }} />
+        ))}
+      </div>
       <Container className="relative">
-        <div className="animate-block-in mx-auto inline-flex items-center gap-2 rounded-full border border-line-onink px-4 py-1.5 text-[0.8125rem] font-medium text-onink-text">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-          Free. No signup. Runs in your browser.
-        </div>
-        <h1 className="animate-block-in mx-auto mt-6 max-w-4xl font-display text-[2.75rem] leading-[1.04] font-bold tracking-[-0.03em] text-balance text-paper sm:text-7xl">
-          <AccentHeading text={page.h1} accent={page.h1Accent} />
+        <p className="animate-block-in text-[0.6875rem] font-bold tracking-[0.16em] text-accent uppercase sm:text-sm">Free · No signup · Runs in your browser</p>
+        <h1 className="animate-block-in mx-auto mt-5 max-w-4xl font-display text-[2.75rem] leading-[1.04] font-bold tracking-[-0.035em] text-balance text-[#f2f5fa] sm:text-7xl">
+          <MarkHeading text={page.h1} accent={page.h1Accent} />
         </h1>
-        <p className="animate-block-in mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-onink-text">{page.intro}</p>
-        <div className="animate-block-in mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Button variant="gold" className="flex items-center gap-2 px-7 py-3.5 text-base" onClick={onStart}>
+        <p className="animate-block-in mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-text">{page.intro}</p>
+        <div className="animate-block-in mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <button type="button" onClick={onStart} className="sales-btn sales-btn-gold w-full px-12 py-5 text-xl sm:w-auto">
             {page.cta}
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Button>
+            <ArrowRight aria-hidden="true" className="h-6 w-6" />
+          </button>
           <a
             href={page.example ? '#example' : '#the-maths'}
-            className="rounded-full bg-white/10 px-7 py-3.5 text-base font-medium text-paper ring-1 ring-white/15 transition-colors duration-150 hover:bg-white/20"
+            className="rounded-full bg-white/5 px-7 py-3.5 text-base font-medium text-[#f2f5fa] ring-1 ring-white/15 transition-colors duration-150 hover:bg-white/10"
           >
             {page.example ? 'See a worked example' : 'See how it’s calculated'}
           </a>
@@ -205,7 +213,7 @@ function Features() {
             </div>
           </div>
 
-          <div data-reveal style={revealDelay(1)} className={cn(card, 'flex flex-col border-ink bg-ink md:col-span-2')}>
+          <div data-reveal style={revealDelay(1)} className={cn(card, 'dark-band flex flex-col border-ink bg-ink md:col-span-2')}>
             <h3 className="font-display text-xl font-bold tracking-tight text-paper">Take it with you</h3>
             <p className="mt-2 text-base text-onink-text">Copy your targets into your tracker, or save your plan.</p>
             <ul className="mt-auto flex flex-wrap gap-2 pt-6 text-sm font-medium text-paper">
@@ -260,7 +268,7 @@ function Features() {
 
 function Example({ example }: { example: NonNullable<LandingPage['example']> }) {
   return (
-    <section aria-labelledby="example" className="ledger-lines mt-24 mx-3 rounded-[28px] sm:mx-6 bg-ink py-20 sm:mt-32 sm:py-28">
+    <section aria-labelledby="example" className="dark-band ledger-lines mt-24 mx-3 rounded-[28px] sm:mx-6 bg-ink py-20 sm:mt-32 sm:py-28">
       <Container className="relative">
         <SectionHeading id="example" eyebrow="Worked example" onInk className="max-w-3xl">
           {example.heading}
@@ -331,7 +339,7 @@ function MethodNote() {
 
 function Maths() {
   return (
-    <section aria-labelledby="the-maths" className="ledger-lines mt-24 mx-3 rounded-[28px] sm:mx-6 bg-ink py-20 sm:mt-32 sm:py-28">
+    <section aria-labelledby="the-maths" className="dark-band ledger-lines mt-24 mx-3 rounded-[28px] sm:mx-6 bg-ink py-20 sm:mt-32 sm:py-28">
       <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.7fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="the-maths" eyebrow="The maths" onInk>
@@ -524,7 +532,7 @@ function CoachBand() {
   return (
     <section aria-labelledby="coaches-band" className="mt-24 sm:mt-32">
       <Container>
-        <div className="grid items-center gap-8 rounded-2xl bg-ink p-8 sm:p-12 md:grid-cols-[1.4fr_1fr]" data-reveal>
+        <div className="dark-band grid items-center gap-8 rounded-2xl bg-ink p-8 sm:p-12 md:grid-cols-[1.4fr_1fr]" data-reveal>
           <div>
             <Eyebrow onInk>For coaches</Eyebrow>
             <h2 id="coaches-band" className="mt-3 font-display text-[1.75rem] leading-tight font-bold tracking-tight text-balance text-paper sm:text-4xl">
@@ -536,7 +544,7 @@ function CoachBand() {
           </div>
           <a
             href="/coaches"
-            className="inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-accent px-7 py-3.5 text-base font-medium text-ink transition-colors duration-150 hover:bg-accent-hover md:justify-self-end"
+            className="inline-flex items-center justify-center gap-2 justify-self-start sales-btn sales-btn-gold px-7 py-3.5 text-base md:justify-self-end"
           >
             Open the bulk calculator
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -608,16 +616,20 @@ function GuideLinks({ page }: { page: LandingPage }) {
 
 function CtaBand({ cta, onStart }: { cta: string; onStart: () => void }) {
   return (
-    <section className="mt-24 mx-3 rounded-[28px] sm:mx-6 bg-accent py-16 text-center sm:mt-32 sm:py-20">
-      <Container>
-        <h2 className="mx-auto max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-tight text-balance text-ink sm:text-6xl" data-reveal>
-          Ready to find your number?
-        </h2>
-        <p className="mt-4 text-lg font-medium text-ink">It takes about a minute. Free, no signup.</p>
-        <Button className="mt-8 px-7 py-3.5 text-base" onClick={onStart}>
-          {cta}
-        </Button>
-      </Container>
+    <section className="mt-24 mx-3 sm:mx-6 sm:mt-32">
+      <div className="sales-glow rounded-[28px] p-[2px]">
+        <div className="rounded-[26px] bg-[#0d1322] py-16 text-center sm:py-20">
+          <Container>
+            <h2 className="mx-auto max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-tight text-balance text-[#f2f5fa] sm:text-6xl" data-reveal>
+              Ready to find <span className="sales-mark-wrap">your number</span>?
+            </h2>
+            <p className="mt-4 text-lg text-muted-text">It takes about a minute. <strong className="font-bold text-accent">Free, no signup.</strong></p>
+            <button type="button" onClick={onStart} className="sales-btn sales-btn-gold mt-8 w-full px-12 py-5 text-xl sm:w-auto">
+              {cta} <ArrowRight aria-hidden="true" className="h-6 w-6" />
+            </button>
+          </Container>
+        </div>
+      </div>
     </section>
   );
 }
@@ -627,8 +639,10 @@ export default function HomeContent({ page, onStart }: { page: LandingPage; onSt
   return (
     <>
       <Hero page={page} onStart={onStart} />
-      <Container className="relative z-10 -mt-32 max-w-5xl">
-        <LivePreview preset={page.presetGoal} onStart={onStart} />
+      <Container className="relative z-10 max-w-5xl">
+        <div className="sales-glow rounded-[30px] p-[2px]">
+          <LivePreview preset={page.presetGoal} onStart={onStart} />
+        </div>
       </Container>
       {isHome && <Facts />}
       {page.sections.length > 0 && <PageSections page={page} />}

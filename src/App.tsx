@@ -16,7 +16,8 @@ import ExportAppCard from '@/components/kokonutui/export-app-card';
 import BulkEstimator from '@/components/BulkEstimator';
 import CookieBanner from '@/components/CookieBanner';
 import EarlyAccessForm from '@/components/EarlyAccessForm';
-import { ProAdPage, ProAnnouncement } from '@/components/ProPage';
+import { cn } from '@/lib/utils';
+import SalesPage, { SalesBanner, SalesNav } from '@/components/SalesPage';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticlePage, GuidesIndex } from '@/components/Article';
 import HomeContent from '@/components/HomeContent';
@@ -131,7 +132,8 @@ export default function App({ page }: { page: LandingPage }) {
   const isBulk = page.kind === 'bulk';
   // The privacy policy and the terms share a layout: no calculator, no share bar.
   const isPrivacy = page.kind === 'privacy' || page.kind === 'terms';
-  const isGuide = page.kind === 'article' || page.kind === 'guides' || page.kind === 'about' || page.kind === 'pro' || page.kind === 'pro-ad';
+  const isGuide = page.kind === 'article' || page.kind === 'guides' || page.kind === 'about' || page.kind === 'pro-sales';
+  const isSales = page.kind === 'pro-sales';
   // Pages without the single-person wizard: the logo just goes home.
   const standalone = isBulk || isPrivacy || isGuide;
 
@@ -201,9 +203,10 @@ export default function App({ page }: { page: LandingPage }) {
   const progress = PROGRESS[stepId];
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-line bg-white/85 text-ink backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
+    <div className={cn('flex min-h-screen flex-col', (isSales || !standalone) && 'sales-theme', !standalone && 'home-theme')}>
+      {isSales && <SalesBanner />}
+      <header className={cn('sticky top-0 z-40 border-b border-line text-ink backdrop-blur', isSales || !standalone ? 'bg-[#0b0f1a]/90' : 'bg-white/85')}>
+        <div className={cn('mx-auto flex w-full max-w-6xl items-center justify-between py-3.5', isSales ? 'gap-2 px-4 sm:gap-4 sm:px-6' : 'gap-4 px-6')}>
           {/* A real link (crawlers and agents follow it); on calculator pages it also resets the wizard in place. */}
           <a
             href="/"
@@ -219,7 +222,7 @@ export default function App({ page }: { page: LandingPage }) {
             <LogoMark />
             <span className="text-lg font-medium tracking-tight">CalBudge</span>
           </a>
-          {!inWizard && (
+          {!inWizard && !isSales && (
             <nav aria-label="Page sections" className="hidden items-center gap-7 text-sm text-muted-text md:flex">
               {isBulk ? (
                 <a href="/" className="hover:text-ink">Single calculator</a>
@@ -244,7 +247,9 @@ export default function App({ page }: { page: LandingPage }) {
             </nav>
           )}
           {/* On the coaches page, units come from the CSV's column names. */}
-          {inWizard ? (
+          {isSales ? (
+            <SalesNav variant={page.salesVariant} />
+          ) : inWizard ? (
             <UnitSwitch
               imperial={imperial}
               onChange={next => setState(s => ({ ...s, unitSystem: next ? 'imperial' : 'metric' }))}
@@ -277,10 +282,8 @@ export default function App({ page }: { page: LandingPage }) {
           <ArticlePage page={page} />
         ) : page.kind === 'guides' ? (
           <GuidesIndex page={page} />
-        ) : page.kind === 'pro' ? (
-          <ProAnnouncement page={page} />
-        ) : page.kind === 'pro-ad' ? (
-          <ProAdPage page={page} />
+        ) : page.kind === 'pro-sales' ? (
+          <SalesPage page={page} />
         ) : stepId === 'welcome' ? (
           <HomeContent page={page} onStart={start} />
         ) : isResult ? (
@@ -1060,7 +1063,7 @@ function StepResult({
           </Block>
         )}
 
-        <div className="ledger-lines animate-block-in overflow-hidden rounded-2xl bg-ink p-7 text-paper sm:p-9" style={{ animationDelay: `${totalDelay}ms` }}>
+        <div className="dark-band ledger-lines animate-block-in overflow-hidden rounded-2xl bg-ink p-7 text-paper sm:p-9" style={{ animationDelay: `${totalDelay}ms` }}>
           <div className="relative flex flex-wrap items-end justify-between gap-6">
             <div>
               <div className="text-[0.9375rem] text-onink-text">Today's budget</div>

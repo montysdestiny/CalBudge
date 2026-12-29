@@ -9,7 +9,7 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 export function Eyebrow({ children, onInk = false }: { children: ReactNode; onInk?: boolean }) {
   return (
-    <div className={cn('text-[0.9375rem]', onInk ? 'text-onink-text' : 'text-hint-text')}>
+    <div className={cn('eyebrow text-[0.9375rem]', onInk ? 'text-onink-text' : 'text-hint-text')}>
       {children}
     </div>
   );

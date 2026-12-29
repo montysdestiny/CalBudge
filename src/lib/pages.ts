@@ -3,9 +3,10 @@
 // same calculator underneath. Numbers in the copy mirror src/lib/calc.ts.
 // Adding a page? Also add its rewrite to vercel.json (the build checks).
 
+import { SALES, SALES_FAQ, VARIANTS, type SalesVariant } from '@/lib/proSales';
 import type { Goal } from '@/lib/calc';
 import { ABOUT, ARTICLES, type Article, articlePath } from '@/lib/articles';
-import { PRO_ADS, PRO_FAQ } from '@/lib/pro';
+import { PRO_ADS } from '@/lib/pro';
 
 export const SITE_URL = 'https://calbudge.com';
 
@@ -29,9 +30,11 @@ export interface LandingPage {
   /** 'bulk' renders the coaches' CSV tool instead of the single-person
    *  calculator; 'privacy' renders the privacy policy; 'article' renders a
    *  guide from articles.ts; 'guides' is the list of guides. */
-  kind?: 'calculator' | 'bulk' | 'privacy' | 'terms' | 'article' | 'guides' | 'about' | 'pro' | 'pro-ad';
-  /** Which Meta-ad landing page (kind 'pro-ad', src/lib/pro.ts). */
+  kind?: 'calculator' | 'bulk' | 'privacy' | 'terms' | 'article' | 'guides' | 'about' | 'pro-sales';
+  /** Which Meta-ad landing page (src/lib/pro.ts), shown on the sales page with its own headline. */
   proAd?: 'contrarian' | 'pain' | 'question';
+  /** Sales page for warm or hot traffic (kind 'pro-sales'); none = the full cold page. */
+  salesVariant?: SalesVariant;
   /** Kept out of search results and the sitemap (ad landing pages). */
   noindex?: boolean;
   /** The guide shown on an 'article' page. */
@@ -606,26 +609,25 @@ export const PAGES: LandingPage[] = [
     faqs: ABOUT.faqs,
   },
   {
+    // The live Pro page: the cold sales page (same as /pro/start), indexed.
     path: '/pro',
-    kind: 'pro',
-    ogTitle: 'CalBudge Pro: coaching without the admin',
-    ogSubtitle: 'Early access · demo opens February 2027',
+    kind: 'pro-sales',
+    ogTitle: SALES.h1,
+    ogSubtitle: 'CalBudge Pro · Founding Coach price',
     linkLabel: 'CalBudge Pro',
-    title: 'CalBudge Pro: The Coaching App With AI Agents | Early Access',
+    title: 'CalBudge Pro: Coaching App for Trainers and Nutrition Coaches',
     description:
-      'CalBudge Pro puts clients, plans, check-ins, bookings, payments and follow-up emails for coaches in one place. Join early access; the demo opens in February.',
-    h1: 'CalBudge Pro: the coaching app that does the admin',
-    h1Accent: 'does the admin',
-    intro:
-      'Clients, meal and training plans, check-ins, bookings, payments and the emails that bring new clients in, in one place. AI agents handle the follow-ups, and nothing goes out without your say-so.',
-    cta: 'Get early access',
+      'CalBudge Pro does the Sunday-night checking for coaches: who paid, who went quiet and which leads are going cold, with client data, CRM and payments in one place.',
+    h1: SALES.h1,
+    intro: SALES.intro.replace(/\*\*/g, ''),
+    cta: SALES.formCta,
     sections: [],
-    faqs: PRO_FAQ,
+    faqs: SALES_FAQ,
   },
   ...(['contrarian', 'pain', 'question'] as const).map(
     (k): LandingPage => ({
       path: `/pro/${k === 'contrarian' ? 'one-place' : k === 'pain' ? 'sunday-admin' : 'admin-hours'}`,
-      kind: 'pro-ad',
+      kind: 'pro-sales',
       proAd: k,
       noindex: true,
       ogTitle: PRO_ADS[k].h1,
@@ -637,7 +639,41 @@ export const PAGES: LandingPage[] = [
       intro: PRO_ADS[k].intro,
       cta: PRO_ADS[k].cta,
       sections: [],
-      faqs: PRO_FAQ.slice(0, 4),
+      faqs: SALES_FAQ,
+    }),
+  ),
+  {
+    // The first sales page (lib/proSales.ts): the template for later pages per traffic warmth.
+    path: '/pro/start',
+    kind: 'pro-sales',
+    noindex: true,
+    ogTitle: SALES.h1,
+    ogSubtitle: 'CalBudge Pro · Founding Coach price',
+    linkLabel: 'CalBudge Pro',
+    title: 'Get your Sundays back | CalBudge Pro for coaches',
+    description: 'CalBudge Pro does the Sunday-night checking for coaches: who paid, who went quiet and which leads are going cold, all in one place.',
+    h1: SALES.h1,
+    intro: SALES.intro.replace(/\*\*/g, ''),
+    cta: SALES.formCta,
+    sections: [],
+    faqs: SALES_FAQ,
+  },
+  ...(['warm', 'hot'] as const).map(
+    (v): LandingPage => ({
+      path: VARIANTS[v].path,
+      kind: 'pro-sales',
+      salesVariant: v,
+      noindex: true,
+      ogTitle: VARIANTS[v].h1,
+      ogSubtitle: 'CalBudge Pro · Founding Coach price',
+      linkLabel: 'CalBudge Pro',
+      title: `${VARIANTS[v].h1} | CalBudge Pro for coaches`,
+      description: 'CalBudge Pro for coaches: client data, CRM and finances in one place. 14 days free, a 30-day money-back guarantee and the Founding Coach price locked for life.',
+      h1: VARIANTS[v].h1,
+      intro: VARIANTS[v].intro.replace(/\*\*/g, ''),
+      cta: VARIANTS[v].cta,
+      sections: [],
+      faqs: [],
     }),
   ),
   ...ARTICLES.map(

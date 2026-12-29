@@ -335,3 +335,148 @@ html {
     transition: none !important;
   }
 }
+
+
+/* ---------- /pro/start: the sales page in CalBudge Pro's dark look (enterprise globals.css) ----------
+   The site's colour tokens are CSS variables, so flipping them here turns every utility on the page dark. */
+.sales-theme {
+  --color-ink: #dbe1ec;
+  --color-paper: #0b0f1a;
+  --color-card: #131b2c;
+  --color-muted-text: #a3acbf;
+  --color-hint-text: #8790a6;
+  --color-hover-tint: #1a2440;
+  --color-ink-hover: #f2f5fa;
+  --color-gold-ink: #e5b94e;
+  --line: #212b44;
+  --background: #0b0f1a;
+  --foreground: #dbe1ec;
+  --shadow-ring: 0 0 0 0.8px rgb(92 112 160 / 0.35), inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgb(170 190 235 / 0.08), transparent 55%),
+    radial-gradient(70% 60% at 0% 100%, rgb(27 42 74 / 0.55), transparent 70%),
+    #0b0f1a;
+  color: rgb(255 255 255 / 0.8);
+  color-scheme: dark;
+}
+.sales-panel {
+  background: linear-gradient(180deg, #162034, #111725);
+  box-shadow: 0 0 0 0.8px rgb(92 112 160 / 0.4), inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+.sales-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 0.6rem; padding: 0.5rem 1.1rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform 0.325s var(--ease-spring), box-shadow 0.25s;
+}
+.sales-btn:hover { transform: scale(1.04); }
+.sales-btn:active { transform: scale(0.97); }
+.sales-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%);
+  transform: translate3d(-110%, 0, 0); transition: transform 0.7s var(--ease-out-soft);
+}
+.sales-btn:hover::after { transform: translate3d(110%, 0, 0); }
+.sales-btn-gold { background-image: linear-gradient(45deg, #a8862a, #f3dc8f); color: #131e36; box-shadow: inset -5px 4px 10px 0 rgb(255 245 210 / 0.9), 0 10px 30px -10px rgb(229 185 78 / 0.5); }
+.sales-btn-silver { background-image: linear-gradient(135deg, #f4f4f4, #a9a9a9); color: #131e36; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); }
+/* The headline's one highlighted word: a gold marker stroke under it, the text stays white. */
+.sales-mark {
+  white-space: nowrap;
+  background: linear-gradient(90deg, rgb(168 134 42 / 0.9), rgb(243 220 143 / 0.9)) no-repeat 0 92% / 100% 0.26em;
+  animation: mark-draw 0.7s 0.5s var(--ease-out-soft) both;
+}
+@keyframes mark-draw { from { background-size: 0% 0.26em; } to { background-size: 100% 0.26em; } }
+.sales-beam {
+  position: absolute; top: 0; height: 140%; will-change: transform;
+  animation: beam-drift 14s ease-in-out infinite;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+.sales-pop { animation: sales-pop 0.45s var(--ease-spring) both; }
+@keyframes sales-pop { from { transform: scale(0.6) translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sales-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: #e5b94e; animation: sales-blink 0.9s steps(2) infinite; }
+@keyframes sales-blink { to { opacity: 0; } }
+.sales-pulse { animation: sales-pulse 1.6s ease-out infinite; }
+@keyframes sales-pulse { 0% { box-shadow: 0 0 0 0 rgb(229 185 78 / 0.55); } 100% { box-shadow: 0 0 0 14px rgb(229 185 78 / 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .sales-beam, .sales-pulse, .sales-caret, .sales-mark, .sales-pop { animation: none; }
+}
+/* Demo frame: a gold light running round the border. */
+@property --sales-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.sales-glow {
+  background: conic-gradient(from var(--sales-angle), rgb(229 185 78 / 0.15), rgb(243 220 143 / 0.95), rgb(92 112 160 / 0.4), rgb(229 185 78 / 0.15) 60%);
+  animation: sales-spin 5s linear infinite;
+  box-shadow: 0 0 90px -25px rgb(229 185 78 / 0.55);
+}
+@keyframes sales-spin { to { --sales-angle: 360deg; } }
+.sales-nudge { animation: sales-nudge 0.9s ease-in-out infinite; }
+@keyframes sales-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
+.sales-confetti {
+  position: absolute; width: 8px; height: 12px; border-radius: 2px;
+  animation: sales-confetti 0.9s var(--ease-out-soft) forwards;
+}
+@keyframes sales-confetti {
+  from { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  to { transform: translate(var(--x), -140px) rotate(var(--r)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sales-glow, .sales-nudge { animation: none; } }
+/* The lead's card arrives in its new pipeline column from the left. */
+.sales-fly { animation: sales-fly 0.6s var(--ease-spring) both; }
+@keyframes sales-fly { from { transform: translateX(-120%) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sales-fly { animation: none; } }
+/* Demo play button: rings ripple out; faster and brighter on hover. */
+.sales-ripple { position: absolute; inset: 0.5rem; border-radius: 9999px; border: 2px solid rgb(229 185 78 / 0.7); animation: sales-ripple 1.6s ease-out infinite; }
+@keyframes sales-ripple { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+.group:hover .sales-ripple { animation-duration: 0.9s; border-color: rgb(243 220 143 / 0.95); }
+@media (prefers-reduced-motion: reduce) { .sales-ripple { animation: none; opacity: 0; } }
+/* P.S. integrations diagram: wires with light running along the active ones. */
+.sales-wire { fill: none; stroke: rgb(92 112 160 / 0.35); stroke-width: 1.5; transition: stroke 0.3s; }
+.sales-wire-on { stroke: #e5b94e; stroke-width: 2.5; stroke-dasharray: 6 10; animation: sales-flow 0.9s linear infinite; filter: drop-shadow(0 0 6px rgb(229 185 78 / 0.8)); }
+@keyframes sales-flow { to { stroke-dashoffset: -16; } }
+.sales-drop { background: repeating-linear-gradient(to bottom, #e5b94e 0 6px, transparent 6px 14px); background-size: 100% 28px; animation: sales-drop 0.8s linear infinite; }
+@keyframes sales-drop { to { background-position: 0 28px; } }
+@media (prefers-reduced-motion: reduce) { .sales-wire-on, .sales-drop { animation: none; } }
+/* P.S. logos bob gently, each on its own phase. */
+.sales-float { animation: sales-float 5s ease-in-out infinite; }
+@keyframes sales-float { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% calc(-50% - 8px); } }
+@media (prefers-reduced-motion: reduce) { .sales-float { animation: none; } }
+/* Hot page: the countdown box breathes a gold glow. */
+.sales-urgent { animation: sales-urgent 2.4s ease-in-out infinite; }
+@keyframes sales-urgent { 0%, 100% { box-shadow: 0 0 0 0 rgb(229 185 78 / 0); } 50% { box-shadow: 0 0 60px -10px rgb(229 185 78 / 0.55); } }
+@media (prefers-reduced-motion: reduce) { .sales-urgent { animation: none; } }
+/* Cold offer panel: each line rises in once it scrolls into view. */
+.sales-offer-item { opacity: 0; transform: translateY(12px); }
+.sales-offer-in { animation: sales-offer-in 0.55s var(--ease-spring) forwards; }
+@keyframes sales-offer-in { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sales-offer-item { opacity: 1; transform: none; } .sales-offer-in { animation: none; } }
+/* Calculator pages in the start page's dark look (sales-theme tokens plus these). In the dark theme
+   bg-ink turns light, which suits chips, bars and buttons; the big navy bands get .dark-band instead. */
+.home-theme {
+  --color-onink-text: #a3acbf;
+  --color-ink-deep: #0b0f1a;
+  --color-ink-raised: #1a2440;
+  --color-line-onink: #2a3654;
+  --color-disabled: #3a4560;
+}
+.home-theme .dark-band {
+  background: linear-gradient(180deg, #162034, #111725);
+  box-shadow: 0 0 0 0.8px rgb(92 112 160 / 0.4), inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+  border-color: transparent;
+  --color-paper: #f2f5fa;
+}
+.home-theme .bg-accent { color: #131e36; }
+.home-theme .disabled\:text-paper:disabled { color: #8790a6; }
+/* A gold marker that can wrap across lines (longer accent phrases). */
+.sales-mark-wrap {
+  background: linear-gradient(90deg, rgb(168 134 42 / 0.9), rgb(243 220 143 / 0.9)) no-repeat 0 92% / 100% 0.26em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: mark-draw 0.7s 0.5s var(--ease-out-soft) both;
+}
+@media (prefers-reduced-motion: reduce) { .sales-mark-wrap { animation: none; } }
+/* Dark pages: navy buttons and selected chips become the start page's silver, with navy text. */
+.sales-theme :is(a, button):is(.bg-ink, .bg-primary),
+.sales-theme :is(a, button):is(.bg-ink, .bg-primary):hover {
+  background-image: linear-gradient(135deg, #f4f4f4, #a9a9a9);
+  color: #131e36;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 6px 18px -8px rgb(0 0 0 / 0.6);
+}
+.home-theme .eyebrow { color: #e5b94e; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }

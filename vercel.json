@@ -228,6 +228,18 @@
       "destination": "/pro/admin-hours.html"
     },
     {
+      "source": "/pro/start",
+      "destination": "/pro/start.html"
+    },
+    {
+      "source": "/pro/warm",
+      "destination": "/pro/warm.html"
+    },
+    {
+      "source": "/pro/hot",
+      "destination": "/pro/hot.html"
+    },
+    {
       "source": "/guides/what-is-calbudge-pro",
       "destination": "/guides/what-is-calbudge-pro.html"
     },
