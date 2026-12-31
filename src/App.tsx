@@ -203,9 +203,9 @@ export default function App({ page }: { page: LandingPage }) {
   const progress = PROGRESS[stepId];
 
   return (
-    <div className={cn('flex min-h-screen flex-col', (isSales || !standalone) && 'sales-theme', !standalone && 'home-theme')}>
-      {isSales && <SalesBanner />}
-      <header className={cn('sticky top-0 z-40 border-b border-line text-ink backdrop-blur', isSales || !standalone ? 'bg-[#0b0f1a]/90' : 'bg-white/85')}>
+    <div className="sales-theme home-theme flex min-h-screen flex-col">
+      {isSales && <SalesBanner demo={page.proDemo} />}
+      <header className={cn('sticky top-0 z-40 border-b border-line text-ink backdrop-blur', 'bg-[#0b0f1a]/90')}>
         <div className={cn('mx-auto flex w-full max-w-6xl items-center justify-between py-3.5', isSales ? 'gap-2 px-4 sm:gap-4 sm:px-6' : 'gap-4 px-6')}>
           {/* A real link (crawlers and agents follow it); on calculator pages it also resets the wizard in place. */}
           <a
@@ -248,7 +248,7 @@ export default function App({ page }: { page: LandingPage }) {
           )}
           {/* On the coaches page, units come from the CSV's column names. */}
           {isSales ? (
-            <SalesNav variant={page.salesVariant} />
+            <SalesNav variant={page.salesVariant} demo={page.proDemo} />
           ) : inWizard ? (
             <UnitSwitch
               imperial={imperial}

@@ -253,3 +253,37 @@ export const COMPARE = {
     { label: 'Free plan', cells: ['Up to 3 paying clients', '1 client', 'None', 'Up to 5 clients'], win: 3 },
   ],
 };
+
+
+// ---------- Demo + advertorial (/pro/demo), from the Meta ads funnel diagram ----------
+// Ad -> ad-type page -> this page -> sign-up. A short story built from what coaches wrote online, then
+// the demo. Labelled as CalBudge's own page. Quotes are verbatim from the research and say where they're from.
+// Pro isn't out yet: the page says so, and asks only for an email (no card, no countdown).
+export const DEMO_SOURCE = 'meta_demo' as const;
+
+export const DEMO_ADVERTORIAL = {
+  label: 'From CalBudge',
+  h1: 'The Sunday-night shift every online coach knows',
+  /** The gold-marked word in the headline. */
+  mark: 'every',
+  dek: 'What coaches say goes wrong between sessions, and what it looks like when **one app does the checking for you**.',
+  byline: 'The CalBudge team · 3 min read',
+  cta: 'Get the demo first',
+  /**
+   * Each card: a quote from PAINS (verbatim, with its source) as the title, then a short line in the coach's
+   * own words. Quoted phrases in the bodies are verbatim from coaches in voc-scout/output/quotes.csv.
+   */
+  story: [
+    { quote: 1, body: 'Your last session ends and **the second shift starts**: “piecing everything together from **WhatsApp and spreadsheets**”, “trying to remember **what 8 different people did last Tuesday**.”' },
+    { quote: 2, body: 'You don’t lose clients overnight. **The check-ins get shorter, then stop**, and you’re left “**fearful of old ones leaving**.”' },
+    { quote: 0, body: 'You coach for a living, then spend the month **chasing who paid** and working out how to remind them “**without sounding rude**.”' },
+    { quote: 3, body: 'You know your setup is **held together by hand**. But “it’s **really hard to migrate your clients over**”, so you stay.' },
+  ],
+  turn: {
+    heading: 'So we built the checking into the app',
+    body: 'Clients, check-ins, payments and leads in one place, gone through for you every morning. **Who’s gone quiet, whose adherence is dropping, who owes you**: one list. The AI drafts the follow-ups, and **nothing goes out without your OK**. Moving in is **one upload** from Trainerize, TrueCoach, Everfit or a spreadsheet.',
+  },
+  honest: 'CalBudge Pro isn’t out yet. Founding coaches get **the demo first** and **keep their price for life**. No card, just your email.',
+  /** The banner at the top: not seasonal, no code, no countdown. */
+  banner: { text: 'Early access is open: founding coaches get the demo first and keep their price for life.', cta: 'Get early access', storageKey: 'cb_banner_early_access' },
+};

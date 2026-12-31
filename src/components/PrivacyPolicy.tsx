@@ -71,7 +71,7 @@ function ContactEmail() {
 export default function PrivacyPolicy({ onCookieSettings }: { onCookieSettings: () => void }) {
   return (
     <>
-      <section className="ledger-lines mt-3 mx-3 rounded-[28px] sm:mx-6 bg-ink pt-14 pb-16 sm:pt-20">
+      <section className="dark-band ledger-lines mt-3 mx-3 rounded-[28px] sm:mx-6 bg-ink pt-14 pb-16 sm:pt-20">
         <Container className="relative">
           <h1 className="animate-block-in font-display text-5xl leading-none font-bold tracking-[-0.03em] text-paper sm:text-7xl">Privacy policy</h1>
           <p className="mt-4 text-sm text-onink-text">Last updated {LAST_UPDATED}</p>

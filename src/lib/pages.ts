@@ -3,7 +3,7 @@
 // same calculator underneath. Numbers in the copy mirror src/lib/calc.ts.
 // Adding a page? Also add its rewrite to vercel.json (the build checks).
 
-import { SALES, SALES_FAQ, VARIANTS, type SalesVariant } from '@/lib/proSales';
+import { SALES, SALES_FAQ, VARIANTS, type SalesVariant, DEMO_ADVERTORIAL } from '@/lib/proSales';
 import type { Goal } from '@/lib/calc';
 import { ABOUT, ARTICLES, type Article, articlePath } from '@/lib/articles';
 import { PRO_ADS } from '@/lib/pro';
@@ -35,6 +35,8 @@ export interface LandingPage {
   proAd?: 'contrarian' | 'pain' | 'question';
   /** Sales page for warm or hot traffic (kind 'pro-sales'); none = the full cold page. */
   salesVariant?: SalesVariant;
+  /** The demo + advertorial page between the ad pages and the sign-up (kind 'pro-sales'). */
+  proDemo?: boolean;
   /** Kept out of search results and the sitemap (ad landing pages). */
   noindex?: boolean;
   /** The guide shown on an 'article' page. */
@@ -609,20 +611,22 @@ export const PAGES: LandingPage[] = [
     faqs: ABOUT.faqs,
   },
   {
-    // The live Pro page: the cold sales page (same as /pro/start), indexed.
+    // The live Pro page: the Sunday-night advertorial with the demo (same as /pro/demo), indexed.
+    // The full cold sales page stays at /pro/start for the Meta ads.
     path: '/pro',
     kind: 'pro-sales',
-    ogTitle: SALES.h1,
-    ogSubtitle: 'CalBudge Pro · Founding Coach price',
+    proDemo: true,
+    ogTitle: DEMO_ADVERTORIAL.h1,
+    ogSubtitle: 'CalBudge Pro · early access',
     linkLabel: 'CalBudge Pro',
     title: 'CalBudge Pro: Coaching App for Trainers and Nutrition Coaches',
     description:
       'CalBudge Pro does the Sunday-night checking for coaches: who paid, who went quiet and which leads are going cold, with client data, CRM and payments in one place.',
-    h1: SALES.h1,
-    intro: SALES.intro.replace(/\*\*/g, ''),
-    cta: SALES.formCta,
+    h1: DEMO_ADVERTORIAL.h1,
+    intro: DEMO_ADVERTORIAL.dek,
+    cta: DEMO_ADVERTORIAL.cta,
     sections: [],
-    faqs: SALES_FAQ,
+    faqs: [],
   },
   ...(['contrarian', 'pain', 'question'] as const).map(
     (k): LandingPage => ({
@@ -642,6 +646,23 @@ export const PAGES: LandingPage[] = [
       faqs: SALES_FAQ,
     }),
   ),
+  {
+    // Funnel step between the ad pages and the sign-up: a story-led article with the demo (lib/proSales.ts DEMO_ADVERTORIAL).
+    path: '/pro/demo',
+    kind: 'pro-sales',
+    proDemo: true,
+    noindex: true,
+    ogTitle: DEMO_ADVERTORIAL.h1,
+    ogSubtitle: 'CalBudge Pro · the demo',
+    linkLabel: 'CalBudge Pro',
+    title: `${DEMO_ADVERTORIAL.h1} | CalBudge Pro`,
+    description: DEMO_ADVERTORIAL.dek,
+    h1: DEMO_ADVERTORIAL.h1,
+    intro: DEMO_ADVERTORIAL.dek,
+    cta: DEMO_ADVERTORIAL.cta,
+    sections: [],
+    faqs: [],
+  },
   {
     // The first sales page (lib/proSales.ts): the template for later pages per traffic warmth.
     path: '/pro/start',

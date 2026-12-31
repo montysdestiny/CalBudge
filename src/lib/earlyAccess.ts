@@ -16,6 +16,7 @@ export type SignupSource =
   | 'meta_contrarian'
   | 'meta_pain'
   | 'meta_question'
+  | 'meta_demo'
   | 'meta_sales'
   | 'sales_warm'
   | 'sales_hot';

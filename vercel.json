@@ -240,6 +240,10 @@
       "destination": "/pro/hot.html"
     },
     {
+      "source": "/pro/demo",
+      "destination": "/pro/demo.html"
+    },
+    {
       "source": "/guides/what-is-calbudge-pro",
       "destination": "/guides/what-is-calbudge-pro.html"
     },

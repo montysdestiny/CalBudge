@@ -98,7 +98,7 @@ function GuideCard({ article, index }: { article: Article; index: number }) {
 
 function CalculatorCta({ path, label }: { path: string; label: string }) {
   return (
-    <section className="mt-20 mx-3 rounded-[28px] bg-ink py-14 text-center sm:mx-6 sm:py-16 ledger-lines">
+    <section className="dark-band mt-20 mx-3 rounded-[28px] bg-ink py-14 text-center sm:mx-6 sm:py-16 ledger-lines">
       <Container>
         <h2 className="mx-auto max-w-2xl text-3xl leading-tight font-medium tracking-[-0.025em] text-balance text-paper sm:text-4xl">
           Get your own numbers in about a minute

@@ -7,7 +7,7 @@ import { track } from '@/lib/consent';
 import type { LandingPage } from '@/lib/pages';
 import { PRO_ADS } from '@/lib/pro';
 import type { SignupSource } from '@/lib/earlyAccess';
-import { PROMO_LIVE, BANNER, COMPARE, COMPARE_CHECKED, FLOW, FOUNDING, OFFER_STACK, VARIANTS, type SalesVariant, GUARANTEE, INTEGRATIONS, OUTPUTS, PAINS, PILLARS, SCARCITY, SALES, SALES_ADDONS, SALES_FAQ, SALES_PLANS, SALES_SOURCE } from '@/lib/proSales';
+import { PROMO_LIVE, BANNER, COMPARE, COMPARE_CHECKED, FLOW, FOUNDING, OFFER_STACK, VARIANTS, type SalesVariant, GUARANTEE, INTEGRATIONS, OUTPUTS, PAINS, DEMO_ADVERTORIAL, DEMO_SOURCE, PILLARS, SCARCITY, SALES, SALES_ADDONS, SALES_FAQ, SALES_PLANS, SALES_SOURCE } from '@/lib/proSales';
 import { cn } from '@/lib/utils';
 import BRAND from '@/lib/brandIcons.json';
 
@@ -60,9 +60,36 @@ function CountdownInner({ iso, label, big, center }: { iso: string; label: strin
 }
 
 /** Dismissible discount banner above the header (template: see BANNER in lib/proSales.ts). */
-export function SalesBanner() {
+export function SalesBanner({ demo = false }: { demo?: boolean }) {
+  if (demo) return <EarlyAccessBanner />;
   return PROMO_LIVE ? <SalesBannerInner /> : null;
 }
+
+/** The advertorial's banner: the seasonal banner's look, but not seasonal: no code, no countdown. */
+function EarlyAccessBanner() {
+  const b = DEMO_ADVERTORIAL.banner;
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(b.storageKey) === 'closed') setOpen(false);
+    } catch { /* storage blocked: keep it open */ }
+  }, [b.storageKey]);
+  if (!open) return null;
+  return (
+    <div className="relative z-50 bg-accent text-[#131e36]">
+      <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 py-2 pr-10 pl-4 text-sm font-medium">
+        <span>{b.text}</span>
+        <a href="#signup" onClick={() => track('advertorial_banner_cta')} className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#131e36] px-3 py-1 text-xs font-bold text-accent hover:bg-[#1b2a4a]">
+          {b.cta} <ArrowRight aria-hidden="true" className="h-3 w-3" />
+        </a>
+        <button type="button" aria-label="Close the banner" onClick={() => { setOpen(false); try { localStorage.setItem(b.storageKey, 'closed'); } catch { /* ignore */ } }} className="absolute right-3 cursor-pointer rounded p-1 hover:bg-black/10">
+          <X aria-hidden="true" className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 
 function SalesBannerInner() {
   const [open, setOpen] = useState(true);
@@ -108,9 +135,9 @@ function BannerLeft() {
 }
 
 /** The page's own menu. Paid traffic: only links that stay on the page. */
-export function SalesNav({ variant }: { variant?: SalesVariant }) {
+export function SalesNav({ variant, demo = false }: { variant?: SalesVariant; demo?: boolean }) {
   const link = 'block rounded-lg px-3 py-2 hover:bg-hover-tint hover:text-ink';
-  const items = variant === 'hot' ? [['#pricing', 'Pricing'], ['#guarantee', 'Guarantee']] : variant === 'warm' ? [['#offer', 'Offer'], ['#guarantee', 'Guarantee'], ['#compare', 'Compare'], ['#pricing', 'Pricing']] : [['#pillars', 'Features'], ['#demo', 'Demo'], ['#pricing', 'Pricing'], ['#faq', 'FAQ']];
+  const items = demo ? [['#said', 'What coaches say'], ['#demo-try', 'Demo'], ['/guides', 'Guides'], ['/coaches', 'For coaches']] : variant === 'hot' ? [['#pricing', 'Pricing'], ['#guarantee', 'Guarantee']] : variant === 'warm' ? [['#offer', 'Offer'], ['#guarantee', 'Guarantee'], ['#compare', 'Compare'], ['#pricing', 'Pricing']] : [['#pillars', 'Features'], ['#demo', 'Demo'], ['#pricing', 'Pricing'], ['#faq', 'FAQ']];
   return (
     <nav aria-label="Page menu" className="flex items-center gap-1 text-sm text-muted-text sm:gap-2">
       <div className="hidden items-center gap-1 md:flex">
@@ -124,10 +151,14 @@ export function SalesNav({ variant }: { variant?: SalesVariant }) {
           {items.map(([h, l]) => <a key={h} href={h} className={link}>{l}</a>)}
         </div>
       </details>
-      <a href="#pricing" onClick={() => track('sales_import_cta', { where: 'nav' })} className="sales-btn sales-btn-silver min-h-10 px-3 sm:px-4">
-        <span className="sm:hidden">Import clients</span>
-        <span className="hidden sm:inline">{SALES.navCta}</span>
-      </a>
+      {demo ? (
+        <a href="#signup" onClick={() => track('advertorial_nav_cta')} className="sales-btn sales-btn-silver min-h-10 px-3 sm:px-4">Get early access</a>
+      ) : (
+        <a href="#pricing" onClick={() => track('sales_import_cta', { where: 'nav' })} className="sales-btn sales-btn-silver min-h-10 px-3 sm:px-4">
+          <span className="sm:hidden">Import clients</span>
+          <span className="hidden sm:inline">{SALES.navCta}</span>
+        </a>
+      )}
     </nav>
   );
 }
@@ -695,8 +726,69 @@ function Comparison() {
 /** The gold-marked word on each ad page's headline: one short word, so it never overflows a phone. */
 const AD_MARK = { contrarian: 'apps', pain: 'check-ins', question: 'admin' } as const;
 
+/** /pro and /pro/demo: story first (VSL beside the headline, the coach quotes in a grid), then the demo, then one email field. */
+function DemoAdvertorial({ source }: { source: SignupSource }) {
+  const a = DEMO_ADVERTORIAL;
+  return (
+    <article className="pb-10">
+      <Container className="grid max-w-6xl items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <div>
+          <p className="text-xs font-bold tracking-[0.16em] text-accent uppercase">{a.label}</p>
+          <h1 className="mt-3 text-[2.6rem] leading-[1.05] font-bold tracking-[-0.03em] text-balance text-[#f2f5fa] sm:text-[3.6rem]"><Headline text={a.h1} mark={a.mark} /></h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-text sm:text-xl"><Rich text={a.dek} /></p>
+          <a href="#signup" onClick={() => track('advertorial_fold_cta')} className="sales-btn sales-btn-gold mt-7 w-full px-10 py-4 text-lg sm:w-auto">
+            {a.cta} <ArrowRight aria-hidden="true" className="h-5 w-5" />
+          </a>
+          <p className="mt-4 text-sm text-hint-text">{a.byline} · {SALES.research}</p>
+        </div>
+        <div className="sales-panel mx-auto w-full max-w-[24rem] overflow-hidden rounded-[1.75rem] p-1.5 shadow-[0_0_80px_-20px_rgb(229_185_78/0.35)] sm:max-w-[28rem] lg:max-w-none">
+          <video className="block aspect-[4/5] w-full rounded-[1.4rem] bg-[#0b0f1a]" src="/sales/vsl.mp4" poster="/sales/vsl-poster.jpg" autoPlay muted loop playsInline preload="auto" aria-label="CalBudge Pro in 14 seconds: five apps become one, then the Needs attention list, payments, the lead pipeline and the import tool" />
+        </div>
+      </Container>
+
+      <Container className="mt-16 max-w-6xl sm:mt-20">
+        <SectionHeading id="said" eyebrow="Sound familiar?">What coaches wrote online</SectionHeading>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {a.story.map(part => {
+            const q = PAINS[part.quote];
+            return (
+              <section key={part.quote} className="sales-panel flex flex-col rounded-3xl p-6 sm:p-7">
+                <blockquote className="text-xl leading-snug font-bold text-accent sm:text-[1.375rem]">{q.said}</blockquote>
+                <p className="mt-1.5 text-xs text-hint-text">{q.where}</p>
+                <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted-text"><Rich text={part.body} /></p>
+              </section>
+            );
+          })}
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl text-center">
+          <h2 className="text-[1.75rem] leading-tight font-bold tracking-tight text-[#f2f5fa] sm:text-[2.25rem]">{a.turn.heading}</h2>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted-text sm:text-lg"><Rich text={a.turn.body} /></p>
+        </div>
+      </Container>
+
+      <section aria-labelledby="demo-try" className="mt-16 sm:mt-20">
+        <Container className="max-w-6xl">
+          <div className="text-center">
+            <SectionHeading id="demo-try" eyebrow="The demo">Watch a lead become a paying client</SectionHeading>
+            <p className="mx-auto mt-3 max-w-2xl text-lg text-muted-text">Press play. The agent writes, books and sends the payment link. You make the one click that matters.</p>
+          </div>
+          <div className="mt-10"><AgentDemo onDone={() => track('demo_advertorial_done')} /></div>
+        </Container>
+      </section>
+      <Container className="mt-16 max-w-2xl">
+        <div id="signup" className="sales-panel scroll-mt-24 rounded-[2rem] p-7 sm:p-10">
+          <p className="text-[1.75rem] leading-tight font-bold tracking-tight text-[#f2f5fa] sm:text-[2.25rem]">Want it for your own clients?</p>
+          <p className="mt-3 text-muted-text"><Rich text={a.honest} /></p>
+          <EarlyAccessForm source={source} cta={a.cta} className="mt-6" />
+        </div>
+      </Container>
+    </article>
+  );
+}
+
 export default function SalesPage({ page }: { page: LandingPage }) {
   const [demoDone, setDemoDone] = useState(false);
+  if (page.proDemo) return <DemoAdvertorial source={page.path === '/pro' ? 'early_access' : DEMO_SOURCE} />;
   if (page.salesVariant === 'warm') {
     return (
       <>
@@ -746,6 +838,7 @@ export default function SalesPage({ page }: { page: LandingPage }) {
             <div className="order-6 -mt-6 text-center lg:mt-0 lg:text-left">
               <p className="mt-4 text-sm text-hint-text">14 days free · 0% fee on client payments · 30-day refund</p>
               <p className="mt-2 text-sm font-medium text-accent">{SALES.research}</p>
+              {ad && <a href="/pro/demo" onClick={() => track('sales_demo_link', { ad: page.proAd! })} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#f2f5fa] underline underline-offset-4">Not sure yet? Read how it works and try the demo <ArrowRight aria-hidden="true" className="h-4 w-4" /></a>}
             </div>
           </div>
           <div id="vsl" className="order-3 mx-auto -mt-4 w-full max-w-[19rem] scroll-mt-20 sm:max-w-[24rem] lg:col-start-2 lg:row-start-1 lg:mt-0 lg:max-w-none">
