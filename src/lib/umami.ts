@@ -29,6 +29,15 @@ export function utmQuery(search: string): string {
   return query ? `?${query}` : ''
 }
 
+/** Product events (tool_use, template_download, pro_signup...) also go to Umami, which needs no cookie
+ *  consent, so the weekly SEO audit (marketing/seo-audit) counts every visitor, not only those who
+ *  accepted Google Analytics. `page` is added so events can be counted per page. */
+export function trackUmamiEvent(name: string, data: Record<string, string | number> = {}) {
+  if (typeof window === 'undefined' || !window.umami) return
+  const url = trackedUrl(window.location.pathname, window.location.search)
+  window.umami.track(props => ({ ...props, url, name, data: { ...data, page: window.location.pathname } }))
+}
+
 /** The address Umami records: the path, and only the utm_ parameters. */
 export function trackedUrl(pathname: string, search: string): string {
   return pathname + utmQuery(search)

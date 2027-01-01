@@ -323,4 +323,10 @@ const full = [llms.trimEnd(), '', '# Full content', '', ...PAGES.filter(p => p.k
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), full + '\n')
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })
+// The coach SEO pages for the weekly audit (marketing/seo-audit/audit.py reads /coach-pages.json).
+const coachKind = a => a.indexOf ? 'index' : a.hubOf ? 'hub' : a.widget ? 'tool' : a.section === 'templates' ? 'template' : a.section === 'integrations' ? 'integration' : a.stage === 'bottom' ? 'comparison' : 'guide'
+fs.writeFileSync(path.join(dist, 'coach-pages.json'), JSON.stringify(PAGES.filter(p => p.kind === 'article' && p.article.coach).map(p => ({
+  path: p.path, title: p.article.linkLabel, kind: coachKind(p.article), lang: p.article.lang ?? 'en', hub: p.article.hub ?? p.article.hubOf ?? null,
+  stage: p.article.stage ?? null, published: p.article.published, en: p.article.en ?? null,
+})), null, 1))
 console.log(`prerender: wrote ${PAGES.length} pages, sitemap.xml and llms.txt`)

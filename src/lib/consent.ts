@@ -1,3 +1,4 @@
+import { trackUmamiEvent } from './umami';
 import { isInternal } from './internal';
 // Cookie consent for Google Analytics and Google AdSense. GA (which sets
 // cookies) only loads after the visitor accepts, through Google's consent
@@ -96,6 +97,7 @@ export function loadGoogleAnalytics() {
  *  data (names, measurements): only labels and counts. */
 export function track(event: string, params: Record<string, string | number> = {}) {
   window.gtag?.('event', event, params);
+  trackUmamiEvent(event, params);
 }
 
 // ---------- Google's consent message (AdSense "Privacy & messaging") ----------
