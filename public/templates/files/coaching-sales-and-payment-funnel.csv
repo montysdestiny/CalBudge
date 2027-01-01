@@ -1,0 +1,14 @@
+CalBudge sales and payment funnel tracker (free template from calbudge.com/templates). Stages: new / talking / consult booked / offer sent / paid / lost. Sort by Next date every morning.,,,,,,,,,
+Lead,Came from,First contact,Stage,Last contact,Next step,Next date,Offer,Price,Lost reason
+Example lead A,Instagram DM,2027-01-02,talking,2027-01-03,Send the intake form,2027-01-05,,,
+Example lead B,Website form,2027-01-02,consult booked,2027-01-04,Consult call,2027-01-06,12-week programme,120,
+Example lead C,Referral,2026-12-28,paid,2027-01-01,Welcome message,2027-01-02,Monthly online coaching,150,
+Example lead D,Facebook group,2026-12-20,lost,2026-12-30,,,,,Wants a month to think
+,,,,,,,,,
+SUMMARY,Count,,,,,,,,
+New,"=COUNTIF(D3:D40,""new"")",,,,,,,,
+Talking,"=COUNTIF(D3:D40,""talking"")",,,,,,,,
+Consult booked,"=COUNTIF(D3:D40,""consult booked"")",,,,,,,,
+Offer sent,"=COUNTIF(D3:D40,""offer sent"")",,,,,,,,
+Paid,"=COUNTIF(D3:D40,""paid"")",,,,,,,,
+Lost,"=COUNTIF(D3:D40,""lost"")",,,,,,,,

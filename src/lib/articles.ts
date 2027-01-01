@@ -8,6 +8,10 @@ import { CALORIE_PAGES } from '@/lib/calorieTargets';
 import { PROTEIN_PAGES } from '@/lib/proteinTargets';
 import { COMPARISONS } from '@/lib/comparisons';
 import { PRO_ARTICLES } from '@/lib/proArticles';
+import { COACH_ARTICLES } from '@/lib/coachSeo';
+import { MORE_COACH_ARTICLES } from '@/lib/coachSeo2';
+import { INTEGRATION_PAGES } from '@/lib/integrations';
+import { ES_ARTICLES } from '@/lib/coachSeoEs';
 import type { SourceId } from '@/lib/sources';
 
 export type ArticleBlock =
@@ -49,7 +53,31 @@ export interface Article {
   about?: boolean;
   /** Published sources, listed under References (src/lib/sources.ts). */
   sources?: SourceId[];
+  /** Coach (B2B) content from the SEO plan (src/lib/coachSeo.ts): "For coaches" breadcrumb, TL;DR,
+   *  a sticky CTA that follows the page, the demo, then the early-access sign-up. */
+  coach?: boolean;
+  /** Where the page lives: /guides/<slug> by default, /tools/<slug>, /templates/<slug>,
+   *  /integrations/<slug>, or 'root' for a top-level index like /tools. */
+  section?: 'guides' | 'tools' | 'templates' | 'integrations' | 'root';
+  /** The hub it belongs to (Hub 1 CRM, Hub 2 Client data, Hub 3 Payment tracking). */
+  hub?: HubId;
+  /** A hub page lists its articles, templates and tools under the body. */
+  hubOf?: HubId;
+  /** An index page (/tools, /templates, /integrations) lists every page in that section. */
+  indexOf?: 'tools' | 'templates' | 'integrations';
+  /** Funnel stage from the keyword plan (3:2:1 top, middle, bottom). */
+  stage?: 'top' | 'mid' | 'bottom';
+  /** A free tool shown under the TL;DR (src/components/CoachTools.tsx). */
+  widget?: 'revenue' | 'icp' | 'email' | 'retention' | 'pricing' | 'invoice';
+  /** Downloadable template files (public/templates). */
+  downloads?: { label: string; href: string; note: string }[];
+  /** Translated coach pages (src/lib/coachSeoEs.ts): served under /es/, with hreflang to the English page. */
+  lang?: 'es';
+  /** On a translated page: the English page's slug. */
+  en?: string;
 }
+
+export type HubId = 'crm' | 'client-data' | 'payments';
 
 const GUIDES: Article[] = [
   {
@@ -621,7 +649,7 @@ const GUIDES: Article[] = [
 ];
 
 /** Guides, then comparisons (src/lib/comparisons.ts), then the calorie series (src/lib/calorieTargets.ts). */
-export const ARTICLES: Article[] = [...GUIDES, ...PRO_ARTICLES, ...COMPARISONS, ...CALORIE_PAGES, ...PROTEIN_PAGES];
+export const ARTICLES: Article[] = [...GUIDES, ...PRO_ARTICLES, ...COMPARISONS, ...CALORIE_PAGES, ...PROTEIN_PAGES, ...COACH_ARTICLES, ...MORE_COACH_ARTICLES, ...INTEGRATION_PAGES, ...ES_ARTICLES];
 
 /** The About page (/about): who runs CalBudge, how it works, and its sources. */
 export const ABOUT: Article = {
@@ -710,7 +738,18 @@ export const ABOUT: Article = {
 };
 
 
-export const articlePath = (slug: string) => `/guides/${slug}`;
+/** The URL of an article by slug: /guides/<slug> unless the article sets another section. */
+export const articlePath = (slug: string) => {
+  const a = ARTICLES.find(x => x.slug === slug);
+  const section = a?.section ?? 'guides';
+  if (a?.lang === 'es') return section === 'root' ? `/es/${slug}` : `/es/${ES_SECTION[section]}/${slug}`;
+  return section === 'root' ? `/${slug}` : `/${section}/${slug}`;
+};
+export const ES_SECTION = { guides: 'guias', tools: 'herramientas', templates: 'plantillas', integrations: 'integraciones' } as const;
+/** The same page in the other language, if there is one (English ↔ Spanish). */
+export const altArticle = (a: Article) => (a.lang === 'es' ? ARTICLES.find(x => x.slug === a.en) : ARTICLES.find(x => x.lang === 'es' && x.en === a.slug));
+/** Consumer guides only (the calculator side of the site). */
+export const isConsumerGuide = (a: Article) => !a.comparison && !a.series && !a.coach && !a.pro;
 export const findArticle = (slug: string) => ARTICLES.find(a => a.slug === slug);
 
 /** A few guides to link from a calculator page: the ones that lead into it first. */

@@ -1,0 +1,22 @@
+﻿FACTURA (plantilla gratis de calbudge.com/es/plantillas). Sustituye los valores de ejemplo; el total se actualiza.,,,
+De,Tu nombre o empresa,,
+,Tu email y teléfono,,
+Para,Nombre del cliente,,
+Número de factura,2027-001,,
+Fecha de factura,2027-01-01,,
+Vencimiento,2027-01-07,,
+,,,
+Concepto,Cantidad,Precio,Total línea
+Entrenamiento online: enero 2027,1,150,=B10*C10
+Sesión individual,2,45,=B11*C11
+,,,=B12*C12
+,,,=B13*C13
+,,,=B14*C14
+,,,=B15*C15
+,,,
+Subtotal,,,=SUM(D10:D15)
+Impuesto (%),,0,=D17*C18/100
+Total a pagar,,,=D17+D18
+,,,
+Cómo pagar,Enlace de pago o tus datos de pago,,
+Condiciones,"El pago vence en la fecha indicada. Pasados 7 días, las sesiones quedan en pausa hasta que esté al día.",,

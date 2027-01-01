@@ -1,0 +1,5 @@
+CalBudge client tracking spreadsheet (free template from calbudge.com/templates). One row per client per week. Status: on track / at risk / renewing / paused.,,,,,,,,,,,
+Week starting,Client,Avg weight (kg),Change vs 4 weeks ago (kg),Days on plan (0-7),Sessions done,Avg daily steps,Energy (1-5),Sleep (1-5),Check-in length (short/normal/long),Status,Next step
+2027-01-04,Example client A,82.4,-1.6,6,4,9200,4,4,normal,on track,Keep the plan
+2027-01-04,Example client B,68.1,0.2,3,1,4100,2,2,short,at risk,Message today: what got in the way?
+2027-01-04,Example client C,91.0,-0.8,5,3,7600,3,3,normal,renewing,Renewal chat next week

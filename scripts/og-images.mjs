@@ -64,7 +64,7 @@ function html(page) {
     <div class="rule"></div>
     <div class="sub">${escapeHtml(page.ogSubtitle)}</div>
   </div>
-  <div class="foot">calbudge.com · Free, no signup</div>
+  <div class="foot">calbudge.com · ${page.article?.lang === 'es' ? 'Gratis, sin registro' : 'Free, no signup'}</div>
 </div></body></html>`
 }
 
@@ -74,6 +74,8 @@ for (const page of PAGES) {
   const htmlFile = path.join(tmp, 'page.html')
   fs.writeFileSync(htmlFile, html(page))
   const out = path.join(outDir, ogImageName(page.path))
+  // --missing: only pages without an image yet (new pages), instead of redrawing all of them.
+  if (process.argv.includes('--missing') && fs.existsSync(out)) continue
   fs.mkdirSync(path.dirname(out), { recursive: true })
   const res = spawnSync(chrome, [
     '--headless=new',

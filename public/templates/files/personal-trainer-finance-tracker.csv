@@ -1,0 +1,25 @@
+CalBudge personal trainer finance tracker (free template from calbudge.com/templates). Replace the example rows; totals are at the bottom.,,,,,,,
+Date due,Client,Plan,Amount,Date paid,Method,Provider fee,Status
+2027-01-01,Example client A,Monthly online coaching,150,2027-01-01,Card,4.65,Paid
+2027-01-01,Example client B,Monthly online coaching,150,2027-01-03,Bank transfer,0,Paid
+2027-01-05,Example client C,12-week programme,120,,Card,0,Late
+2027-01-15,Example client D,In-person 8 sessions,320,2027-01-15,Card,9.58,Paid
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+EXPENSES,,,,,,,
+Date,What,Category,Amount,,,,
+2027-01-01,Coaching software,Software,50,,,,
+2027-01-01,Gym rent,Rent,200,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+MONTHLY TOTALS,,,,,,,
+Received,"=SUMIF(H3:H12,""Paid"",D3:D12)",,,,,,
+Outstanding,"=SUMIF(H3:H12,""Late"",D3:D12)+SUMIF(H3:H12,""Due"",D3:D12)",,,,,,
+Provider fees,=SUM(G3:G12),,,,,,
+Expenses,=SUM(D15:D19),,,,,,
+Net,=B21-B23-B24,,,,,,

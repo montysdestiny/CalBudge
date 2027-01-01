@@ -1,0 +1,14 @@
+﻿Embudo de ventas y pagos de CalBudge (plantilla gratis de calbudge.com/es/plantillas). Etapas: nuevo / hablando / consulta reservada / oferta enviada / pagado / perdido. Ordena por Próxima fecha cada mañana.,,,,,,,,,
+Cliente potencial,Procedencia,Primer contacto,Etapa,Último contacto,Siguiente paso,Próxima fecha,Oferta,Precio,Motivo de pérdida
+Cliente potencial A,DM de Instagram,2027-01-02,hablando,2027-01-03,Enviar el formulario inicial,2027-01-05,,,
+Cliente potencial B,Formulario web,2027-01-02,consulta reservada,2027-01-04,Llamada de consulta,2027-01-06,Programa de 12 semanas,120,
+Cliente potencial C,Recomendación,2026-12-28,pagado,2027-01-01,Mensaje de bienvenida,2027-01-02,Entrenamiento online mensual,150,
+Cliente potencial D,Grupo de Facebook,2026-12-20,perdido,2026-12-30,,,,,Quiere pensárselo un mes
+,,,,,,,,,
+RESUMEN,Número,,,,,,,,
+Nuevo,"=COUNTIF(D3:D40,""nuevo"")",,,,,,,,
+Hablando,"=COUNTIF(D3:D40,""hablando"")",,,,,,,,
+Consulta reservada,"=COUNTIF(D3:D40,""consulta reservada"")",,,,,,,,
+Oferta enviada,"=COUNTIF(D3:D40,""oferta enviada"")",,,,,,,,
+Pagado,"=COUNTIF(D3:D40,""pagado"")",,,,,,,,
+Perdido,"=COUNTIF(D3:D40,""perdido"")",,,,,,,,

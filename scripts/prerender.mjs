@@ -30,7 +30,7 @@ const marker = '<div id="root"></div>'
 if (!template.includes(marker)) throw new Error(`prerender: ${marker} not found in dist/index.html`)
 
 // FAQ answers and guide copy use [label](/path) links; plain text for schema.
-const plain = s => s.replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, '$1')
+const plain = s => s.replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1')
 const abs = p => (p === '/' ? `${SITE_URL}/` : `${SITE_URL}${p}`)
 const ldScript = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
 
@@ -92,6 +92,17 @@ for (const page of PAGES) {
   html = setTag(html, /(<meta name="description" content=")[^"]*(")/, description)
   html = setTag(html, /(<link rel="canonical" href=")[^"]*(")/, url)
   if (page.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n  </head>')
+  // Translated coach pages: <html lang>, and hreflang links between the English and Spanish versions.
+  if (page.article?.lang) html = setTag(html, /(<html lang=")[^"]*(")/, page.article.lang)
+  if (page.kind === 'article') {
+    const a = page.article
+    const alt = PAGES.find(p => p.kind === 'article' && (a.lang ? !p.article.lang && p.article.slug === a.en : p.article.lang === 'es' && p.article.en === a.slug))
+    if (alt) {
+      const enUrl = abs(a.lang ? alt.path : page.path)
+      const esUrl = abs(a.lang ? page.path : alt.path)
+      html = html.replace('</head>', `  <link rel="alternate" hreflang="en" href="${enUrl}" />\n    <link rel="alternate" hreflang="es" href="${esUrl}" />\n    <link rel="alternate" hreflang="x-default" href="${enUrl}" />\n  </head>`)
+    }
+  }
   html = setTag(html, /(<meta property="og:title" content=")[^"]*(")/, title)
   html = setTag(html, /(<meta property="og:description" content=")[^"]*(")/, description)
   html = setTag(html, /(<meta property="og:url" content=")[^"]*(")/, url)
@@ -137,6 +148,7 @@ for (const page of PAGES) {
   if (page.kind === 'about') {
     replaceMainLd({ '@context': 'https://schema.org', '@type': 'AboutPage', name: page.h1, url, description: page.description, dateModified: page.article.updated ?? page.article.published, about: ORG, mainEntity: PERSON, citation: citations(page.article.sources) })
   }
+  let extraToolLd = null
   if (page.kind === 'article') {
     const a = page.article
     const org = ORG
@@ -157,11 +169,24 @@ for (const page of PAGES) {
       ...(a.sources?.length ? { citation: citations(a.sources) } : {}),
     })
     html = setTag(html, /(<meta property="og:type" content=")[^"]*(")/, 'article')
+    if (a.widget) {
+      extraToolLd = { '@context': 'https://schema.org', '@type': 'WebApplication', name: a.h1, url, description: page.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any (runs in the browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: org }
+    }
   }
-  const extraLd = []
+  const extraLd = extraToolLd ? [extraToolLd] : []
   if (page.path !== '/') {
     const trail = [{ name: 'CalBudge', path: '/' }]
-    if (page.kind === 'article') trail.push({ name: 'Guides', path: '/guides' })
+    const sec = page.article?.section
+    if (page.article?.coach) {
+      const es = page.article.lang === 'es'
+      const ES_SEC = { tools: ['Herramientas gratis', '/es/herramientas'], templates: ['Plantillas', '/es/plantillas'], integrations: ['Integraciones', '/es/integraciones'] }
+      const EN_SEC = { tools: ['Free tools', '/tools'], templates: ['Templates', '/templates'], integrations: ['Integrations', '/integrations'] }
+      if (!page.article.indexOf) trail.push(es ? { name: 'Para entrenadores', path: '/es/herramientas' } : { name: 'For coaches', path: '/tools' })
+      if (sec === 'tools' || sec === 'templates' || sec === 'integrations') {
+        const [name, secPath] = (es ? ES_SEC : EN_SEC)[sec]
+        trail.push({ name, path: secPath })
+      }
+    } else if (page.kind === 'article') trail.push({ name: 'Guides', path: '/guides' })
     trail.push({ name: page.linkLabel, path: page.path })
     extraLd.push({
       '@context': 'https://schema.org',
@@ -199,7 +224,8 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)
 // their crawlers. Built from PAGES so it never goes stale; the method section
 // mirrors src/lib/calc.ts.
 const calculators = PAGES.filter(p => !p.kind || p.kind === 'calculator' || p.kind === 'bulk')
-const guides = PAGES.filter(p => p.kind === 'article' && !p.article.comparison && !p.article.series)
+const guides = PAGES.filter(p => p.kind === 'article' && !p.article.comparison && !p.article.series && !p.article.coach)
+const coachPages = PAGES.filter(p => p.kind === 'article' && p.article.coach && !p.article.lang && !p.noindex)
 const calorieTargets = PAGES.filter(p => p.kind === 'article' && p.article.series === 'calories')
 const proteinTargets = PAGES.filter(p => p.kind === 'article' && p.article.series === 'protein')
 const comparisons = PAGES.filter(p => p.kind === 'article' && p.article.comparison)
@@ -229,6 +255,12 @@ ${guides.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}`).join(
 ## Comparisons
 
 ${comparisons.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}`).join('\n')}
+
+## For coaches and personal trainers
+
+CalBudge Pro (opening February 2027; not available yet) is a coaching app for trainers and nutrition coaches: leads, client data and payments in one place. These pages are free guides, tools and templates for the business side of coaching; Pro features are described as upcoming.
+
+${coachPages.map(p => `- [${p.h1}](${abs(p.path)}): ${p.article.shortAnswer}`).join('\n')}
 
 ## Macros by calorie target
 

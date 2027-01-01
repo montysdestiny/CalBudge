@@ -480,3 +480,19 @@ html {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 6px 18px -8px rgb(0 0 0 / 0.6);
 }
 .home-theme .eyebrow { color: #e5b94e; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Coach pages: the sales pages' gold marker under **bold** phrases, drawn as each scrolls into view (Article.tsx adds .in). */
+.coach-mark {
+  background: linear-gradient(90deg, rgb(168 134 42 / 0.55), rgb(243 220 143 / 0.75)) no-repeat 0 90% / 0% 0.38em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size 0.8s var(--ease-out-soft);
+}
+.coach-mark.in { background-size: 100% 0.38em; }
+@media (prefers-reduced-motion: reduce) { .coach-mark { transition: none; background-size: 100% 0.38em; } }
+
+/* Invoice generator: print only the invoice. */
+@media print {
+  body * { visibility: hidden; }
+  #invoice-print, #invoice-print * { visibility: visible; }
+  #invoice-print { position: absolute; inset: 0 0 auto 0; border: none; }
+}

@@ -30,7 +30,7 @@ export const PRO_ARTICLES: Article[] = [
         p: 'Coaches who sell 1-to-1 coaching, online or in person, alone or in a team of up to 12. If you work out a client’s calories and macros, write their plan, check in every week and take a monthly payment, Pro is built around that loop.',
       },
       {
-        p: 'It grew out of the free [bulk calculator for coaches](/coaches), which works out targets for a whole client list from one spreadsheet. Pro picks up where that stops: the plans, check-ins and payments the numbers feed into.',
+        p: 'It grew out of the free bulk calculator for coaches, which works out targets for a whole client list from one spreadsheet. Pro picks up where that stops: the plans, check-ins and payments the numbers feed into.',
       },
       { h2: 'What a week looks like in it' },
       {
@@ -76,7 +76,7 @@ export const PRO_ARTICLES: Article[] = [
       { q: 'Which languages does it support?', a: 'English, Spanish, French, German, Italian, Portuguese and Greek.' },
     ],
     calculator: PRO_CTA,
-    related: ['calbudge-pro-features', 'agentic-ai-for-coaches', 'how-to-calculate-macros-for-clients'],
+    related: ['calbudge-pro-features', 'agentic-ai-for-coaches'],
   },
   {
     slug: 'agentic-ai-for-coaches',
@@ -137,7 +137,7 @@ export const PRO_ARTICLES: Article[] = [
       { q: 'Is AI included on the free plan?', a: 'No. The free plan uses the rule-based insights engine. AI features start on the paid plans.' },
     ],
     calculator: PRO_CTA,
-    related: ['what-is-calbudge-pro', 'calbudge-pro-features', 'best-macro-calculator-for-personal-trainers'],
+    related: ['what-is-calbudge-pro', 'calbudge-pro-features'],
   },
   {
     slug: 'calbudge-pro-features',
@@ -238,6 +238,6 @@ export const PRO_ARTICLES: Article[] = [
       { q: 'Does CalBudge Pro work for a gym with several coaches?', a: 'Yes. Studio includes 10 coach seats and can add 2 more, with each client assigned to a coach and views per coach.' },
     ],
     calculator: PRO_CTA,
-    related: ['what-is-calbudge-pro', 'agentic-ai-for-coaches', 'how-to-calculate-macros-for-clients'],
+    related: ['what-is-calbudge-pro', 'agentic-ai-for-coaches'],
   },
 ];

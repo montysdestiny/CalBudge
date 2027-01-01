@@ -19,7 +19,10 @@ export type SignupSource =
   | 'meta_demo'
   | 'meta_sales'
   | 'sales_warm'
-  | 'sales_hot';
+  | 'sales_hot'
+  | 'tool_result'
+  | 'template'
+  | 'coach_article';
 
 /** "How did you find us?" (optional). Sent with the Sellbird copy and the analytics event;
  *  MailerLite stores it only once a "found_via" custom field exists there. */
@@ -55,6 +58,9 @@ export interface SignupInput {
   foundVia?: FoundVia;
   /** What they picked on a sales page (plan and add-ons), for the Sellbird copy only. */
   interest?: string;
+  /** A free tool's shareable result link ("email me this result"). MailerLite keeps it only once a
+   *  "result_link" custom field exists there; an automation on that field sends it. */
+  resultLink?: string;
 }
 
 const env = import.meta.env as Record<string, string | undefined>;
@@ -64,6 +70,9 @@ const ML_FORM = env.VITE_MAILERLITE_FORM || '207561036913444286';
 const FORMSPREE = env.VITE_FORMSPREE_FORM || 'xyejbyjk';
 
 export const signupsOpen = Boolean(ML_ACCOUNT && ML_FORM);
+/** "Email me this result" on the free coach tools. Off until MailerLite has the result_link field and
+ *  an automation that sends it (marketing/seo/SETUP.md); until then the tools offer a copyable link only. */
+export const resultEmailsOn = env.VITE_MAILERLITE_RESULT_FIELD === 'on';
 
 export const CONSENT_TEXT =
   'Email me CalBudge Pro news and offers (about one email every 3 days until launch, then launch emails). I can unsubscribe any time.';
@@ -83,6 +92,7 @@ export async function signUp(input: SignupInput): Promise<{ ok: true } | { ok: f
   ml.append('fields[signup_source]', input.source);
   ml.append('fields[signup_page]', input.page);
   if (input.foundVia && env.VITE_MAILERLITE_FOUND_FIELD === 'on') ml.append('fields[found_via]', input.foundVia);
+  if (input.resultLink) ml.append('fields[result_link]', input.resultLink.slice(0, 900));
   if (n) {
     ml.append('fields[kcal]', String(n.kcal));
     ml.append('fields[tdee]', String(n.tdee));
@@ -108,6 +118,7 @@ export async function signUp(input: SignupInput): Promise<{ ok: true } | { ok: f
     if (input.firstName) lines.Name = input.firstName.trim().slice(0, 60);
     if (input.foundVia) lines['Found us via'] = FOUND_OPTIONS.find(o => o.id === input.foundVia)?.label ?? input.foundVia;
     if (input.interest) lines.Interested = input.interest.slice(0, 200);
+    if (input.resultLink) lines['Result link'] = input.resultLink.slice(0, 900);
     if (n) lines.Numbers = `${n.kcal} kcal target, ${n.tdee} maintenance${n.proteinG != null ? `, ${n.proteinG}g protein` : ''}, goal ${n.goal}`;
     fetch(`https://formspree.io/f/${FORMSPREE}`, {
       method: 'POST',

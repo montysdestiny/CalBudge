@@ -3,6 +3,7 @@ import { Button, ErrorText } from '@/components/Blocks';
 import { track } from '@/lib/consent';
 import { CONSENT_TEXT, FOUND_OPTIONS, type FoundVia, type SavedNumbers, type SignupSource, signUp, validEmail } from '@/lib/earlyAccess';
 import { cn } from '@/lib/utils';
+import { FORM, type Lang } from '@/lib/i18n';
 
 // The CalBudge Pro early-access form. Also used on the results screen ("email me my
 // numbers"), where it carries the person's targets so the first email can include them.
@@ -18,6 +19,11 @@ export default function EarlyAccessForm({
   note,
   compact = false,
   minimal = false,
+  resultLink,
+  doneText,
+  onDone,
+  stacked = false,
+  lang = 'en',
 }: {
   source: SignupSource;
   numbers?: SavedNumbers;
@@ -34,6 +40,16 @@ export default function EarlyAccessForm({
   compact?: boolean;
   /** Sales pages: no found-via question and no tick box; the consent is the line under the button. */
   minimal?: boolean;
+  /** A free tool's result link, emailed to the person (lib/earlyAccess.ts). */
+  resultLink?: string;
+  /** Replaces "You're on the list." once sent. */
+  doneText?: string;
+  /** Runs after a successful sign-up (template downloads start here). */
+  onDone?: () => void;
+  /** Narrow columns: email above the button at every width. */
+  stacked?: boolean;
+  /** Translated coach pages: Spanish wording (the emails themselves stay English, and the consent says so). */
+  lang?: Lang;
 }) {
   const id = useId();
   const [email, setEmail] = useState('');
@@ -43,21 +59,24 @@ export default function EarlyAccessForm({
   const [found, setFound] = useState<FoundVia | ''>('');
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
   const [error, setError] = useState('');
+  const f = FORM[lang];
+  const es = lang === 'es';
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
     if (trap) return setState('done'); // bots fill the hidden field
-    if (!validEmail(email)) return setError('Please enter a valid email address.');
-    if (!agree && !minimal) return setError('Tick the box so we can email you.');
+    if (!validEmail(email)) return setError(f.badEmail);
+    if (!agree && !minimal) return setError(f.tick);
     setState('busy');
-    const res = await signUp({ email, firstName: name || undefined, source, numbers, page: window.location.pathname, foundVia: found || undefined, interest });
+    const res = await signUp({ email, firstName: name || undefined, source, numbers, page: window.location.pathname, foundVia: found || undefined, interest, resultLink });
     if (res.ok) {
       setState('done');
       track('pro_signup', found ? { source, found_via: found } : { source });
+      onDone?.();
     } else {
       setState('idle');
-      setError(res.error);
+      setError(es ? 'No se ha podido enviar. Inténtalo de nuevo en un momento.' : res.error);
     }
   }
 
@@ -65,10 +84,11 @@ export default function EarlyAccessForm({
   if (state === 'done') {
     return (
       <div className={cn('rounded-2xl p-5', onInk ? 'bg-ink-raised text-paper' : 'bg-card shadow-ring', className)} role="status">
-        <p className="font-medium">{numbers ? 'Sent. Check your inbox for your numbers.' : "You're on the list."}</p>
+        <p className="font-medium">{doneText ?? (numbers ? 'Sent. Check your inbox for your numbers.' : f.onList)}</p>
         <p className={cn('mt-1 text-sm', text)}>
-          Look for an email from CalBudge in the next few minutes (check Promotions or Spam if it isn't there). Confirm your address
-          if it asks you to.
+          {es
+            ? 'Te llegará un email de CalBudge (en inglés) en unos minutos; mira en Promociones o Spam si no aparece. Confirma tu dirección si te lo pide.'
+            : "Look for an email from CalBudge in the next few minutes (check Promotions or Spam if it isn't there). Confirm your address if it asks you to."}
         </p>
       </div>
     );
@@ -80,21 +100,21 @@ export default function EarlyAccessForm({
   );
   return (
     <form onSubmit={submit} noValidate aria-label={label ?? (numbers ? 'Email me my numbers' : 'CalBudge Pro early access')} className={cn('w-full', className)}>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className={cn('flex flex-col gap-3', !stacked && 'sm:flex-row')}>
         {!compact && (
           <>
             <label htmlFor={`${id}-name`} className="sr-only">First name (optional)</label>
-            <input id={`${id}-name`} name="first_name" className={cn(input, 'sm:max-w-[11rem]')} placeholder="First name" autoComplete="given-name" value={name} onChange={e => setName(e.target.value)} />
+            <input id={`${id}-name`} name="first_name" className={cn(input, 'sm:max-w-[11rem]')} placeholder={f.name} autoComplete="given-name" value={name} onChange={e => setName(e.target.value)} />
           </>
         )}
         <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
-        <input id={`${id}-email`} name="email" aria-describedby={`${id}-consent`} aria-invalid={error ? true : undefined} className={input} type="email" required placeholder="you@example.com" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} />
+        <input id={`${id}-email`} name="email" aria-describedby={`${id}-consent`} aria-invalid={error ? true : undefined} className={input} type="email" required placeholder={f.email} autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} />
         <Button type="submit" variant="gold" disabled={state === 'busy'} className="shrink-0">
-          {state === 'busy' ? 'Sending...' : cta}
+          {state === 'busy' ? f.sending : cta}
         </Button>
       </div>
       {note && <p className={cn('mt-3 text-sm', text)}>{note}</p>}
-      {!compact && !minimal && <label htmlFor={`${id}-found`} className={cn('mt-3 flex flex-wrap items-center gap-2 text-sm', text)}>
+      {!compact && !minimal && !es && <label htmlFor={`${id}-found`} className={cn('mt-3 flex flex-wrap items-center gap-2 text-sm', text)}>
         How did you find us? <span className="sr-only">(optional)</span>
         <select
           id={`${id}-found`}
@@ -119,7 +139,7 @@ export default function EarlyAccessForm({
         <input type="checkbox" name="consent" aria-required="true" className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]" checked={agree} onChange={e => setAgree(e.target.checked)} />
         <span id={`${id}-consent`}>
           {numbers ? 'Email me my numbers. ' : ''}
-          {CONSENT_TEXT} <a href="/privacy#the-email-list" className="underline">How we use your email</a>.
+          {es ? f.consent : CONSENT_TEXT} <a href="/privacy#the-email-list" className="underline">{f.how}</a>.
         </span>
       </label>
       )}

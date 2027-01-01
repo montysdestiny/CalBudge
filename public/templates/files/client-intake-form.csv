@@ -1,0 +1,24 @@
+Section,Question,Answer type
+Contact,Full name,Short text
+Contact,Email,Email
+Contact,Phone,Phone
+Contact,Emergency contact name and phone,Short text
+Goals,What is your main goal?,Long text
+Goals,Why now? What made you start today?,Long text
+Goals,What would success look like in 12 weeks?,Long text
+Training,How much training experience do you have?,Multiple choice: none / under 1 year / 1-3 years / 3+ years
+Training,What does a normal training week look like for you now?,Long text
+Training,How many days a week can you realistically train?,Number
+Training,Where will you train? (gym / home / outdoors),Multiple choice
+Health,Do you have any medical conditions we should know about?,Long text
+Health,Are you taking any medication?,Long text
+Health,Any injuries or pain (past or present)?,Long text
+Health,Has a doctor ever advised you not to exercise?,Yes / No (if yes: please check with your doctor before starting)
+Lifestyle,What is your job and how active is it?,Short text
+Lifestyle,How many hours do you sleep on average?,Number
+Lifestyle,Stress level most weeks (1-5),Scale 1-5
+Lifestyle,Describe a typical day of eating,Long text
+Lifestyle,Average daily steps (if you know),Number
+Terms,I agree to pay [price] on [billing day] each month in advance,Checkbox
+Terms,I understand late payments get a reminder and sessions pause after 7 days unpaid,Checkbox
+Terms,I agree that my coach stores my answers and progress to coach me,Checkbox

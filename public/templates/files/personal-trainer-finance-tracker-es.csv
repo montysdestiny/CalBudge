@@ -1,0 +1,25 @@
+﻿Control de finanzas para entrenadores personales de CalBudge (plantilla gratis de calbudge.com/es/plantillas). Sustituye las filas de ejemplo; los totales están abajo.,,,,,,,
+Vencimiento,Cliente,Plan,Importe,Fecha de pago,Método,Comisión del proveedor,Estado
+2027-01-01,Cliente de ejemplo A,Entrenamiento online mensual,150,2027-01-01,Tarjeta,4.65,Pagado
+2027-01-01,Cliente de ejemplo B,Entrenamiento online mensual,150,2027-01-03,Transferencia,0,Pagado
+2027-01-05,Cliente de ejemplo C,Programa de 12 semanas,120,,Tarjeta,0,Atrasado
+2027-01-15,Cliente de ejemplo D,8 sesiones presenciales,320,2027-01-15,Tarjeta,9.58,Pagado
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+GASTOS,,,,,,,
+Fecha,Concepto,Categoría,Importe,,,,
+2027-01-01,Software de entrenamiento,Software,50,,,,
+2027-01-01,Alquiler del gimnasio,Alquiler,200,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+TOTALES DEL MES,,,,,,,
+Cobrado,"=SUMIF(H3:H12,""Pagado"",D3:D12)",,,,,,
+Pendiente,"=SUMIF(H3:H12,""Atrasado"",D3:D12)+SUMIF(H3:H12,""Pendiente"",D3:D12)",,,,,,
+Comisiones,=SUM(G3:G12),,,,,,
+Gastos,=SUM(D15:D19),,,,,,
+Neto,=B21-B23-B24,,,,,,

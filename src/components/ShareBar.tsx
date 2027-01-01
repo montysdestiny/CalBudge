@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { NETWORKS, shareUrl } from '@/lib/shareLinks';
 
-export function ShareBar({ path, text }: { path: string; text: string }) {
+export function ShareBar({ path, text, heading = "Know someone who'd use this? Share it" }: { path: string; text: string; heading?: string }) {
   const [copied, setCopied] = useState(false);
   // Checked after hydration: the prerendered HTML has no navigator, so it renders without the button.
   const [canNative, setCanNative] = useState(false);
@@ -22,7 +22,7 @@ export function ShareBar({ path, text }: { path: string; text: string }) {
   return (
     <section aria-labelledby="share-heading" className="border-t border-line bg-paper" data-share-bar>
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-3 px-6 py-6">
-        <h2 id="share-heading" className="m-0 text-sm font-bold text-ink">Know someone who'd use this? Share it</h2>
+        <h2 id="share-heading" className="m-0 text-sm font-bold text-ink">{heading}</h2>
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {canNative && (
             <li>

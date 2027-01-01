@@ -499,13 +499,13 @@ function Compare() {
   );
 }
 
-export function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({ items, title = 'Frequently asked questions' }: { items: { q: string; a: string }[]; title?: string }) {
   return (
     <section aria-labelledby="faq" className="mt-24 sm:mt-32">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="faq" eyebrow="FAQ">
-            Frequently asked questions
+            {title}
           </SectionHeading>
         </div>
         <div className="divide-y divide-line border-y border-line" data-reveal>

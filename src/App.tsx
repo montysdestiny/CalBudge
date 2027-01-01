@@ -44,7 +44,7 @@ import {
   redistributeMealSplit,
 } from '@/lib/calc';
 import { followGoogleConsent, openConsentSettings, readConsent, track } from '@/lib/consent';
-import { ARTICLES, articlePath } from '@/lib/articles';
+import { ARTICLES, articlePath, isConsumerGuide } from '@/lib/articles';
 import { type LandingPage, PAGES, isCalculatorPage } from '@/lib/pages';
 import { decodePlan, encodePlan } from '@/lib/share';
 
@@ -134,6 +134,11 @@ export default function App({ page }: { page: LandingPage }) {
   const isPrivacy = page.kind === 'privacy' || page.kind === 'terms';
   const isGuide = page.kind === 'article' || page.kind === 'guides' || page.kind === 'about' || page.kind === 'pro-sales';
   const isSales = page.kind === 'pro-sales';
+  // Pro pages never link out to the guides, tools or templates: those pages exist to bring search traffic
+  // to Pro, not to send Pro visitors away (user, 1 Jan 2027).
+  const proPage = isSales || !!page.article?.pro;
+  // Translated coach pages (/es/...): Spanish header and footer links, only to other Spanish pages.
+  const esPage = page.article?.lang === 'es';
   // Pages without the single-person wizard: the logo just goes home.
   const standalone = isBulk || isPrivacy || isGuide;
 
@@ -226,11 +231,18 @@ export default function App({ page }: { page: LandingPage }) {
             <nav aria-label="Page sections" className="hidden items-center gap-7 text-sm text-muted-text md:flex">
               {isBulk ? (
                 <a href="/" className="hover:text-ink">Single calculator</a>
+              ) : esPage ? (
+                <>
+                  <a href="/es/herramientas" className="hover:text-ink">Herramientas</a>
+                  <a href="/es/plantillas" className="hover:text-ink">Plantillas</a>
+                  <a href="/es/guias/guia-crm-para-entrenadores" className="hover:text-ink">Guías</a>
+                  <a href="/pro" className="hover:text-ink">CalBudge Pro</a>
+                </>
               ) : isPrivacy || isGuide ? (
                 <>
                   <a href="/" className="hover:text-ink">Calculator</a>
-                  <a href="/guides" className="hover:text-ink">Guides</a>
-                  <a href="/coaches" className="hover:text-ink">For coaches</a>
+                  {!proPage && <a href="/guides" className="hover:text-ink">Guides</a>}
+                  {!proPage && <a href="/coaches" className="hover:text-ink">For coaches</a>}
                   <a href="/pro" className="hover:text-ink">CalBudge Pro</a>
                 </>
               ) : (
@@ -259,8 +271,8 @@ export default function App({ page }: { page: LandingPage }) {
               Upload clients
             </a>
           ) : isPrivacy || isGuide ? (
-            <a href={page.article?.calculator.path ?? '/'} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors duration-150 hover:bg-ink-hover">
-              Open calculator
+            <a href={page.article?.coach ? '/pro#demo-try' : page.article?.calculator.path ?? '/'} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors duration-150 hover:bg-ink-hover">
+              {esPage ? 'Ver la demo' : page.article?.coach ? 'Watch the demo' : 'Open calculator'}
             </a>
           ) : (
             <button type="button" onClick={start} className="cursor-pointer rounded-full border-none bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors duration-150 hover:bg-ink-hover">
@@ -446,7 +458,7 @@ export default function App({ page }: { page: LandingPage }) {
       </main>
 
       {/* Every landing page, article and Pro page; not mid-calculation or on the privacy policy. */}
-      {!isPrivacy && (standalone || stepId === 'welcome') && <ShareBar path={page.path} text={page.title} />}
+      {!isPrivacy && (standalone || stepId === 'welcome') && <ShareBar path={page.path} text={page.title} heading={esPage ? '¿Conoces a alguien a quien le sirva? Compártelo' : undefined} />}
 
       <footer className="border-t border-line bg-paper text-muted-text">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -460,7 +472,21 @@ export default function App({ page }: { page: LandingPage }) {
               changing your diet.
             </p>
           </div>
-          <nav aria-label="Calculators">
+          {esPage && (
+            <nav aria-label="Para entrenadores" className="lg:col-span-2">
+              <div className="text-sm font-medium text-ink">Para entrenadores</div>
+              <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                <li><a href="/es/herramientas" className="hover:text-ink">Herramientas gratis</a></li>
+                <li><a href="/es/plantillas" className="hover:text-ink">Plantillas gratis</a></li>
+                <li><a href="/es/guias/guia-crm-para-entrenadores" className="hover:text-ink">CRM para entrenadores</a></li>
+                <li><a href="/es/guias/datos-de-clientes-para-entrenadores" className="hover:text-ink">Datos de clientes</a></li>
+                <li><a href="/es/guias/control-de-pagos-para-entrenadores" className="hover:text-ink">Control de pagos</a></li>
+                <li><a href="/es/guias/mejores-apps-para-entrenadores-online" className="hover:text-ink">Apps para entrenadores comparadas</a></li>
+                <li><a href="/es/integraciones" className="hover:text-ink">Integraciones</a></li>
+              </ul>
+            </nav>
+          )}
+          {!proPage && !esPage && <nav aria-label="Calculators">
             <div className="text-sm font-medium text-ink">Calculators</div>
             <ul className="mt-3 space-y-2 text-sm">
               {PAGES.filter(isCalculatorPage).map(p => (
@@ -469,11 +495,11 @@ export default function App({ page }: { page: LandingPage }) {
                 </li>
               ))}
             </ul>
-          </nav>
-          <nav aria-label="Guides">
+          </nav>}
+          {!proPage && !esPage && <nav aria-label="Guides">
             <div className="text-sm font-medium text-ink">Guides</div>
             <ul className="mt-3 space-y-2 text-sm">
-              {ARTICLES.filter(a => !a.comparison && !a.series).map(a => (
+              {ARTICLES.filter(isConsumerGuide).map(a => (
                 <li key={a.slug}>
                   <a href={articlePath(a.slug)} className="hover:text-ink">{a.linkLabel}</a>
                 </li>
@@ -484,8 +510,14 @@ export default function App({ page }: { page: LandingPage }) {
               <li>
                 <a href="/guides" className="font-medium hover:text-ink">All guides</a>
               </li>
+              <li className="pt-3 text-sm font-medium text-ink">For coaches</li>
+              <li><a href="/tools" className="hover:text-ink">Free tools for coaches</a></li>
+              <li><a href="/templates" className="hover:text-ink">Free templates</a></li>
+              <li><a href="/guides/coaching-crm" className="hover:text-ink">CRM for coaches</a></li>
+              <li><a href="/guides/best-apps-for-online-fitness-coaches" className="hover:text-ink">Coaching apps compared</a></li>
+              <li><a href="/integrations" className="hover:text-ink">Integrations</a></li>
             </ul>
-          </nav>
+          </nav>}
           <div>
             <div className="text-sm font-medium text-ink">About your data</div>
             <p className="mt-3 text-sm leading-relaxed">Your answers and client files stay in your browser and are never uploaded. Nothing is stored unless you sign up for email.</p>

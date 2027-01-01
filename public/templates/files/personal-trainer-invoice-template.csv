@@ -1,0 +1,22 @@
+INVOICE (free template from calbudge.com/templates). Replace the example values; the total updates.,,,
+From,Your name or business,,
+,Your email and phone,,
+To,Client name,,
+Invoice number,2027-001,,
+Invoice date,2027-01-01,,
+Due date,2027-01-07,,
+,,,
+Description,Quantity,Price,Line total
+Online coaching: January 2027,1,150,=B10*C10
+1:1 session,2,45,=B11*C11
+,,,=B12*C12
+,,,=B13*C13
+,,,=B14*C14
+,,,=B15*C15
+,,,
+Subtotal,,,=SUM(D10:D15)
+Tax rate (%),,0,=D17*C18/100
+Total due,,,=D17+D18
+,,,
+How to pay,Payment link or your payment details,,
+Terms,"Payment is due by the due date. After 7 days, sessions pause until it's settled.",,

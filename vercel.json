@@ -254,6 +254,518 @@
     {
       "source": "/guides/calbudge-pro-features",
       "destination": "/guides/calbudge-pro-features.html"
+    },
+    {
+      "source": "/guides/coaching-crm",
+      "destination": "/guides/coaching-crm.html"
+    },
+    {
+      "source": "/guides/client-data-for-coaches",
+      "destination": "/guides/client-data-for-coaches.html"
+    },
+    {
+      "source": "/guides/coaching-payment-tracking",
+      "destination": "/guides/coaching-payment-tracking.html"
+    },
+    {
+      "source": "/guides/client-retention-strategies-for-personal-trainers",
+      "destination": "/guides/client-retention-strategies-for-personal-trainers.html"
+    },
+    {
+      "source": "/guides/crm-for-personal-trainers",
+      "destination": "/guides/crm-for-personal-trainers.html"
+    },
+    {
+      "source": "/guides/how-to-track-client-progress-online-coaching",
+      "destination": "/guides/how-to-track-client-progress-online-coaching.html"
+    },
+    {
+      "source": "/guides/client-check-in-form-questions",
+      "destination": "/guides/client-check-in-form-questions.html"
+    },
+    {
+      "source": "/guides/how-to-chase-late-payments-personal-trainer",
+      "destination": "/guides/how-to-chase-late-payments-personal-trainer.html"
+    },
+    {
+      "source": "/guides/how-to-track-client-payments-personal-trainer",
+      "destination": "/guides/how-to-track-client-payments-personal-trainer.html"
+    },
+    {
+      "source": "/guides/best-apps-for-online-fitness-coaches",
+      "destination": "/guides/best-apps-for-online-fitness-coaches.html"
+    },
+    {
+      "source": "/guides/trainerize-alternatives",
+      "destination": "/guides/trainerize-alternatives.html"
+    },
+    {
+      "source": "/guides/truecoach-alternatives",
+      "destination": "/guides/truecoach-alternatives.html"
+    },
+    {
+      "source": "/guides/everfit-alternatives",
+      "destination": "/guides/everfit-alternatives.html"
+    },
+    {
+      "source": "/tools/personal-trainer-income-calculator",
+      "destination": "/tools/personal-trainer-income-calculator.html"
+    },
+    {
+      "source": "/tools/fitness-ideal-client-profile-generator",
+      "destination": "/tools/fitness-ideal-client-profile-generator.html"
+    },
+    {
+      "source": "/tools/client-email-generator",
+      "destination": "/tools/client-email-generator.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools.html"
+    },
+    {
+      "source": "/templates/personal-trainer-finance-tracker",
+      "destination": "/templates/personal-trainer-finance-tracker.html"
+    },
+    {
+      "source": "/templates/client-tracking-spreadsheet",
+      "destination": "/templates/client-tracking-spreadsheet.html"
+    },
+    {
+      "source": "/templates/personal-training-client-intake-form",
+      "destination": "/templates/personal-training-client-intake-form.html"
+    },
+    {
+      "source": "/templates/coaching-sales-and-payment-funnel-tracker",
+      "destination": "/templates/coaching-sales-and-payment-funnel-tracker.html"
+    },
+    {
+      "source": "/templates/coaching-calendar-template",
+      "destination": "/templates/coaching-calendar-template.html"
+    },
+    {
+      "source": "/templates",
+      "destination": "/templates.html"
+    },
+    {
+      "source": "/integrations",
+      "destination": "/integrations.html"
+    },
+    {
+      "source": "/integrations/trainerize",
+      "destination": "/integrations/trainerize.html"
+    },
+    {
+      "source": "/integrations/truecoach",
+      "destination": "/integrations/truecoach.html"
+    },
+    {
+      "source": "/integrations/everfit",
+      "destination": "/integrations/everfit.html"
+    },
+    {
+      "source": "/integrations/kahunas",
+      "destination": "/integrations/kahunas.html"
+    },
+    {
+      "source": "/integrations/my-pt-hub",
+      "destination": "/integrations/my-pt-hub.html"
+    },
+    {
+      "source": "/integrations/pt-distinction",
+      "destination": "/integrations/pt-distinction.html"
+    },
+    {
+      "source": "/integrations/google-sheets-and-excel",
+      "destination": "/integrations/google-sheets-and-excel.html"
+    },
+    {
+      "source": "/integrations/apple-watch",
+      "destination": "/integrations/apple-watch.html"
+    },
+    {
+      "source": "/integrations/garmin",
+      "destination": "/integrations/garmin.html"
+    },
+    {
+      "source": "/integrations/fitbit",
+      "destination": "/integrations/fitbit.html"
+    },
+    {
+      "source": "/integrations/oura",
+      "destination": "/integrations/oura.html"
+    },
+    {
+      "source": "/integrations/whoop",
+      "destination": "/integrations/whoop.html"
+    },
+    {
+      "source": "/integrations/withings",
+      "destination": "/integrations/withings.html"
+    },
+    {
+      "source": "/integrations/polar",
+      "destination": "/integrations/polar.html"
+    },
+    {
+      "source": "/integrations/coros",
+      "destination": "/integrations/coros.html"
+    },
+    {
+      "source": "/integrations/samsung-galaxy-watch",
+      "destination": "/integrations/samsung-galaxy-watch.html"
+    },
+    {
+      "source": "/integrations/myfitnesspal",
+      "destination": "/integrations/myfitnesspal.html"
+    },
+    {
+      "source": "/integrations/cronometer",
+      "destination": "/integrations/cronometer.html"
+    },
+    {
+      "source": "/integrations/macrofactor",
+      "destination": "/integrations/macrofactor.html"
+    },
+    {
+      "source": "/integrations/lose-it",
+      "destination": "/integrations/lose-it.html"
+    },
+    {
+      "source": "/integrations/fatsecret",
+      "destination": "/integrations/fatsecret.html"
+    },
+    {
+      "source": "/integrations/yazio",
+      "destination": "/integrations/yazio.html"
+    },
+    {
+      "source": "/integrations/lifesum",
+      "destination": "/integrations/lifesum.html"
+    },
+    {
+      "source": "/integrations/stripe",
+      "destination": "/integrations/stripe.html"
+    },
+    {
+      "source": "/integrations/paypal",
+      "destination": "/integrations/paypal.html"
+    },
+    {
+      "source": "/integrations/revolut-pay",
+      "destination": "/integrations/revolut-pay.html"
+    },
+    {
+      "source": "/integrations/gmail-and-google-calendar",
+      "destination": "/integrations/gmail-and-google-calendar.html"
+    },
+    {
+      "source": "/integrations/outlook",
+      "destination": "/integrations/outlook.html"
+    },
+    {
+      "source": "/integrations/whatsapp-business",
+      "destination": "/integrations/whatsapp-business.html"
+    },
+    {
+      "source": "/guides/how-to-get-more-online-coaching-clients",
+      "destination": "/guides/how-to-get-more-online-coaching-clients.html"
+    },
+    {
+      "source": "/guides/personal-trainer-client-policies",
+      "destination": "/guides/personal-trainer-client-policies.html"
+    },
+    {
+      "source": "/guides/how-much-do-personal-trainers-make",
+      "destination": "/guides/how-much-do-personal-trainers-make.html"
+    },
+    {
+      "source": "/guides/client-onboarding-process-online-coaching",
+      "destination": "/guides/client-onboarding-process-online-coaching.html"
+    },
+    {
+      "source": "/guides/how-much-to-charge-for-online-coaching",
+      "destination": "/guides/how-much-to-charge-for-online-coaching.html"
+    },
+    {
+      "source": "/guides/trainerize-vs-truecoach",
+      "destination": "/guides/trainerize-vs-truecoach.html"
+    },
+    {
+      "source": "/tools/client-retention-rate-calculator",
+      "destination": "/tools/client-retention-rate-calculator.html"
+    },
+    {
+      "source": "/tools/personal-trainer-pricing-calculator",
+      "destination": "/tools/personal-trainer-pricing-calculator.html"
+    },
+    {
+      "source": "/tools/personal-trainer-invoice-generator",
+      "destination": "/tools/personal-trainer-invoice-generator.html"
+    },
+    {
+      "source": "/templates/personal-trainer-invoice-template",
+      "destination": "/templates/personal-trainer-invoice-template.html"
+    },
+    {
+      "source": "/templates/personal-training-consultation-form",
+      "destination": "/templates/personal-training-consultation-form.html"
+    },
+    {
+      "source": "/es/guias/guia-crm-para-entrenadores",
+      "destination": "/es/guias/guia-crm-para-entrenadores.html"
+    },
+    {
+      "source": "/es/guias/datos-de-clientes-para-entrenadores",
+      "destination": "/es/guias/datos-de-clientes-para-entrenadores.html"
+    },
+    {
+      "source": "/es/guias/control-de-pagos-para-entrenadores",
+      "destination": "/es/guias/control-de-pagos-para-entrenadores.html"
+    },
+    {
+      "source": "/es/guias/retencion-de-clientes-entrenador-personal",
+      "destination": "/es/guias/retencion-de-clientes-entrenador-personal.html"
+    },
+    {
+      "source": "/es/guias/crm-para-entrenadores-personales",
+      "destination": "/es/guias/crm-para-entrenadores-personales.html"
+    },
+    {
+      "source": "/es/guias/como-seguir-el-progreso-de-clientes-online",
+      "destination": "/es/guias/como-seguir-el-progreso-de-clientes-online.html"
+    },
+    {
+      "source": "/es/guias/preguntas-revision-semanal-clientes",
+      "destination": "/es/guias/preguntas-revision-semanal-clientes.html"
+    },
+    {
+      "source": "/es/guias/como-reclamar-pagos-atrasados-entrenador",
+      "destination": "/es/guias/como-reclamar-pagos-atrasados-entrenador.html"
+    },
+    {
+      "source": "/es/guias/como-controlar-pagos-de-clientes-entrenador",
+      "destination": "/es/guias/como-controlar-pagos-de-clientes-entrenador.html"
+    },
+    {
+      "source": "/es/guias/como-conseguir-clientes-entrenamiento-online",
+      "destination": "/es/guias/como-conseguir-clientes-entrenamiento-online.html"
+    },
+    {
+      "source": "/es/guias/normas-para-clientes-entrenador-personal",
+      "destination": "/es/guias/normas-para-clientes-entrenador-personal.html"
+    },
+    {
+      "source": "/es/guias/cuanto-gana-un-entrenador-personal",
+      "destination": "/es/guias/cuanto-gana-un-entrenador-personal.html"
+    },
+    {
+      "source": "/es/guias/proceso-de-alta-de-clientes-entrenamiento-online",
+      "destination": "/es/guias/proceso-de-alta-de-clientes-entrenamiento-online.html"
+    },
+    {
+      "source": "/es/guias/cuanto-cobrar-por-entrenamiento-online",
+      "destination": "/es/guias/cuanto-cobrar-por-entrenamiento-online.html"
+    },
+    {
+      "source": "/es/guias/mejores-apps-para-entrenadores-online",
+      "destination": "/es/guias/mejores-apps-para-entrenadores-online.html"
+    },
+    {
+      "source": "/es/guias/alternativas-a-trainerize",
+      "destination": "/es/guias/alternativas-a-trainerize.html"
+    },
+    {
+      "source": "/es/guias/alternativas-a-truecoach",
+      "destination": "/es/guias/alternativas-a-truecoach.html"
+    },
+    {
+      "source": "/es/guias/alternativas-a-everfit",
+      "destination": "/es/guias/alternativas-a-everfit.html"
+    },
+    {
+      "source": "/es/guias/trainerize-o-truecoach",
+      "destination": "/es/guias/trainerize-o-truecoach.html"
+    },
+    {
+      "source": "/es/herramientas/calculadora-de-ingresos-entrenador-personal",
+      "destination": "/es/herramientas/calculadora-de-ingresos-entrenador-personal.html"
+    },
+    {
+      "source": "/es/herramientas/generador-de-cliente-ideal-fitness",
+      "destination": "/es/herramientas/generador-de-cliente-ideal-fitness.html"
+    },
+    {
+      "source": "/es/herramientas/generador-de-mensajes-para-clientes",
+      "destination": "/es/herramientas/generador-de-mensajes-para-clientes.html"
+    },
+    {
+      "source": "/es/herramientas/calculadora-de-retencion-de-clientes",
+      "destination": "/es/herramientas/calculadora-de-retencion-de-clientes.html"
+    },
+    {
+      "source": "/es/herramientas/calculadora-de-precios-entrenador-personal",
+      "destination": "/es/herramientas/calculadora-de-precios-entrenador-personal.html"
+    },
+    {
+      "source": "/es/herramientas/generador-de-facturas-entrenador-personal",
+      "destination": "/es/herramientas/generador-de-facturas-entrenador-personal.html"
+    },
+    {
+      "source": "/es/herramientas",
+      "destination": "/es/herramientas.html"
+    },
+    {
+      "source": "/es/plantillas/plantilla-finanzas-entrenador-personal",
+      "destination": "/es/plantillas/plantilla-finanzas-entrenador-personal.html"
+    },
+    {
+      "source": "/es/plantillas/plantilla-seguimiento-de-clientes",
+      "destination": "/es/plantillas/plantilla-seguimiento-de-clientes.html"
+    },
+    {
+      "source": "/es/plantillas/formulario-inicial-de-clientes",
+      "destination": "/es/plantillas/formulario-inicial-de-clientes.html"
+    },
+    {
+      "source": "/es/plantillas/plantilla-embudo-de-ventas-y-pagos",
+      "destination": "/es/plantillas/plantilla-embudo-de-ventas-y-pagos.html"
+    },
+    {
+      "source": "/es/plantillas/plantilla-calendario-semanal-entrenador",
+      "destination": "/es/plantillas/plantilla-calendario-semanal-entrenador.html"
+    },
+    {
+      "source": "/es/plantillas/plantilla-de-factura-entrenador-personal",
+      "destination": "/es/plantillas/plantilla-de-factura-entrenador-personal.html"
+    },
+    {
+      "source": "/es/plantillas/formulario-de-consulta-inicial",
+      "destination": "/es/plantillas/formulario-de-consulta-inicial.html"
+    },
+    {
+      "source": "/es/plantillas",
+      "destination": "/es/plantillas.html"
+    },
+    {
+      "source": "/es/integraciones",
+      "destination": "/es/integraciones.html"
+    },
+    {
+      "source": "/es/integraciones/migrar-desde-trainerize",
+      "destination": "/es/integraciones/migrar-desde-trainerize.html"
+    },
+    {
+      "source": "/es/integraciones/migrar-desde-truecoach",
+      "destination": "/es/integraciones/migrar-desde-truecoach.html"
+    },
+    {
+      "source": "/es/integraciones/migrar-desde-everfit",
+      "destination": "/es/integraciones/migrar-desde-everfit.html"
+    },
+    {
+      "source": "/es/integraciones/migrar-desde-kahunas",
+      "destination": "/es/integraciones/migrar-desde-kahunas.html"
+    },
+    {
+      "source": "/es/integraciones/migrar-desde-my-pt-hub",
+      "destination": "/es/integraciones/migrar-desde-my-pt-hub.html"
+    },
+    {
+      "source": "/es/integraciones/migrar-desde-pt-distinction",
+      "destination": "/es/integraciones/migrar-desde-pt-distinction.html"
+    },
+    {
+      "source": "/es/integraciones/importar-desde-google-sheets-y-excel",
+      "destination": "/es/integraciones/importar-desde-google-sheets-y-excel.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-apple-watch",
+      "destination": "/es/integraciones/conectar-apple-watch.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-garmin",
+      "destination": "/es/integraciones/conectar-garmin.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-fitbit",
+      "destination": "/es/integraciones/conectar-fitbit.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-oura",
+      "destination": "/es/integraciones/conectar-oura.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-whoop",
+      "destination": "/es/integraciones/conectar-whoop.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-withings",
+      "destination": "/es/integraciones/conectar-withings.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-polar",
+      "destination": "/es/integraciones/conectar-polar.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-coros",
+      "destination": "/es/integraciones/conectar-coros.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-samsung-galaxy-watch",
+      "destination": "/es/integraciones/conectar-samsung-galaxy-watch.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-myfitnesspal",
+      "destination": "/es/integraciones/conectar-myfitnesspal.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-cronometer",
+      "destination": "/es/integraciones/conectar-cronometer.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-macrofactor",
+      "destination": "/es/integraciones/conectar-macrofactor.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-lose-it",
+      "destination": "/es/integraciones/conectar-lose-it.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-fatsecret",
+      "destination": "/es/integraciones/conectar-fatsecret.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-yazio",
+      "destination": "/es/integraciones/conectar-yazio.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-lifesum",
+      "destination": "/es/integraciones/conectar-lifesum.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-stripe",
+      "destination": "/es/integraciones/conectar-stripe.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-paypal",
+      "destination": "/es/integraciones/conectar-paypal.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-revolut-pay",
+      "destination": "/es/integraciones/conectar-revolut-pay.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-gmail-and-google-calendar",
+      "destination": "/es/integraciones/conectar-gmail-and-google-calendar.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-outlook",
+      "destination": "/es/integraciones/conectar-outlook.html"
+    },
+    {
+      "source": "/es/integraciones/conectar-whatsapp-business",
+      "destination": "/es/integraciones/conectar-whatsapp-business.html"
     }
   ],
   "headers": [

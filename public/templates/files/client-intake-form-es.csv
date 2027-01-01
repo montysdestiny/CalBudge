@@ -1,0 +1,24 @@
+﻿Sección,Pregunta,Tipo de respuesta
+Contacto,Nombre completo,Texto corto
+Contacto,Email,Email
+Contacto,Teléfono,Teléfono
+Contacto,Contacto de emergencia (nombre y teléfono),Texto corto
+Objetivos,¿Cuál es tu objetivo principal?,Texto largo
+Objetivos,¿Por qué ahora? ¿Qué te ha hecho empezar hoy?,Texto largo
+Objetivos,¿Cómo sería el éxito dentro de 12 semanas?,Texto largo
+Entrenamiento,¿Cuánta experiencia entrenando tienes?,Opción múltiple: ninguna / menos de 1 año / 1-3 años / más de 3 años
+Entrenamiento,¿Cómo es ahora una semana normal de entrenamiento para ti?,Texto largo
+Entrenamiento,¿Cuántos días a la semana puedes entrenar de verdad?,Número
+Entrenamiento,¿Dónde vas a entrenar? (gimnasio / casa / al aire libre),Opción múltiple
+Salud,¿Tienes alguna enfermedad o condición médica que debamos saber?,Texto largo
+Salud,¿Tomas algún medicamento?,Texto largo
+Salud,¿Tienes o has tenido lesiones o dolores?,Texto largo
+Salud,¿Algún médico te ha aconsejado no hacer ejercicio?,Sí / No (si es que sí: consulta con tu médico antes de empezar)
+Estilo de vida,¿A qué te dedicas y cuánto te mueves en el trabajo?,Texto corto
+Estilo de vida,¿Cuántas horas duermes de media?,Número
+Estilo de vida,Nivel de estrés la mayoría de semanas (1-5),Escala 1-5
+Estilo de vida,Describe un día normal de comidas,Texto largo
+Estilo de vida,Pasos diarios de media (si lo sabes),Número
+Condiciones,Acepto pagar [precio] el [día de cobro] de cada mes por adelantado,Casilla
+Condiciones,Entiendo que los pagos atrasados reciben un recordatorio y que las sesiones se pausan tras 7 días sin pagar,Casilla
+Condiciones,Acepto que mi entrenador guarde mis respuestas y mi progreso para entrenarme,Casilla

@@ -283,7 +283,7 @@ export const DEMO_ADVERTORIAL = {
     heading: 'So we built the checking into the app',
     body: 'Clients, check-ins, payments and leads in one place, gone through for you every morning. **Who’s gone quiet, whose adherence is dropping, who owes you**: one list. The AI drafts the follow-ups, and **nothing goes out without your OK**. Moving in is **one upload** from Trainerize, TrueCoach, Everfit or a spreadsheet.',
   },
-  honest: 'CalBudge Pro isn’t out yet. Founding coaches get **the demo first** and **keep their price for life**. No card, just your email.',
+  honest: 'CalBudge Pro is coming soon. Founding coaches get **the demo first** and **keep their price for life**. No card, just your email.',
   /** The banner at the top: not seasonal, no code, no countdown. */
   banner: { text: 'Early access is open: founding coaches get the demo first and keep their price for life.', cta: 'Get early access', storageKey: 'cb_banner_early_access' },
 };

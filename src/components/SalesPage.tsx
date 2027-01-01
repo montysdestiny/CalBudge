@@ -137,7 +137,7 @@ function BannerLeft() {
 /** The page's own menu. Paid traffic: only links that stay on the page. */
 export function SalesNav({ variant, demo = false }: { variant?: SalesVariant; demo?: boolean }) {
   const link = 'block rounded-lg px-3 py-2 hover:bg-hover-tint hover:text-ink';
-  const items = demo ? [['#said', 'What coaches say'], ['#demo-try', 'Demo'], ['/guides', 'Guides'], ['/coaches', 'For coaches']] : variant === 'hot' ? [['#pricing', 'Pricing'], ['#guarantee', 'Guarantee']] : variant === 'warm' ? [['#offer', 'Offer'], ['#guarantee', 'Guarantee'], ['#compare', 'Compare'], ['#pricing', 'Pricing']] : [['#pillars', 'Features'], ['#demo', 'Demo'], ['#pricing', 'Pricing'], ['#faq', 'FAQ']];
+  const items = demo ? [['#said', 'What coaches say'], ['#demo-try', 'Demo']] : variant === 'hot' ? [['#pricing', 'Pricing'], ['#guarantee', 'Guarantee']] : variant === 'warm' ? [['#offer', 'Offer'], ['#guarantee', 'Guarantee'], ['#compare', 'Compare'], ['#pricing', 'Pricing']] : [['#pillars', 'Features'], ['#demo', 'Demo'], ['#pricing', 'Pricing'], ['#faq', 'FAQ']];
   return (
     <nav aria-label="Page menu" className="flex items-center gap-1 text-sm text-muted-text sm:gap-2">
       <div className="hidden items-center gap-1 md:flex">
